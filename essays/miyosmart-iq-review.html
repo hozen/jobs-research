@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!--
+  jobs-research 站 · 中英对照长文（视频 → PPT 式解读）
+  模板：skills/external-essay-translation/assets/template-bilingual-essay.html v2
+  源：YouTube「MiYOSMART IQ Review: What the Latest Research Actually Shows」
+  留痕：docs/sources/miyosmart-iq-video-source.md（简介 + 完整时间戳字幕）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="把一个 8 分钟的近视防控科普视频拆成 12 屏：HOYA MiYOSMART iQ 的 6 个月中期数据说了什么、没说什么，以及为什么「零进展」和「>100% 效力」这两个数字需要先看口径再下结论。中英对照，英文原句带时间戳。">
+<title>MiYOSMART iQ 深度核查：最新研究到底说明了什么 · 中英对照 — 乔布斯研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Charter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #ffffff; --text: #1a1a1a; --meta: #888888; --rule: #e0e0e0; --max-w: 720px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Serif SC','Charter',serif; font-size: 17px; line-height: 1.7; max-width: var(--max-w); margin: 0 auto; padding: 0 24px 80px; overflow-wrap: anywhere; }
+a { color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); }
+a:hover { text-decoration-color: var(--text); }
+h1 { font-size: 22px; font-weight: 600; margin: 48px 0 8px; letter-spacing: -0.3px; }
+h2 { font-size: 15px; font-weight: 600; color: var(--meta); text-transform: uppercase; letter-spacing: 1px; margin: 40px 0 16px; padding-top: 24px; border-top: 1px solid var(--rule); }
+h2 .en { display: block; font-size: 14px; color: var(--meta); text-transform: none; letter-spacing: 0; font-weight: 400; font-style: italic; margin-top: 4px; }
+h3 { font-size: 17px; font-weight: 600; margin: 32px 0 12px; }
+h3 .en { display: block; font-size: 14px; color: var(--meta); font-weight: 400; font-style: italic; margin-top: 2px; }
+.back { font-size: 14px; color: var(--meta); margin-bottom: 24px; }
+.meta { font-size: 13px; color: var(--meta); margin-left: 8px; }
+p { margin: 16px 0; }
+strong { font-weight: 600; }
+em.en-source { display: block; font-family: 'Charter', serif; font-size: 14px; font-style: italic; color: var(--meta); margin: 8px 0 24px; padding-left: 12px; border-left: 2px solid var(--rule); }
+em.en-source .tc { font-style: normal; font-family: 'Noto Serif SC', serif; font-size: 12px; color: #aaa; }
+blockquote { border-left: 3px solid var(--rule); padding: 4px 0 4px 20px; margin: 24px 0; color: #555; font-style: italic; }
+.source { font-size: 13px; color: var(--meta); margin-top: 12px; }
+.byline { font-size: 14px; color: var(--meta); margin: 8px 0 32px; }
+.tag-row { margin: 16px 0 32px; }
+.tag { display: inline-block; font-size: 12px; padding: 2px 10px; background: var(--rule); border-radius: 12px; color: var(--meta); margin-right: 6px; }
+.hero { background: #f9f9f9; border-radius: 8px; padding: 24px; margin: 0 0 32px; }
+.hero h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.hero p { font-size: 15px; color: #555; line-height: 1.7; margin: 8px 0; }
+.footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--meta); }
+.footer a { color: var(--meta); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+.table-wrap table { margin: 0; min-width: 420px; }
+th, td { padding: 6px 10px; border: 1px solid var(--rule); text-align: left; }
+th { background: #f5f5f5; font-weight: 600; }
+.figure { margin: 32px 0; }
+.figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.figure .cap { font-size: 13px; color: var(--meta); margin-top: 8px; line-height: 1.5; padding-left: 12px; border-left: 2px solid var(--rule); }
+.note { background: #f9f9f9; border-left: 3px solid #d4503a; border-radius: 4px; padding: 14px 18px; margin: 24px 0; font-size: 15px; color: #555; }
+.note strong { color: var(--text); }
+ol, ul { padding-left: 24px; margin: 16px 0; }
+li { margin: 8px 0; }
+.slide-no { display: inline-block; font-size: 12px; letter-spacing: 1px; color: #fff; background: var(--text); border-radius: 3px; padding: 1px 7px; margin-right: 8px; vertical-align: 2px; }
+@media (max-width: 600px) {
+  body { font-size: 16px; padding: 0 18px 60px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 14px; }
+  table { font-size: 12px; }
+  th, td { padding: 4px 6px; }
+}
+</style>
+</head>
+<body>
+
+<p class="back">← <a href="../index.html">乔布斯研究</a> · <a href="index.html">站主随笔</a></p>
+
+<h1>MiYOSMART iQ 深度核查：最新研究到底说明了什么</h1>
+<p class="byline">
+  MiYOSMART IQ Review: What the Latest Research Actually Shows · 一场 8 分钟科普视频里的临床数据，和它没告诉你的那部分<br>
+  原文：<a href="https://www.youtube.com/watch?v=OQtKuY-nwM0">MYOPIA MADE simple（Youtube Eye Doctor）</a> · 2026-03-19<br>
+  作者：Dr. Michael Nelson, OD FAAO · 译者：站主（Mr. Buffett 委托）· 2026-11-15
+</p>
+
+<p class="tag-row">
+  <span class="tag">近视防控</span>
+  <span class="tag">循证核查</span>
+  <span class="tag">医疗科技</span>
+  <span class="tag">2 张图</span>
+</p>
+
+<div class="hero">
+  <h3>一句话核心论点</h3>
+  <p>这个视频把 HOYA 新一代近视控制镜片 MiYOSMART iQ 的 6 个月中期随机对照试验数据讲得相当清楚：4–12 岁近视儿童的半年眼轴增长，单光镜片组 0.184 mm、原版 MiYOSMART 0.106 mm、MiYOSMART iQ 只有 0.015 mm。</p>
+  <p>但这些数字来自<strong>厂商新闻稿与学术会议报告</strong>，不是同行评议论文；「几乎零进展」和「两倍效力」的说法令研究设计本身变得可疑——对照组屈光度出现反号，相对效力的分母就趋近于零。</p>
+  <p>视频发布三个月后，ARVO 2026 的 12 个月终期数据已经出来并更新了部分结论。所以这篇文章不是"科普搬运"，而是把<strong>数据、口径、以及视频自己没说清的地方</strong>并排放出来：哪些能当事实用，哪些只能当厂商主张用。</p>
+  <div class="tag-row">
+    <span class="tag">axial elongation 眼轴</span>
+    <span class="tag">DIMS TED</span>
+    <span class="tag">相对效力 &gt;100%</span>
+    <span class="tag">未同行评议</span>
+  </div>
+</div>
+
+<h2><span class="slide-no">01</span>视频在讲什么<span class="en">Slide 1 · What this video is</span></h2>
+
+<p>视频全长约 8 分 20 秒，发布者 Dr. Michael Nelson 是加拿大温尼伯的验光师（OD FAAO），自称有 30 年眼镜行业经验、在 YouTube 上做科普。频道叫 MYOPIA MADE simple，简介里挂着他的诊所地址与两家诊所网站。视频主题是：把 HOYA 在<strong>第 41 届亚太眼科学会（APAO，2026 年 2 月 5–8 日，香港）</strong>公布的 MiYOSMART iQ 6 个月中期结果，讲给家长听。</p>
+
+<p>讲法的顺序很专业：先讲问题是什么（不是度数高，是眼轴在长），再讲产品怎么改（TED 三项设计），再讲研究怎么设计的（三组对照），然后是三个关键数字（眼轴增长、屈光度变化、脱落率），最后解释那个最反直觉的数字为什么会出现（脉络膜增厚）。</p>
+
+<em class="en-source">"Okay, for years we have known that the myiosmart lenses can slow down the progression of myopia. But researchers asked one simple question. What if you made the signal to slow down eye growth even stronger? And that question led to a new lens design called the myiosmart IQ with some surprising results." <span class="tc">[0:00]</span></em>
+
+<figure class="figure">
+<img src="img/miyosmart-iq-review/thumb-maxresdefault.jpg" alt="视频缩略图：MiYOSMART iQ 眼镜片主题的科普视频封面">
+<div class="cap">图 1｜视频封面。这是一条典型的 KOL 科普视频：讲的是厂商刚刚在学术会议上公布的自家产品数据。资料来源：MYOPIA MADE simple（Youtube Eye Doctor）。</div>
+</figure>
+
+<h2><span class="slide-no">02</span>真正的问题不是度数，是眼轴<span class="en">Slide 2 · The real problem is axial elongation</span></h2>
+
+<p>作者的科普切入点是对的，而且比多数消费级健康内容更接近临床：近视的核心问题<strong>不是度数有多高</strong>，而是<strong>眼轴（axial elongation）在变长</strong>。度数只是结果，眼轴变长才是机制。眼轴继续拉长，终身风险在视网膜脱离、近视性黄斑病变（myopic maculopathy）、青光眼这几件事上。</p>
+
+<p>所以作者给家长的第一个可执行建议不是"买哪款镜片"，而是<strong>去一家会测眼轴的诊所</strong>——因为眼轴才是能判断"眼睛到底有没有在慢下来"的指标，度数只是它的投影。</p>
+
+<em class="en-source">"the problem with myopia or nearsightedness in kids is not really about the prescription being really high, but it's about something called the axial elongation. Basically, the elongation of the eyeball. The eyeball is getting way too big." <span class="tc">[0:58]</span></em>
+
+<h2><span class="slide-no">03</span>产品是什么：MiYOSMART iQ 与 TED<span class="en">Slide 3 · What MiYOSMART iQ actually is</span></h2>
+
+<p>MiYOSMART 本身不是新产品——它基于 HOYA 的 DIMS（Defocus Incorporated Multiple Segments）技术，上市近十年，公开证据是能减缓 50% 以上的近视进展。iQ 在它之上加了 <strong>TED（Triple Enhanced Design，三重强化设计）</strong>，改了三处：</p>
+
+<ul>
+  <li><strong>中央透明区更小</strong>（smaller central zone）：把离焦像点更靠近视网膜中央落点；</li>
+  <li><strong>离焦屈光度更高</strong>（higher defocus power）：给视网膜更强的"近视性离焦"信号，抑制眼轴增长；</li>
+  <li><strong>治疗区更大</strong>（extended treatment zone）：几乎覆盖整片镜片，适配不同镜框尺寸、保证周边覆盖一致。</li>
+</ul>
+
+<p>作者对"改进"的描述是准确的，但要注意：这三项都是<strong>光学设计参数</strong>，不是临床终点。设计更激进 → 效果可能更好，也可能只是更容易佩戴（少适应期）——两件事在数据里要分开看。</p>
+
+<em class="en-source">"there's three things that they've changed about the original myiosmart lens to try to make this better. First of all, there's a clear central zone in the myiosmart lens that allows clear vision for the child when they're wearing it. They've made that smaller. Second thing... they've made those stronger. And the third thing... they've made the treatment zone larger." <span class="tc">[2:20]</span></em>
+
+<h2><span class="slide-no">04</span>研究设计：三组、约 200 人、4–12 岁<span class="en">Slide 4 · Study design</span></h2>
+
+<p>按视频的说法：研究纳入<strong>约 200 名亚洲儿童</strong>，年龄 <strong>4–12 岁</strong>，平均度数约 <strong>-2.50 D</strong>，且都是近视仍在进展的孩子。分三组：</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>组别</th><th>镜片</th><th>定位</th></tr></thead>
+  <tbody>
+    <tr><td>对照组</td><td>标准单光镜片（single vision）</td><td>不打算减缓近视，只做基准</td></tr>
+    <tr><td>原版</td><td>MiYOSMART（DIMS）</td><td>已上市约十年的既有产品</td></tr>
+    <tr><td>新品</td><td>MiYOSMART iQ（DIMS TED）</td><td>本次试验的新设计</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>三个关键限定条件，视频里都提到了但没有强调：<strong>这是 6 个月的中期数据</strong>（不是终点）、<strong>发布场合是学术会议 + 厂商新闻稿</strong>（不是同行评议期刊）、样本里<strong>只有亚洲儿童</strong>（人种与生活环境对近视进展的影响本身有争议）。</p>
+
+<em class="en-source">"they took about 200 Asian kids aged between 4 and 12 years old and their average prescription was about minus 250. So these were kids that were already myopic and they were kids that their myopia was increasing before they went into the study." <span class="tc">[3:09]</span></em>
+
+<h2><span class="slide-no">05</span>结果一：眼轴增长几乎被按住<span class="en">Slide 5 · Result 1 — axial length</span></h2>
+
+<p>眼轴是作者认为最该看的指标，他的三组数字是：</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>组别</th><th>6 个月眼轴增长（视频原话）</th><th>作者给出的解读</th></tr></thead>
+  <tbody>
+    <tr><td>单光镜片</td><td>0.184 mm</td><td>基准</td></tr>
+    <tr><td>MiYOSMART</td><td>0.106 mm</td><td>约降低 40%</td></tr>
+    <tr><td>MiYOSMART iQ</td><td>0.015 mm</td><td>"几乎中止了眼轴增长"，是原版的两倍效力</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="figure">
+<img src="img/miyosmart-iq-review/chart-trial-6m.jpg" alt="两栏柱状图：左栏为三组 6 个月眼轴增长 0.184 / 0.106 / 0.015 毫米，右栏为三组 6 个月屈光度变化 -0.250 / -0.100 / +0.160 屈光度">
+<div class="cap">图 2｜视频引用的 6 个月中期数据。左栏是核心终点（眼轴增长）：iQ 组 0.015 mm 只剩对照组的约 1/12；右栏是屈光度变化，iQ 组为正（度数变浅）。注意：这是厂商公布、会上发布的中期数据，尚未同行评议，12 个月终期数据已于 ARVO 2026 更新（见第 09 屏）。资料来源：HOYA Vision Care 新闻稿 / APAO 2026 会议报告，经视频转述。绘图脚本与留痕见 <code>docs/sources/miyosmart-iq-chart.py</code>。</div>
+</figure>
+
+<p>0.015 mm 这个数字确实惊人——作者说它接近眼轴测量本身的"舍入误差"。但读这类数字要同时问三件事：<strong>测量精度</strong>（眼轴生物测量仪的重复性大致在 0.01–0.02 mm 量级，所以 0.015 与 0.000 之间的差别并不显著）、<strong>组内离散度</strong>（视频没有给标准差）、以及<strong>对照组 0.184 mm 是否偏低</strong>（对照组越低，iQ 组的相对优势看起来越大）。</p>
+
+<em class="en-source">"But what happened in the Myiosmart IQ? While these kids, their eyes only grew by .015 mm. That's .015 mm. Their eyes hardly grew at all. Basically, the Myiosmart IQ lens, it almost halted the axial length growth of the eye." <span class="tc">[4:32]</span></em>
+
+<h2><span class="slide-no">06</span>结果二：度数"变浅"是怎么来的<span class="en">Slide 6 · Result 2 — refraction and the choroid</span></h2>
+
+<p>屈光度（度数的等效球镜）变化是视频里最反直觉、也最值得单独拆的一段：</p>
+
+<ul>
+  <li>单光镜片组：6 个月度数变化 <strong>-0.25 D</strong>（近视加深）</li>
+  <li>原版 MiYOSMART：约 <strong>-0.10 D</strong></li>
+  <li>MiYOSMART iQ：<strong>+0.16 D</strong>（度数变浅）</li>
+</ul>
+
+<p>作者的解释是：近视管理镜片会让视网膜下方的<strong>脉络膜（choroid）增厚</strong>，而眼轴测量的是从前表面量到视网膜内侧的长度——脉络膜变厚会把视网膜稍微往前推，于是读数变短、度数读数变浅。<strong>所以不是眼球真的变短了，而是测量口径被组织变化影响了。</strong></p>
+
+<p>这个解释在生理上是站得住的（脉络膜增厚与近视管理干预相关确有文献），但它是<strong>对结果的回顾性解释</strong>，不是被该试验直接测量的中间终点。视频里也没有提：屈光度测量是主观验光还是睫状肌麻痹验光、同一验光师是否盲法、屈光度的变化是否在统计学上显著。原始稿里作者把这处单位写成了 "millimeters"，应为屈光度（diopters）。</p>
+
+<em class="en-source">"the weird thing was in the kids that were wearing the Myiosmart IQ, their prescription changed by plus .16... we shouldn't be able to let the eye get shorter... But it's not like the eyeball is getting shorter, but you're definitely getting a shorter reading." <span class="tc">[5:34]</span></em>
+
+<h2><span class="slide-no">07</span>依从性：1.5% 的脱落率<span class="en">Slide 7 · Adherence</span></h2>
+
+<p>作者的论证是：再好的镜片，戴不住也没用；所以脱落率（中途退出研究的人）才是"真被用起来了"的证据。视频给出的数字是：<strong>整个研究只有 1.5% 的孩子脱落</strong>，他认为这在任何研究里都算极低，因此"这镜片戴得住"。</p>
+
+<p>1.5% 确实低得不像话——儿童近视干预试验常见的脱落率在 10%–30% 区间，原因是：免费提供高端镜片、家长投入度高、每 3–6 个月复查眼轴的依从性压力。极低脱落率既可以读成"产品体验极好"，也可以读成"研究执行或报告口径需要更多细节"（例如脱落率的分子分母、退出原因、是否用了 ITT 分析）。</p>
+
+<em class="en-source">"if this lens was a problem wearing, we would expect there'd be a lot of kids that wouldn't finish... But only 1.5% of kids in the entire study dropped out and didn't finish the study, which is extremely low for any study." <span class="tc">[7:00]</span></em>
+
+<h2><span class="slide-no">08</span>核查：这份研究"说明了什么"<span class="en">Slide 8 · What the evidence actually supports</span></h2>
+
+<p>把厂商、会议、文献三种口径分开看，这段视频里的数据大致可以这样排：</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>说法</th><th>口径</th><th>该怎么用</th></tr></thead>
+  <tbody>
+    <tr><td>6 个月眼轴 0.184 / 0.106 / 0.015 mm</td><td>厂商新闻稿 + APAO 会议报告</td><td>可作为"厂家公布的量级"引用；不可作为"已被证实"的结论</td></tr>
+    <tr><td>"两倍效力"、"几乎零进展"</td><td>同上，且为相对表述</td><td>先看对照组与绝对值，再看倍数</td></tr>
+    <tr><td>1.5% 脱落率</td><td>同上（视频转述，未给分母定义）</td><td>当作厂商口径的依从性指标</td></tr>
+    <tr><td>脉络膜增厚 → 度数变浅</td><td>有相关文献，但本研究未直接测</td><td>作为机制假说引用</td></tr>
+    <tr><td>DIMS 原版减缓 50%+</td><td>同行评议（RCT 2 年 + 8 年随访）</td><td>可以直接引用</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>还有一件事视频没提，但它改变了解读：<strong>12 个月终期数据已经出来了</strong>。2026 年 6 月 ARVO 会上公布的同一试验（香港，196 名儿童完成）显示：4–12 岁总体 12 个月等效球镜变化为 +0.046 D，对照组为 -0.534 D；分年龄看，7–12 岁 SER 效力 &gt;100%、AL 效力 94%，而<strong>4–6 岁只有 SER 65%、AL 44%</strong>。也就是说，"&gt;100% 效力"是<strong>年龄段的产物</strong>，在学龄前儿童身上并不成立。</p>
+
+<em class="en-source">"the conversation has now moved beyond slowing down myopia progression; with the compelling clinical evidence behind MiYOSMART iQ, we are entering a new era in myopia control – where no myopia progression on average could be reached." <span class="tc">— HOYA Vision Care 官方新闻稿引述</span></em>
+
+<h2><span class="slide-no">09</span>核查：视频自己没说的四件事<span class="en">Slide 9 · What the video leaves out</span></h2>
+
+<p><strong>① 资金与利益关系。</strong>试验由 HOYA 出资，产品是 HOYA 的产品，数据由 HOYA 在学术会议发布。演讲者是眼科领域的 KOL，频道简介里挂着两家自己的诊所，同时披露自己是 Amazon 联盟营销计划的参与者、视频含带货链接。科普与销售的边界在这条视频里并没有被严格隔开。</p>
+
+<p><strong>② 缺什么。</strong>视频没有给出置信区间、标准差、脱落率的分母、依从性的测量方式（佩戴时长是问卷还是镜片传感器）、屈光度验光是否盲法，以及试验是否注册、预方案是否公开。</p>
+
+<p><strong>③ 发布状态。</strong>截至视频发布时（2026-03-19），这些是 6 个月中期数据，完整 12 个月与长期随访尚未同行评议发表。</p>
+
+<p><strong>④ 免责声明本身。</strong>视频简介里有完整的医疗免责声明：内容仅供教育，不构成医疗建议，具体诊断与治疗方案必须由眼科医生给出——这条声明和它自己的营销语气之间存在张力。</p>
+
+<div class="note">
+  <strong>译者注 / 数据核验</strong>：视频中的关键数字（0.184 / 0.106 / 0.015 mm；-0.25 / -0.10 / +0.16 D；1.5% 脱落率；约 200 人；4–12 岁；平均 -2.50 D）均能在 HOYA 与行业媒体的 6 个月材料中找到对应表述，<strong>但它们属于厂商新闻稿与会议报告口径</strong>；"两倍效力"与"几乎零进展"是相对表述，其分母（对照组表现）本身偏小；视频发布后 3 个月公布的 12 个月数据已把结论按年龄段拆开（4–6 岁效力明显低于 7–12 岁）。详细核验表见站内核验记录 <code>docs/data-checks/miyosmart-iq-video-data-check.md</code>。凡未见于原始出处的数字，本文不作断言。
+</div>
+
+<h2><span class="slide-no">10</span>三个人的行动清单<span class="en">Slide 10 · What to do next</span></h2>
+
+<h3>家长<span class="en">For parents</span></h3>
+<ul>
+  <li>先确认诊所有<strong>眼轴测量</strong>（不是只验度数）；</li>
+  <li>把"零进展"当<strong>中期信号</strong>，别当承诺；</li>
+  <li>问清楚孩子每天实际戴多久——全天佩戴时长是效果的第一变量；</li>
+  <li>4–6 岁年龄段不要用 7–12 岁的数字自我安慰。</li>
+</ul>
+
+<h3>医生<span class="en">For clinicians</span></h3>
+<ul>
+  <li>眼轴为主指标，度数为辅；每 6 个月一次，连续跟踪曲线而不是单点；</li>
+  <li>把依从性（佩戴时长）作为主动管理项，而不是随访时顺口问一句；</li>
+  <li>向家长说明证据层级：原版 DIMS 有同行评议文献，iQ 目前主要是厂商与会议口径。</li>
+</ul>
+
+<h3>投资者 / 行业观察者<span class="en">For investors</span></h3>
+<ul>
+  <li>需求侧是硬需求：儿童近视率上升、近视进展不可逆、家长付费意愿高；</li>
+  <li>但<strong>循证领先 ≠ 商业领先</strong>：高端镜片的定价、渠道、复购与支付方（医保/商保/学校筛查渠道）决定渗透曲线；</li>
+  <li>更值得盯的是：12 个月与 3 年期同行评议数据、4–6 岁段（学龄前）市场的真实渗透、以及是否出现第二梯队产品把同样的光学设计做便宜。</li>
+</ul>
+
+<h2><span class="slide-no">11</span>英文原文：关键段落<span class="en">Slide 11 · Key English passages</span></h2>
+
+<p>下面四段是全文的骨架，按时间戳排。逐句对照是为了让读者能自己核对中文译文。</p>
+
+<em class="en-source">"[0:58] So the problem with myopia or nearsightedness in kids is not really about the prescription being really high, but it's about something called the axial elongation... But the real problem is down the road it stretches the tissue and it puts you at risk for things like retinal detachments, glaucoma, myopic maculopathy. All these things are really horrible eye diseases that you don't want to get as an adult."</em>
+
+<em class="en-source">"[4:08] So what the study showed after 6 months of these kids wearing it, the kids that were in the standard single vision lens, their eyes grew by .184 mm... those kids eyes only grew by .106 mm in 6 months. So that's about a 40% reduction... But what happened in the Myiosmart IQ? While these kids, their eyes only grew by .015 mm."</em>
+
+<em class="en-source">"[5:51] Now, there is a reason behind this, and the reason is is not that the eyeball is getting shorter, but what we know is that myopia management spectacle lenses... they actually thicken a layer in the retina called the choid. The choid is the layer of blood vessels that's directly underneath the retina... And the axial length, it doesn't measure the outside length of the eyeball, but it measures from the front of the eye to the inside part of the eyeball."</em>
+
+<em class="en-source">"[7:34] But there's one more crazy thing. We are entering a world where we as doctors can use eyeglasses not just to help you see clearer, but we can actually use glasses as a medical treatment to prevent eye disease. So basically, we're just using light, but by using light in a particular way, we can modify biology."</em>
+
+<h2><span class="slide-no">12</span>留痕与参考<span class="en">Slide 12 · Sources and provenance</span></h2>
+
+<p>视频简介、完整时间戳字幕与抓取方式留痕：<code>docs/sources/miyosmart-iq-video-source.md</code>；数据图生成脚本：<code>docs/sources/miyosmart-iq-chart.py</code>；逐条数据核验表：<code>docs/data-checks/miyosmart-iq-video-data-check.md</code>。</p>
+
+<p>抓取方式说明（便于复核）：本机直连 YouTube 被 <code>LOGIN_REQUIRED / Sign in to confirm you're not a bot</code> 拦下，<code>youtube-transcript-api</code>、<code>yt-dlp</code>（web / android / ios / tv / mweb 各 client）与 Piped、Invidious 等第三方代理均被拦；最终由 Tavily extract 返回视频简介与完整字幕。视频本身的标题、频道、发布日期经 YouTube oEmbed 接口核对一致。</p>
+
+<details>
+<summary style="cursor: pointer; font-size: 15px; color: #555; margin: 16px 0;">展开：视频链接与外部参考</summary>
+<div style="font-size: 13px; color: #777; line-height: 1.6; margin-top: 12px;">
+<p><strong>1.</strong> 原视频：<a href="https://www.youtube.com/watch?v=OQtKuY-nwM0">https://www.youtube.com/watch?v=OQtKuY-nwM0</a>（MYOPIA MADE simple，2026-03-19，约 8 分 20 秒）</p>
+<p><strong>2.</strong> HOYA Vision Care：《MiYOSMART iQ – 6-month clinical evidence》（APAO 2026，香港，2026-02）</p>
+<p><strong>3.</strong> Eyewire+：《Hoya Vision Care Reports Myopia Control Trial Results for MiYOSMART iQ at ARVO》（ARVO 2026，12 个月结果：196 名儿童完成试验）</p>
+<p><strong>4.</strong> Optometry Times：《No myopia progression reported on average in 6-month trial assessing MiYOSMART iQ spectacle lenses》</p>
+<p><strong>5.</strong> Lam CSY, et al. Defocus Incorporated Multiple Segments (DIMS) spectacle lenses slow myopia progression: a 2-year randomised clinical trial. <em>Br J Ophthalmol.</em> 2020;104(3):363-368.（原版 DIMS 的同行评议证据）</p>
+<p><strong>6.</strong> Lam CSY, Leung TW, Zhang H. et al. Eight Years of Wearing DIMS Spectacle Lenses: User Experience and Myopia Control Outcomes. IMC 2024, Sanya.</p>
+</div>
+</details>
+
+<div class="note">
+  <strong>站主注</strong>：这篇东西真正的用处不在近视，而在<strong>方法</strong>。一个 8 分钟的视频，用 200 人、6 个月、中期、厂商出资、会上发布的数据，得出了"近乎零进展"和"两倍效力"这种可以直接写进营销页的结论；而三个月后的 12 个月数据把结论按年龄段拆开，学龄前那档的效力明显打折。这正是站主反复追问的那类问题——<strong>公司说的数字，研究到底支持多少；口径是什么；什么时候会被更新</strong>。以后看任何一家医疗科技、任何一份公司 PPT，凡是"效果领先""行业第一""提升 XX%"这类相对表述，第一件事就是去把对照组和绝对值找出来，再问"这个数字出自哪一层口径：新闻稿、会议、还是同行评议"。
+</div>
+
+<div class="footer">
+<a href="../index.html">← 返回首页</a> · <a href="index.html">全部站主随笔</a><br>
+本文为中英对照翻译，英文原句全部保留供交叉核验；数据点核验过程见上方「译者注 / 数据核验」。
+</div>
+
+</body>
+</html>
