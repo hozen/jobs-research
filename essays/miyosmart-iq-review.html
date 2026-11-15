@@ -167,7 +167,15 @@ li { margin: 8px 0; }
 <div class="cap">图 2｜视频引用的 6 个月中期数据。左栏是核心终点（眼轴增长）：iQ 组 0.015 mm 只剩对照组的约 1/12；右栏是屈光度变化，iQ 组为正（度数变浅）。注意：这是厂商公布、会上发布的中期数据，尚未同行评议，12 个月终期数据已于 ARVO 2026 更新（见第 09 屏）。资料来源：HOYA Vision Care 新闻稿 / APAO 2026 会议报告，经视频转述。绘图脚本与留痕见 <code>docs/sources/miyosmart-iq-chart.py</code>。</div>
 </figure>
 
-<p>0.015 mm 这个数字确实惊人——作者说它接近眼轴测量本身的"舍入误差"。但读这类数字要同时问三件事：<strong>测量精度</strong>（眼轴生物测量仪的重复性大致在 0.01–0.02 mm 量级，所以 0.015 与 0.000 之间的差别并不显著）、<strong>组内离散度</strong>（视频没有给标准差）、以及<strong>对照组 0.184 mm 是否偏低</strong>（对照组越低，iQ 组的相对优势看起来越大）。</p>
+<p>0.015 mm 这个数字确实惊人——作者说它接近眼轴测量本身的"舍入误差"。<strong>但核验之后，这个数字比看上去脆弱得多。</strong></p>
+
+<ul>
+  <li><strong>它会被 12 个月数据改写。</strong>ARVO 2026 的终期数据里，iQ 组眼轴增长是 <strong>0.075 mm</strong>——是 6 个月数值的 <strong>5 倍</strong>；对应的眼轴效力从 6 个月的 92% 降到 <strong>77%</strong>。视频发布于 2026-03-19，比终期数据早约六周。</li>
+  <li><strong>它落在测量噪声里。</strong>儿童光学生物测量的重复性限约 0.04–0.06 mm；要可靠检出 0.05 mm/年的增长，IOLMaster 700 需要约 11.3 个月。也就是说 0.015 mm（SE 0.012）<strong>既不足以证明"眼球停止生长"</strong>，也无法在 6 个月内被可靠测出。</li>
+  <li><strong>对照组越低，比值越好看。</strong>0.184 mm 的对照组增长本身决定了 iQ 组的相对优势大小。</li>
+</ul>
+
+<p>公平地说，作者说"0.015 基本是测量的四舍五入误差"在测量学上是对的；视频描述里也写了"Interim data suggests"，没有把中期值伪装成终期结论。问题出在标题和营销话术里的"零进展"。</p>
 
 <em class="en-source">"But what happened in the Myiosmart IQ? While these kids, their eyes only grew by .015 mm. That's .015 mm. Their eyes hardly grew at all. Basically, the Myiosmart IQ lens, it almost halted the axial length growth of the eye." <span class="tc">[4:32]</span></em>
 
@@ -176,14 +184,16 @@ li { margin: 8px 0; }
 <p>屈光度（度数的等效球镜）变化是视频里最反直觉、也最值得单独拆的一段：</p>
 
 <ul>
-  <li>单光镜片组：6 个月度数变化 <strong>-0.25 D</strong>（近视加深）</li>
-  <li>原版 MiYOSMART：约 <strong>-0.10 D</strong></li>
-  <li>MiYOSMART iQ：<strong>+0.16 D</strong>（度数变浅）</li>
+  <li>单光镜片组：6 个月度数变化 <strong>-0.264 D</strong>（近视加深；视频口述为 0.25）</li>
+  <li>原版 MiYOSMART：约 <strong>-0.097 D</strong>（视频口述"约 0.1"）</li>
+  <li>MiYOSMART iQ：<strong>+0.136 D</strong>（度数变浅；视频口述 +0.16，<strong>高估约 18%</strong>）</li>
 </ul>
 
 <p>作者的解释是：近视管理镜片会让视网膜下方的<strong>脉络膜（choroid）增厚</strong>，而眼轴测量的是从前表面量到视网膜内侧的长度——脉络膜变厚会把视网膜稍微往前推，于是读数变短、度数读数变浅。<strong>所以不是眼球真的变短了，而是测量口径被组织变化影响了。</strong></p>
 
-<p>这个解释在生理上是站得住的（脉络膜增厚与近视管理干预相关确有文献），但它是<strong>对结果的回顾性解释</strong>，不是被该试验直接测量的中间终点。视频里也没有提：屈光度测量是主观验光还是睫状肌麻痹验光、同一验光师是否盲法、屈光度的变化是否在统计学上显著。原始稿里作者把这处单位写成了 "millimeters"，应为屈光度（diopters）。</p>
+<p>这个解释在生理上是站得住的（DIMS 2 年 RCT 的脉络膜二次分析：1 周 +6.75 µm vs 单光组 −3.17 µm，12 个月 +13.64 µm vs −9.46 µm；iQ 自己的脉络膜亚组 1 周 +12.41 µm），但<strong>量级对不上</strong>：脉络膜增厚约 0.012–0.013 mm，而组间眼轴差是 6 个月 0.169 mm、12 个月 0.271 mm——脉络膜最多解释 <strong>5%–8%</strong>。</p>
+
+<p>更要紧的是：<strong>"眼轴变短"在本试验中从未发生</strong>（iQ 组 6 个月 +0.015 mm、12 个月 +0.075 mm；单光组 +0.184 / +0.346 mm）。眼睛是变长的，只是长得少。作者在片中也承认"不是眼球真的变短"（这点比多数二手报道准确），但随后把 +0.136 D 的度数变化主要归因于脉络膜推挤视网膜，就与实测差了一个数量级——而这 0.136 D 到底怎么来的，公开材料里<strong>没有可核的数据</strong>（APAO/ARVO 摘要均未把角膜曲率列为解释变量）。原始稿里作者还把这处单位写成了 "millimeters"，应为屈光度（diopters）。</p>
 
 <em class="en-source">"the weird thing was in the kids that were wearing the Myiosmart IQ, their prescription changed by plus .16... we shouldn't be able to let the eye get shorter... But it's not like the eyeball is getting shorter, but you're definitely getting a shorter reading." <span class="tc">[5:34]</span></em>
 
@@ -212,22 +222,36 @@ li { margin: 8px 0; }
 </table>
 </div>
 
-<p>还有一件事视频没提，但它改变了解读：<strong>12 个月终期数据已经出来了</strong>。2026 年 6 月 ARVO 会上公布的同一试验（香港，196 名儿童完成）显示：4–12 岁总体 12 个月等效球镜变化为 +0.046 D，对照组为 -0.534 D；分年龄看，7–12 岁 SER 效力 &gt;100%、AL 效力 94%，而<strong>4–6 岁只有 SER 65%、AL 44%</strong>。也就是说，"&gt;100% 效力"是<strong>年龄段的产物</strong>，在学龄前儿童身上并不成立。</p>
+<p>还有一件事视频没提，但它改变了解读：<strong>12 个月终期数据已经出来了</strong>。2026 年 4–5 月 ARVO 公布的同一试验（196 名儿童完成）显示：4–12 岁总体 12 个月等效球镜变化为 +0.046 D，对照组为 -0.534 D；分年龄看，7–12 岁 SER 效力 &gt;100%、AL 效力 94%，而<strong>4–6 岁只有 SER 65%、AL 44%</strong>——而 4–6 岁亚组 iQ 组<strong>只有 16 人</strong>。也就是说，"&gt;100% 效力"是<strong>年龄段与分母的产物</strong>，在学龄前儿童身上并不成立。</p>
+
+<p>还有一个统计学上的细节，值得所有做"相对效力"宣传的人抄在墙上：<strong>用已公布的 ±SE 反推，"&gt;100% 效力"这个比值的 95% 置信区间约为 65%–177%</strong>——与"约 65%–100% 效力"在统计上无法区分。原因是分子分母符号相反（治疗组平均往远视方向走，对照组平均加深），比值天然可以超过 1。眼轴侧更诚实：效力 77%，区间约 65%–89%。</p>
+
+<p>还有一层背景：<strong>截至 2026-11-15，MiYOSMART iQ 的疗效数字没有任何一篇同行评议论文</strong>——只有会议摘要/海报、厂商新闻稿，以及厂商自己标注的"HOYA data on file"。可检索到的三篇同行评议文献是试验<strong>方案</strong>（PLOS ONE 2025）、<strong>视觉功能</strong>（TVST 2026）与一篇<strong>独立综述</strong>（Atchison &amp; Charman, OPO 2026），而那篇独立综述给出的眼镜类基准是<strong>约 50%</strong>。"史上最高效力"是<strong>相对 HOYA 自家产品线</strong>的说法，不是相对文献整体。</p>
+
+<p>同样要说句公道话：这个试验是<strong>双盲、安慰剂对照</strong>（单光臂在海报里被称为 placebo-controlled）、年龄分层随机（4–6 / 7–9 / 10–12 按 1:2:1）、注册号 NCT05888792 / NCT05888805，且中期分析的把握度与样本量都达标。方法学底子比多数消费级健康产品扎实。</p>
 
 <em class="en-source">"the conversation has now moved beyond slowing down myopia progression; with the compelling clinical evidence behind MiYOSMART iQ, we are entering a new era in myopia control – where no myopia progression on average could be reached." <span class="tc">— HOYA Vision Care 官方新闻稿引述</span></em>
 
 <h2><span class="slide-no">09</span>核查：视频自己没说的四件事<span class="en">Slide 9 · What the video leaves out</span></h2>
 
-<p><strong>① 资金与利益关系。</strong>试验由 HOYA 出资，产品是 HOYA 的产品，数据由 HOYA 在学术会议发布。演讲者是眼科领域的 KOL，频道简介里挂着两家自己的诊所，同时披露自己是 Amazon 联盟营销计划的参与者、视频含带货链接。科普与销售的边界在这条视频里并没有被严格隔开。</p>
+<p><strong>① 资金与利益关系。</strong>试验由 <strong>HOYA Lens Thailand</strong> 出资，产品是 HOYA 的产品，数据由 HOYA 在学术会议发布。论文作者 Lam 与 To 收取 HOYA 版税，Tse / Lam / To 持有近视治疗相关专利；而本次核验中含 ±SE 的最完整 12 个月表格，正出自 HOYA 赞助的 Myopia Profile 综述。演讲者是眼科领域的 KOL，频道简介里挂着两家自己的诊所，同时披露自己是 Amazon 联盟营销计划的参与者、视频含带货链接——<strong>但视频里没有 HOYA 赞助披露</strong>。科普与销售的边界并没有被严格隔开。</p>
 
-<p><strong>② 缺什么。</strong>视频没有给出置信区间、标准差、脱落率的分母、依从性的测量方式（佩戴时长是问卷还是镜片传感器）、屈光度验光是否盲法，以及试验是否注册、预方案是否公开。</p>
+<p><strong>② 缺什么。</strong>视频没有给出置信区间、标准差、脱落率的分母、依从性的测量方式（佩戴时长是问卷还是镜片传感器）、屈光度验光是否盲法。核验补上的还有：12 个月分臂人数与 p 值未在任何可获取稿件中披露；4–6 岁亚组 iQ 仅 n=16；12 个月累计脱落升至约 3%；周边近视力轻微下降 0.05–0.10 logMAR（约 2.5–4 个字母）；随机表由 Excel 随机数发生器生成（无中央随机系统）。</p>
 
-<p><strong>③ 发布状态。</strong>截至视频发布时（2026-03-19），这些是 6 个月中期数据，完整 12 个月与长期随访尚未同行评议发表。</p>
+<p><strong>③ 长期数据的陷阱。</strong>试验方案规定 <strong>12 个月后对照组交叉换用实验镜片</strong>，第二年全体使用实验镜片 → <strong>2 年及以后的数据没有同期对照组</strong>，"12 个月的效应能持续多久"将无法从后续数据里干净地回答。对投资者来说，这是比当前任何数字都更值得记住的一条。</p>
 
-<p><strong>④ 免责声明本身。</strong>视频简介里有完整的医疗免责声明：内容仅供教育，不构成医疗建议，具体诊断与治疗方案必须由眼科医生给出——这条声明和它自己的营销语气之间存在张力。</p>
+<p><strong>④ 发布状态。</strong>截至视频发布时（2026-03-19），这些是 6 个月中期数据；厂商自己在稿子里写了"interim data should not be interpreted as long-term outcomes"，视频描述也写了"Interim data suggests"——这一点作者没有隐瞒。完整 12 个月与长期随访尚未同行评议发表。</p>
+
+<p><strong>⑤ 免责声明本身。</strong>视频简介里有完整的医疗免责声明：内容仅供教育，不构成医疗建议，具体诊断与治疗方案必须由眼科医生给出——这条声明和它自己的营销语气之间存在张力。</p>
 
 <div class="note">
-  <strong>译者注 / 数据核验</strong>：视频中的关键数字（0.184 / 0.106 / 0.015 mm；-0.25 / -0.10 / +0.16 D；1.5% 脱落率；约 200 人；4–12 岁；平均 -2.50 D）均能在 HOYA 与行业媒体的 6 个月材料中找到对应表述，<strong>但它们属于厂商新闻稿与会议报告口径</strong>；"两倍效力"与"几乎零进展"是相对表述，其分母（对照组表现）本身偏小；视频发布后 3 个月公布的 12 个月数据已把结论按年龄段拆开（4–6 岁效力明显低于 7–12 岁）。详细核验表见站内核验记录 <code>docs/data-checks/miyosmart-iq-video-data-check.md</code>。凡未见于原始出处的数字，本文不作断言。
+  <strong>译者注 / 数据核验</strong>：本文对视频里的 13 个可核验断言逐条核过 → <strong>核实一致 9 条、有出入 3 条、无法核验 1 条</strong>；详细核验表见 <code>docs/data-checks/miyosmart-iq-video-data-check.md</code>。<br>
+  ① <strong>没有编造</strong>：视频引用的每个数字都能追溯到 APAO 2026 会议摘要 205567 的<strong>电子海报原件</strong>（202 例中国儿童，4–12 岁，双盲、安慰剂对照）。<br>
+  ② <strong>三处出入</strong>：单光组屈光度视频说 0.25，实为 <strong>0.264 D</strong>；iQ 组说 +0.16，实为 <strong>+0.136 D</strong>（高估约 18%）；脉络膜机制<strong>方向对、量级错</strong>（最多解释 5%–8% 的眼轴差，且"眼轴变短"在本试验从未发生）。<br>
+  ③ <strong>时效提醒</strong>：视频用的是 6 个月中期数据；ARVO 2026 的 12 个月终期数据里，iQ 组眼轴增长是 <strong>0.075 mm（×5）</strong>、效力从 92% 降到 77%，且按年龄段拆分后 4–6 岁只有 SER 65% / AL 44%。<br>
+  ④ <strong>无法核验</strong>：+0.136 D 的度数变浅归因，公开材料里没有可核数据。<br>
+  ⑤ <strong>未同行评议</strong>：截至 2026-11-15，疗效数字没有任何同行评议论文（方案与视觉功能已发表）。<br>
+  凡未见于原始出处的数字，本文不作断言。
 </div>
 
 <h2><span class="slide-no">10</span>三个人的行动清单<span class="en">Slide 10 · What to do next</span></h2>
@@ -251,7 +275,8 @@ li { margin: 8px 0; }
 <ul>
   <li>需求侧是硬需求：儿童近视率上升、近视进展不可逆、家长付费意愿高；</li>
   <li>但<strong>循证领先 ≠ 商业领先</strong>：高端镜片的定价、渠道、复购与支付方（医保/商保/学校筛查渠道）决定渗透曲线；</li>
-  <li>更值得盯的是：12 个月与 3 年期同行评议数据、4–6 岁段（学龄前）市场的真实渗透、以及是否出现第二梯队产品把同样的光学设计做便宜。</li>
+  <li>更值得盯的是：12 个月与 3 年期同行评议数据、4–6 岁段（学龄前）市场的真实渗透、以及是否出现第二梯队产品把同样的光学设计做便宜；</li>
+  <li>注意研究设计里的坑：<strong>12 个月后对照组交叉换片</strong> → 2 年及以后没有同期对照，"效果能持续多久"这个问题在公开数据里将永远无法被干净回答。这对估值是实打实的信息缺失。</li>
 </ul>
 
 <h2><span class="slide-no">11</span>英文原文：关键段落<span class="en">Slide 11 · Key English passages</span></h2>
@@ -276,11 +301,15 @@ li { margin: 8px 0; }
 <summary style="cursor: pointer; font-size: 15px; color: #555; margin: 16px 0;">展开：视频链接与外部参考</summary>
 <div style="font-size: 13px; color: #777; line-height: 1.6; margin-top: 12px;">
 <p><strong>1.</strong> 原视频：<a href="https://www.youtube.com/watch?v=OQtKuY-nwM0">https://www.youtube.com/watch?v=OQtKuY-nwM0</a>（MYOPIA MADE simple，2026-03-19，约 8 分 20 秒）</p>
-<p><strong>2.</strong> HOYA Vision Care：《MiYOSMART iQ – 6-month clinical evidence》（APAO 2026，香港，2026-02）</p>
-<p><strong>3.</strong> Eyewire+：《Hoya Vision Care Reports Myopia Control Trial Results for MiYOSMART iQ at ARVO》（ARVO 2026，12 个月结果：196 名儿童完成试验）</p>
-<p><strong>4.</strong> Optometry Times：《No myopia progression reported on average in 6-month trial assessing MiYOSMART iQ spectacle lenses》</p>
-<p><strong>5.</strong> Lam CSY, et al. Defocus Incorporated Multiple Segments (DIMS) spectacle lenses slow myopia progression: a 2-year randomised clinical trial. <em>Br J Ophthalmol.</em> 2020;104(3):363-368.（原版 DIMS 的同行评议证据）</p>
-<p><strong>6.</strong> Lam CSY, Leung TW, Zhang H. et al. Eight Years of Wearing DIMS Spectacle Lenses: User Experience and Myopia Control Outcomes. IMC 2024, Sanya.</p>
+<p><strong>2.</strong> APAO 2026 摘要 205567（6 个月数字的<strong>原始出处</strong>，电子海报原件）：<a href="https://2026.apaophth.org/abstract/?code=205567">2026.apaophth.org/abstract/?code=205567</a></p>
+<p><strong>3.</strong> HOYA Vision Care：《MiYOSMART iQ – 6-month clinical evidence》（2026-02-08）与 ARVO 12 个月稿（2026-04/05）</p>
+<p><strong>4.</strong> Eyewire+ / Optometry Times / AOP / Ophthalmology Management 对 ARVO 2026 12 个月结果的报道</p>
+<p><strong>5.</strong> Hon Y, et al. <em>PLOS ONE</em> 2025;20(10):e0335061（本试验的<strong>方案</strong>，同行评议）</p>
+<p><strong>6.</strong> Lam CSY, et al. Defocus Incorporated Multiple Segments (DIMS) spectacle lenses slow myopia progression: a 2-year randomised clinical trial. <em>Br J Ophthalmol.</em> 2020;104(3):363-368.（原版 DIMS 的同行评议证据）</p>
+<p><strong>7.</strong> Chun RKM, et al. <em>Eye Vis</em> 2023;10:39（DIMS 脉络膜二次分析）</p>
+<p><strong>8.</strong> Atchison DA, Charman WN. <em>Ophthalmic Physiol Opt</em> 2026;46(6):1352-1365（独立综述：眼镜类基准约 50%）</p>
+<p><strong>9.</strong> Lanca C, et al. <em>Front Public Health</em> 2023;11:1125000（12 个 RCT 系统综述）</p>
+<p><strong>10.</strong> 试验注册：NCT05888792、NCT05888805</p>
 </div>
 </details>
 
