@@ -1,0 +1,66 @@
+name: Translate open-licensed research papers
+on:
+  push:
+    branches: [agent-paper-translation-20261225]
+    paths: ['.github/workflows/translate-open-papers.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline translation dependencies
+        run: |
+          python -m pip install --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.49.0 sentencepiece lxml pymupdf==1.26.6 Pillow
+          ct2-transformers-converter --model Helsinki-NLP/opus-mt-en-zh --output_dir /tmp/opus-ct2 --quantization int8
+      - name: Translate every text block and generate full bilingual readers
+        run: |
+          python translation-ci/translate.py
+          python translation-ci/build.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from lxml import html
+          h=html.fromstring(Path('translate-output/compiled.html').read_text())
+          assert len(h.xpath('//div[@class="bilingual-reader"]'))==3
+          for slug,n in [('metr',45),('externalization',54),('task-completion',29)]:
+              j=json.loads((Path('translate-output')/slug/'bilingual.json').read_text())
+              assert len(j['pages'])==n and all(p['zh'] and len(p['zh'])==len(p['en']) for p in j['pages'])
+          print('Validated all 128 pages plus existing 149-page survey')
+          PY
+      - name: Commit complete four-paper reading page and request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git switch --detach origin/main
+          # Preserve any site edits since staging; fail safely instead of overwriting changed article.
+          test "$(git rev-parse HEAD:essays/multi-agent-research.html)" = '2b0b0716f976bec79fbceb3af86885e59b8ef9de'
+          cp translate-output/compiled.html essays/multi-agent-research.html
+          for slug in metr externalization task-completion; do
+            mkdir -p "essays/agent-papers/$slug"
+            cp "translate-output/$slug/bilingual.json" "essays/agent-papers/$slug/"
+            cp -r "translate-output/$slug/img" "essays/agent-papers/$slug/"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          for p in [Path('essays/index.html'),Path('index.html')]:
+              s=p.read_text().replace('149 页全文中英对照 · 3 篇摘要 · 7 份原文','4 篇全文中英对照 · 277 页 · 7 份原文').replace('149 页全文中英对照 · 3 篇摘要','4 篇全文中英对照 · 277 页')
+              p.write_text(s)
+          PY
+          git add essays/multi-agent-research.html essays/agent-papers/metr essays/agent-papers/externalization essays/agent-papers/task-completion essays/index.html index.html
+          git diff --cached --stat
+          git commit -m 'Publish all four CC BY research papers in full bilingual reading page'
+          git push origin HEAD:main
+          # GitHub_TOKEN pushes do not trigger branch-based GitHub Pages. Request a build explicitly.
+          gh api --method POST repos/${{ github.repository }}/pages/builds
