@@ -28,7 +28,7 @@ for slug,url in sources.items():
   pix=page.get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False)
   Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(folder/'img'/f'p{page.number+1:03d}.webp','WEBP',quality=82,method=5)
  print('Verified all source pages and rendered original graphics:',slug,len(doc),flush=True)
-MODEL='Helsinki-NLP/opus-mt-en-zh'
+MODEL='/tmp/opus-safe'
 T=MarianTokenizer.from_pretrained(MODEL)
 translator=ctranslate2.Translator('/tmp/opus-ct2',device='cpu',compute_type='int8',intra_threads=max(1,(os.cpu_count() or 2)-1),inter_threads=1)
 for slug,n in [('metr',45),('externalization',54),('task-completion',29)]:

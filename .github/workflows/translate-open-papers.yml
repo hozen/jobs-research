@@ -19,7 +19,11 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.49.0 sentencepiece lxml pymupdf==1.26.6 Pillow
-          ct2-transformers-converter --model Helsinki-NLP/opus-mt-en-zh --output_dir /tmp/opus-ct2 --quantization int8
+          python - <<'PY2'
+          from huggingface_hub import snapshot_download
+          snapshot_download(repo_id='Helsinki-NLP/opus-mt-en-zh', revision='68e1208cb5c05563fa24b83785b660c65ba7b047', allow_patterns=['*.json','*.spm','model.safetensors'], local_dir='/tmp/opus-safe')
+          PY2
+          ct2-transformers-converter --model /tmp/opus-safe --output_dir /tmp/opus-ct2 --quantization int8
       - name: Translate every text block and generate full bilingual readers
         run: |
           python translation-ci/translate.py
