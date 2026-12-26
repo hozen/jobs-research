@@ -1,42 +1,66 @@
 {
   "PDA-002": {
-    "level":"benchmark",
-    "summary":"优先实地考察：碧云成熟生活圈，较新住宅、低密设计，公开原始四房约187.8㎡及其他大平层样本。开发商公开规划包含各组团独立景观。",
-    "check":"0.8为混合项目平台参考，公寓分期需独立核验；确认公共园林、运动设施实际开放、物业服务、楼栋安静度、通风采光和四卧。买入预算可能明显不足，租金高不代表逐年增长。",
-    "source":"https://www.shpdjq.com/product?id=18",
-    "sourceLabel":"开发商项目规划",
-    "sources":[{"url":"https://www.fang.com/xiaoqu/sh-1210131306/","label":"社区参考指标"},{"url":"https://sh.5i5j.com/ershoufang/200013607/a7r4/","label":"原始四房公开广告"}]
-  },
-  "PDA-009": {
-    "level":"benchmark",
-    "summary":"优先实地考察：平台容积率1.4，较新仁恒住宅，已见181.18㎡四房商品住宅挂牌；原楼盘资料列室内泳池、羽毛球、健身与瑜伽等。",
-    "check":"绿化率参考35%低于河滨城一期平台43%，不能只凭品牌认定品质更好；核实公寓组团、实际会所运营、地面安静度和唐镇生活便利/出行的取舍。",
-    "source":"https://www.fang.com/xiaoqu/sh-1211165408/",
-    "sourceLabel":"社区指标",
-    "sources":[{"url":"https://sh.focus.cn/loupan/12669.html","label":"历史楼盘设施资料（非当前开放证明）"},{"url":"https://www.taiwu.com/ershoufang/TWS2026090300395.html","label":"公开四房挂牌"},{"url":"https://mfang.58.com/sh/xinfang/xq100046371/xiangqing/","label":"河滨城一期对照"}]
+    "level": "benchmark",
+    "summary": "优先实地考察：碧云成熟生活圈，较新住宅、低密设计，公开原始四房约187.8㎡及其他大平层样本。开发商公开规划包含各组团独立景观。",
+    "check": "0.8为混合项目平台参考，公寓分期需独立核验；确认公共园林、运动设施实际开放、物业服务、楼栋安静度、通风采光和四卧。买入预算可能明显不足，租金高不代表逐年增长。",
+    "source": "https://www.shpdjq.com/product?id=18",
+    "sourceLabel": "开发商项目规划",
+    "sources": [
+      {
+        "url": "https://www.fang.com/xiaoqu/sh-1210131306/",
+        "label": "社区参考指标"
+      },
+      {
+        "url": "https://sh.5i5j.com/ershoufang/200013607/a7r4/",
+        "label": "原始四房公开广告"
+      }
+    ]
   },
   "PDA-015": {
-    "level":"resource",
-    "summary":"成熟环境潜力：碧云区位、平台全盘低密与60%绿化参考、绿城物业、公寓有206.29㎡四房公开历史成交记录。与河滨城相比，优先核实园林和视野。",
-    "check":"全盘包含别墅，1.5和60%不等于公寓独立地块；2004年平台参考建成年代较早，重点检查物业现状、楼栋老化、电梯、防水及实际水景、会所和步行生活，不能假设长期维护优于河滨城。",
-    "source":"https://www.fang.com/xiaoqu/sh-1210632264/",
-    "sourceLabel":"全项目指标",
-    "sources":[{"url":"https://sh.5i5j.com/sold/825577441.html","label":"公寓四房已售记录"}]
+    "level": "resource",
+    "summary": "成熟环境潜力：碧云区位、平台全盘低密与60%绿化参考、绿城物业、公寓有206.29㎡四房公开历史成交记录。与河滨城相比，优先核实园林和视野。",
+    "check": "全盘包含别墅，1.5和60%不等于公寓独立地块；2004年平台参考建成年代较早，重点检查物业现状、楼栋老化、电梯、防水及实际水景、会所和步行生活，不能假设长期维护优于河滨城。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210632264/",
+    "sourceLabel": "全项目指标",
+    "sources": [
+      {
+        "url": "https://sh.5i5j.com/sold/825577441.html",
+        "label": "公寓四房已售记录"
+      }
+    ]
   },
   "PDA-022": {
-    "level":"resource",
-    "summary":"园林与大平层潜力：平台容积率1.72、绿化48.3%，有224.36㎡和294.78㎡四房公开广告，空间与景观具有升级可能。",
-    "check":"需确认实际分期、园林和会所维护、室内装修审美是否接受（不能用豪装标签代替）、卧室采光及临路风险。大户型持有成本与出行便利必须与河滨城比较。",
-    "source":"https://www.fang.com/xiaoqu/sh-1210691818/",
-    "sourceLabel":"社区指标",
-    "sources":[{"url":"https://m.fang.com/esf/sh/8_1015527678.html","label":"224.36㎡四房广告"},{"url":"https://m.fang.com/esf/sh/8_1022443029.html","label":"294.78㎡四房广告"}]
+    "level": "resource",
+    "summary": "园林与大平层潜力：平台容积率1.72、绿化48.3%，有224.36㎡和294.78㎡四房公开广告，空间与景观具有升级可能。",
+    "check": "需确认实际分期、园林和会所维护、室内装修审美是否接受（不能用豪装标签代替）、卧室采光及临路风险。大户型持有成本与出行便利必须与河滨城比较。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210691818/",
+    "sourceLabel": "社区指标",
+    "sources": [
+      {
+        "url": "https://m.fang.com/esf/sh/8_1015527678.html",
+        "label": "224.36㎡四房广告"
+      },
+      {
+        "url": "https://m.fang.com/esf/sh/8_1022443029.html",
+        "label": "294.78㎡四房广告"
+      }
+    ]
   },
   "PDA-003": {
-    "level":"conditional",
-    "summary":"低密空间潜力：平台容积率1.0，住宅设计为5层大平层，历史资料列240–320㎡三至四房、景观及会所。",
-    "check":"2015年央广报道过部分业主反映地暖、渗漏/霉变、串味等质量问题；历史报道不是当前故障证明。必须实地核验该套维修整改、地下室、管线和会所现状；在核验前不作优先迁居推荐。",
-    "source":"https://www.fang.com/xiaoqu/sh-1210681904/",
-    "sourceLabel":"社区参考指标",
-    "sources":[{"url":"https://www.ela.cn/index.php?a=show&g=portal&id=6472&m=index","label":"历史景观与项目设计资料"},{"url":"https://fdc.rednet.cn/c/2015/06/15/637813.htm","label":"2015年质量问题报道"}]
+    "level": "conditional",
+    "summary": "低密空间潜力：平台容积率1.0，住宅设计为5层大平层，历史资料列240–320㎡三至四房、景观及会所。",
+    "check": "2015年央广报道过部分业主反映地暖、渗漏/霉变、串味等质量问题；历史报道不是当前故障证明。必须实地核验该套维修整改、地下室、管线和会所现状；在核验前不作优先迁居推荐。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210681904/",
+    "sourceLabel": "社区参考指标",
+    "sources": [
+      {
+        "url": "https://www.ela.cn/index.php?a=show&g=portal&id=6472&m=index",
+        "label": "历史景观与项目设计资料"
+      },
+      {
+        "url": "https://fdc.rednet.cn/c/2015/06/15/637813.htm",
+        "label": "2015年质量问题报道"
+      }
+    ]
   }
 }
