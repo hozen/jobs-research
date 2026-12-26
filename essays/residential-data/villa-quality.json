@@ -1,0 +1,58 @@
+{
+  "PDV-024": {
+    "level": "benchmark",
+    "summary": "低密、成熟生活圈与统一租赁运营，具备综合生活升级潜力。",
+    "check": "仅租不售；北区实际在管服务、运动设施开放、四卧租金与步行路线仍需核验。",
+    "source": "https://www.shpdjq.com/newsDetail?id=4986",
+    "sourceLabel": "运营方（2026年3月）"
+  },
+  "PDV-025": {
+    "level": "benchmark",
+    "summary": "低密、成熟生活圈与统一租赁运营，具备综合生活升级潜力。",
+    "check": "仅租不售；南区门牌、实际在管服务、运动设施开放及具体租金仍需核验。",
+    "source": "https://www.shpdjq.com/newsDetail?id=4986",
+    "sourceLabel": "运营方（2026年3月）"
+  },
+  "PDV-001": {
+    "level": "benchmark",
+    "summary": "低密度园林、成熟植被、较大空间与碧云生活圈，具有整体升级潜力。",
+    "check": "平台容积率仅供参考；需确认分期维护、花园权利、实际安静程度和会所开放，出售样本价格高。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210023178/",
+    "sourceLabel": "社区平台资料"
+  },
+  "PDV-163": {
+    "level": "benchmark",
+    "summary": "世纪公园一带的城市配套与低密别墅形态兼具，具有整体升级潜力。",
+    "check": "会所和公共环境现状、实际步行和噪声需实地核验；出售样本价格高。",
+    "source": "https://m.fang.com/xiaoqu/sh/1210094601.html",
+    "sourceLabel": "社区平台资料"
+  },
+  "PDV-005": {
+    "level": "resource",
+    "summary": "低密独栋、庭院土地与建筑空间是主要优势。",
+    "check": "花园权利、通勤、步行生活、交通声及物业现状仍需核验；出售样本价格高。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210034918/",
+    "sourceLabel": "社区平台资料"
+  },
+  "PDV-115": {
+    "level": "resource",
+    "summary": "东郊花园的低密独栋和庭院资源值得对标。",
+    "check": "本期独立容积率、具体花园、维护、物业及价格证据不足；不能套用一期指标。",
+    "source": "https://www.fang.com/xiaoqu/sh-1210034918/",
+    "sourceLabel": "项目平台资料"
+  },
+  "PDV-004": {
+    "level": "resource",
+    "summary": "东郊花园的低密及庭院资源值得对标。",
+    "check": "三期独立资源、物业运营及安静程度需补证，尚无具体价格样本。",
+    "source": "https://mfang.58.com/sh/xinfang/xq100374912/xiangqing/",
+    "sourceLabel": "分期平台资料"
+  },
+  "PDV-129": {
+    "level": "garden",
+    "summary": "重点寻找约200㎡两层四卧小独栋与大花园；具有家庭空间升级潜力。",
+    "check": "仅限优质具体独栋，非整个弄号均达标；须核实花园面积与权利、实际物业、维护、通学及高架噪声。广告样本不是当前可成交价。 最低价样本为双拼，不等同四房小独栋。",
+    "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
+    "sourceLabel": "官方管理地址资料（不证明物业现状）"
+  }
+}
