@@ -391,6 +391,7 @@ var La={items:[
 {id:"walk",title:"上午可选 · 破釜酒吧与千禧桥",group:"其他",city:"伦敦",visit:"2027-02-11",time:"",action:"2027-02-11",kind:"自由参观",description:"退房并寄存行李后，视时间选逛利德贺市场、博罗市场旁的 Stoney Street 或千禧桥。下午取回行李，前往盖特维克机场。",url:"https://www.google.com/maps/dir/Leadenhall+Market,+London/7+Stoney+Street,+London/Millennium+Bridge,+London/",hp:!0,status:"免预约",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"gat",destination:"上海",arrivalDate:"2027-02-13",title:"早班机返程 · 伦敦盖特维克机场（LGW）",group:"交通",city:"盖特维克",visit:"2027-02-12",time:"",action:"2027-01-28",kind:"核对订单",description:"早上退房，前往盖特维克机场值机。按机票确认起飞时间、出发航站楼和值机截止时间，预留航站楼之间的换乘时间。",url:"https://www.gatwickairport.com/",hp:!1,status:"待核实",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"transfer-lgw",rev:0,updated:"",checkout:"",title:"下午转场 · 伦敦市区至盖特维克机场",group:"交通",visit:"2027-02-11",time:"",city:"伦敦",status:"待核实",kind:"核对交通",action:"2027-01-28",hp:!1,release:"",note:"",update:"",cancel:"",description:"取回行李后前往伦敦 Victoria 站，乘火车到 Gatwick Airport 站。出站后按指示前往机场住宿地点。",url:"https://www.gatwickexpress.com/"},
+{"id":"airtag","title":"购买 AirTag · 行李定位","group":"其他","city":"上海","visit":"2027-01-30","action":"2027-01-16","prepReminder":true,"kind":"出发前两周","status":"待购买","description":"1 月 16 日购买 AirTag。去爱丁堡的 1 大 2 中三个箱子各放一个，若伦敦寄存的大箱也要定位，共备 4 个。出发前完成配对，按箱子命名，在「查找」里逐个测试。","time":"","checkout":"","release":"","url":"","hp":false,"note":"","update":"","cancel":"","rev":0,"updated":""},
 {title:"四人旅行保险",group:"其他",city:"上海",visit:"2027-01-30",checkout:"",time:"",action:"2026-12-21",kind:"待购买 · 提前 40 天跟进",description:"建议 12 月 31 日前买好，提前 30 天。保障需覆盖 2027 年 1 月 30 日离沪至 2 月 13 日抵沪，共 15 个自然日。核对四人名单、起止时区和生效时间，确认医疗救援、行程取消及延误条款。投保后保存电子保单和救援电话。目标日期可调整，投保时限以条款为准。",hp:!1,url:"",status:"待订",release:"",cancel:"",note:"",update:"",id:"travel-insurance",rev:0,updated:""},
 {estimate:true,group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"牛津 · 英文私人访校导览",city:"牛津",visit:"2027-02-08",time:"10:00",action:"2026-12-22",description:"暂排 10:00–11:30，优先约毕业生，聊人文、艺术、心理学和导师制。请导游在博德利图书馆附近结束。新学院可选，博德利和基督堂各自核票。",url:"https://cambridgealumnitours.co.uk/tours/private-oxford-university-college-walking-tour-led-by-university-alumni/",id:"oxford-guide",rev:0,updated:""},
 {estimate:true,group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"剑桥 · 英文私人访校导览",city:"剑桥",visit:"2027-02-09",time:"10:00",action:"2026-12-22",description:"暂排 10:00–11:30，优先约毕业生，询问专业选择、督导课和学生生活。若含国王学院礼拜堂，全程约 2.5 小时，先问清门票和参观范围。",url:"https://cambridgealumnitours.co.uk/tours/private-walking/",id:"cambridge-guide",rev:0,updated:""},
@@ -412,6 +413,7 @@ for(let day=Date.parse(La.days[0]);day<=Date.parse(La.days[1]);day+=864e5)
   qe.push(new Date(day).toISOString().slice(0,10));
 
 function timeLabel(item){
+  if(item.prepReminder)return item.city+" · 行前准备";
   if(item.destination){
     const arrive=item.arrivalDate?Yu(item.arrivalDate)+" ":"";
     const start=item.time?(item.estimate?"暂排 ":"")+item.time+" 出发":"出发（时间待定）";
@@ -422,6 +424,7 @@ function timeLabel(item){
   return item.city+" · "+(item.time?(item.estimate?"暂排 ":"")+item.time+(item.endTime?"–"+item.endTime:""):"时间待定");
 }
 function dayTime(item){
+  if(item.prepReminder)return "行前";
   if(item.destination)return item.time||"待定";
   return item.time?(item.time+(item.endTime?"–"+item.endTime:"")):"待定";
 }
@@ -719,13 +722,16 @@ function calendarFile(item){
   const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jobs Research//UK Travel 2027//ZH-CN","CALSCALE:GREGORIAN"];
   for(const event of events){
     lines.push(...event.lines,"DTSTAMP:"+stamp,"SUMMARY:"+calendarText(event.name),
-      "LOCATION:"+calendarText(event.place),"DESCRIPTION:"+calendarText(event.notes),"END:VEVENT");
+      "LOCATION:"+calendarText(event.place),"DESCRIPTION:"+calendarText(event.notes));
+    if(item.prepReminder) lines.push("BEGIN:VALARM","ACTION:DISPLAY","TRIGGER;VALUE=DATE-TIME:"+item.action.replaceAll("-","")+"T020000Z","DESCRIPTION:"+calendarText(item.title),"END:VALARM");
+    lines.push("END:VEVENT");
   }
   lines.push("END:VCALENDAR");
   const content=lines.map(foldCalendarLine).join("\r\n")+"\r\n";
   return new File([content],item.visit+"-"+item.id+".ics",{type:"text/calendar;charset=utf-8"});
 }
 function CalendarActions({item,detail=false}){
+  if(item.prepReminder) item={...item,visit:item.action};
   const [message,setMessage]=ua.useState("");
   if(!Ai(item))return null;
   function download(){
