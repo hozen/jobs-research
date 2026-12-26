@@ -1,0 +1,1692 @@
+[
+  {
+    "id": "PDA-001",
+    "name": "四季雅苑（公寓）",
+    "area": "世纪公园",
+    "address": "花木路1983弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 0.4,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.fang.com/xiaoqu/strategy/sh/1210988730.html",
+      "https://www.huxing.com/xiaoqu-e6dc5c1e367911ee90eb00f1f30222b6-sijiyayuan%28gongyu%29.html"
+    ],
+    "notes": "混合社区参考值；公寓产权、组团与服务式公寓范围待核",
+    "related_villa_ids": [
+      "PDV-163"
+    ],
+    "geo": {
+      "lat": 31.21984,
+      "lng": 121.56977,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://www.amap.com/place/B00155L3FW",
+      "label": "四季雅苑(柳杉路)",
+      "address": "上海市浦东新区花木路1983弄"
+    },
+    "observations": [
+      {
+        "date": "2026-09",
+        "kind": "asking",
+        "rent_rmb_month": 23000,
+        "area_sqm": 161.85,
+        "rooms": "3室2厅",
+        "source": "https://m.lianjia.com/chuzu/sh/brand/200301001000/lianyang/lc200500000001rp7/",
+        "note": "平台页面快照月份，挂牌非签约",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-002",
+    "name": "碧云尊邸",
+    "area": "碧云",
+    "address": "碧云路338弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 0.8,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210131306/"
+    ],
+    "notes": "项目含联排，公寓组团容积率待核",
+    "related_villa_ids": [
+      "PDV-026"
+    ],
+    "geo": {
+      "lat": 31.236593,
+      "lng": 121.578831,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://www.amap.com/place/B0L3Y9JJIW",
+      "label": "mYSTEPS life大型健身空间(碧云尊邸店)",
+      "address": "上海市浦东新区碧云路420弄20-27号的碧云尊邸项目地下一层部分、一层及二层部..."
+    },
+    "observations": [
+      {
+        "date": "2026-08-23",
+        "kind": "asking",
+        "rent_rmb_month": 59000,
+        "area_sqm": 224.29,
+        "rooms": "4室2厅3卫",
+        "source": "https://www.taiwu.com/zufang/TWZ2026082200623-1.html",
+        "note": "挂牌时间，不代表空置起点",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-12",
+        "kind": "asking",
+        "rent_rmb_month": 62800,
+        "area_sqm": 259.17,
+        "rooms": "4室2厅",
+        "source": "https://www.taiwu.com/zufang/TWZ2026121400822-1.html",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "asking",
+        "rent_rmb_month": 53000,
+        "area_sqm": 221.13,
+        "rooms": "5室2厅3卫",
+        "source": "https://sh.zu.anjuke.com/fangyuan/4739893278597120",
+        "note": "同面积跨平台房源可能重复",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-12-06",
+        "kind": "asking",
+        "rent_rmb_month": 59800,
+        "area_sqm": 221.13,
+        "rooms": "5室2厅3卫",
+        "source": "https://sh.zu.anjuke.com/fangyuan/4868779411024909",
+        "note": "同面积跨平台房源可能重复",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-003",
+    "name": "万科五玠坊",
+    "area": "三林",
+    "address": "杨南路1705弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.0,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210681904/",
+      "https://www.focus.cn/xf/sh-12442/"
+    ],
+    "notes": "低密大平层；2014年平台建成年代",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-11-30",
+        "kind": "asking",
+        "rent_rmb_month": 33000,
+        "area_sqm": null,
+        "rooms": "待核",
+        "source": "https://sh.58.com/zufang/88092611339355x.shtml",
+        "note": "挂牌更新，面积待核",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-004",
+    "name": "浦江海德",
+    "area": "前滩",
+    "address": "梁月路169弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": null,
+    "far_range": [
+      1.0,
+      1.5
+    ],
+    "status": "平台口径冲突",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210131690/",
+      "https://www.taiwu.com/xiaoqu/E00116542.html"
+    ],
+    "notes": "两平台口径冲突，2022年交付资料",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-12-12",
+        "kind": "asking",
+        "rent_rmb_month": 45000,
+        "area_sqm": 174,
+        "rooms": "4室2厅",
+        "source": "https://sh.zu.anjuke.com/fangyuan/4876824532624384",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-005",
+    "name": "广洋新景苑",
+    "area": "联洋",
+    "address": "柳杉路99弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.1,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://poi.mapbar.com/shanghai/MAPIQPHEZPSBXETASNTWC",
+      "https://zu.fang.com/sh/chuzu/8_1019761251_1.htm"
+    ],
+    "notes": "容积率为平台社区口径；需核实具体公寓门牌及混合形态",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2024-09-02",
+        "kind": "signed",
+        "rent_rmb_month": 8800,
+        "area_sqm": 114.47,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/lianyang/a5/",
+        "note": "签约列表；与后续两房不是同一户型",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-10-25",
+        "kind": "asking",
+        "rent_rmb_month": 19800,
+        "area_sqm": 114.47,
+        "rooms": "2室2厅",
+        "source": "https://www.taiwu.com/zufang/TWZ2026102400616-1.html",
+        "note": "挂牌非签约，不作增长比较",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-006",
+    "name": "金色碧云",
+    "area": "碧云",
+    "address": "白桦路266弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.2,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://sh.dushiquan.net/xiaoqu/37225/",
+      "https://mfang.58.com/sh/xinfang/xq100028778/xiangqing/"
+    ],
+    "notes": "有签约样本；住宅品质待实地核实",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2024-04-26",
+        "kind": "signed",
+        "rent_rmb_month": 10500,
+        "area_sqm": 96.91,
+        "rooms": "2室1厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r2/",
+        "note": "公开签约样本；不同房源",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2024-05-24",
+        "kind": "signed",
+        "rent_rmb_month": 9500,
+        "area_sqm": 100.68,
+        "rooms": "2室1厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r2/",
+        "note": "公开签约样本；不同房源",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2024-06-29",
+        "kind": "signed",
+        "rent_rmb_month": 12000,
+        "area_sqm": 130.84,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r3/",
+        "note": "公开签约样本；其他面积段",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-05-17",
+        "kind": "signed",
+        "rent_rmb_month": 11000,
+        "area_sqm": 96.74,
+        "rooms": "2室1厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r2/",
+        "note": "公开签约样本；不同房源",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-10-05",
+        "kind": "signed",
+        "rent_rmb_month": 8000,
+        "area_sqm": 96.91,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r2/",
+        "note": "公开签约样本；不同房源",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-007",
+    "name": "中海御景熙岸（公寓）",
+    "area": "康桥",
+    "address": "秀沿西路258弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.2,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.anjuke.com/sh/community/370146/"
+    ],
+    "notes": "混合项目；公寓实际组团待核",
+    "related_villa_ids": [
+      "PDV-180"
+    ],
+    "geo": {
+      "lat": 31.129512,
+      "lng": 121.52979,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://ditu.amap.com/place/B00156D6LC",
+      "label": "中海·御景熙岸",
+      "address": "上海市浦东新区秀沿西路258弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-008",
+    "name": "银泰花园（公寓）",
+    "area": "碧云",
+    "address": "蓝天路368弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.37,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210008727/"
+    ],
+    "notes": "公寓分项；另有别墅分项",
+    "related_villa_ids": [
+      "PDV-071"
+    ],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-05-24",
+        "kind": "signed",
+        "rent_rmb_month": 9700,
+        "area_sqm": 113.35,
+        "rooms": "3室1厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r3/",
+        "note": "同面积不等于同套；精装等差异待核",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-06-14",
+        "kind": "signed",
+        "rent_rmb_month": 12000,
+        "area_sqm": 112.59,
+        "rooms": "3室1厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r3/",
+        "note": "同面积不等于同套；精装等差异待核",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-09-17",
+        "kind": "asking",
+        "rent_rmb_month": 14000,
+        "area_sqm": 113.35,
+        "rooms": "3室2厅",
+        "source": "https://www.taiwu.com/zufang/TWZ2026091700874-1.html",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-10-14",
+        "kind": "signed",
+        "rent_rmb_month": 12800,
+        "area_sqm": 113.35,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/putuoqup5r1/a5p7/",
+        "note": "同面积不等于同套；精装等差异待核",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-009",
+    "name": "仁恒东郊花园",
+    "area": "唐镇",
+    "address": "玉盘北路288弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.4,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1211165408/"
+    ],
+    "notes": "公寓和其他产品组团需核实",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.225399,
+      "lng": 121.67062,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00157HKRG",
+      "label": "仁恒东郊花园",
+      "address": "玉盘北路288弄"
+    },
+    "observations": [
+      {
+        "date": "2024-06-17",
+        "kind": "signed",
+        "rent_rmb_month": 8000,
+        "area_sqm": 90.41,
+        "rooms": "3室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-010",
+    "name": "张江汤臣豪园（一、二期）",
+    "area": "张江",
+    "address": "晨晖路377弄（一期）；二期待核",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.4,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210609636/",
+      "https://www.fang.com/xiaoqu/sh-1210725904/"
+    ],
+    "notes": "一期、二期需分期研究；勿与龙东大道汤臣豪园混淆",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2023-09-03",
+        "kind": "signed",
+        "rent_rmb_month": 14000,
+        "area_sqm": 139.94,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/zhangjiang/p7r3/",
+        "note": "二期；与一期不可直接比较",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-09-03",
+        "kind": "signed",
+        "rent_rmb_month": 10500,
+        "area_sqm": 179.76,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/zhangjiang/p7r3/",
+        "note": "一期；不同面积不可直接比较",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-011",
+    "name": "碧云东方公寓",
+    "area": "碧云",
+    "address": "红枫路300弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.5,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210068225/"
+    ],
+    "notes": "住宅组团口径待核",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-08-23",
+        "kind": "asking",
+        "rent_rmb_month": 11600,
+        "area_sqm": 88.27,
+        "rooms": "1室2厅",
+        "source": "https://sh.centanet.com/zufang/jinqiao-biyun/g2/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-012",
+    "name": "浦东世纪花园（东西区）",
+    "area": "花木",
+    "address": "银霄路100弄（西区）；东区门牌待核",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.5,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00114974.html",
+      "https://www.taiwu.com/xiaoqu/E00116984.html"
+    ],
+    "notes": "两区同为平台参考1.5；历史签约称一期，须继续核对分期",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2025-06-08",
+        "kind": "signed",
+        "rent_rmb_month": 12500,
+        "area_sqm": 106.05,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/huamu/a4r2/",
+        "note": "一期",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2025-12-10",
+        "kind": "signed",
+        "rent_rmb_month": 12000,
+        "area_sqm": 151.36,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/pudongxinqu/a7o5p7/",
+        "note": "一期",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-03-24",
+        "kind": "signed",
+        "rent_rmb_month": 15000,
+        "area_sqm": 146.44,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leaseds/pudongxinqu/a7o5p7/",
+        "note": "一期；不同户型不能直接比较",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-10-21",
+        "kind": "asking",
+        "rent_rmb_month": 15500,
+        "area_sqm": 147.38,
+        "rooms": "3室2厅",
+        "source": "https://www.taiwu.com/zufang/TWZ2026102100462-1.html",
+        "note": "西区挂牌",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-013",
+    "name": "绿城玉兰花园",
+    "area": "唐镇",
+    "address": "齐爱路99弄（一期）、168弄（二期）",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.5,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00115398.html",
+      "https://www.taiwu.com/xiaoqu/E00115475.html"
+    ],
+    "notes": "租赁样本来自二期；两地图参照点分别对应分期",
+    "related_villa_ids": [
+      "PDV-118",
+      "PDV-187"
+    ],
+    "geo": {
+      "lat": 31.217513,
+      "lng": 121.654365,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://ditu.amap.com/place/B0015747OG",
+      "label": "绿城·玉兰花园臻园",
+      "address": "上海市浦东新区齐爱路168弄1-188号"
+    },
+    "observations": [
+      {
+        "date": "2024-07-06",
+        "kind": "signed",
+        "rent_rmb_month": 8800,
+        "area_sqm": 90,
+        "rooms": "3室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "二期",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2025-05-19",
+        "kind": "signed",
+        "rent_rmb_month": 8000,
+        "area_sqm": 133.43,
+        "rooms": "2室2厅",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a6r2/",
+        "note": "二期；面积户型不同",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-10-12",
+        "kind": "asking",
+        "rent_rmb_month": 11000,
+        "area_sqm": 90,
+        "rooms": "3房（待核）",
+        "source": "https://sh.5i5j.com/zufang/200035268/a3/",
+        "note": "二期挂牌，不能认定同比上涨",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-014",
+    "name": "毕加索小镇二期（公寓）",
+    "area": "唐镇",
+    "address": "银樽路58弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.5,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://msh.dushiquan.net/xiaoqu/37583/"
+    ],
+    "notes": "改善型初筛，品质待核",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2023-07-09",
+        "kind": "signed",
+        "rent_rmb_month": 7900,
+        "area_sqm": 90.42,
+        "rooms": "3室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2024-11-19",
+        "kind": "signed",
+        "rent_rmb_month": 6500,
+        "area_sqm": 90,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "不同卧室数",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-015",
+    "name": "世茂湖滨花园（公寓）",
+    "area": "碧云",
+    "address": "明月路188弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.5,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210632264/"
+    ],
+    "notes": "混合社区参考值，别墅分项平台另报1.96；须核实组团",
+    "related_villa_ids": [
+      "PDV-112"
+    ],
+    "geo": {
+      "lat": 31.232229,
+      "lng": 121.575764,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://www.amap.com/place/B00154DDXL",
+      "label": "世茂湖滨花园(西北1门)",
+      "address": "上海市浦东新区明月路188弄1-109号世茂湖滨花园"
+    },
+    "observations": [
+      {
+        "date": "2025-02-27",
+        "kind": "signed",
+        "rent_rmb_month": 20000,
+        "area_sqm": 207,
+        "rooms": "3室2厅3卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/r3/",
+        "note": "公开签约样本",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-016",
+    "name": "保利金爵公寓",
+    "area": "唐镇",
+    "address": "创新西路300弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.55,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.fang.com/xiaoqu/strategy/sh/1210489862.html"
+    ],
+    "notes": "改善型初筛，品质待核",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.203425,
+      "lng": 121.653096,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00155N7ZR",
+      "label": "保利金爵公寓",
+      "address": "创新西路300弄"
+    },
+    "observations": [
+      {
+        "date": "2023-11-05",
+        "kind": "signed",
+        "rent_rmb_month": 6500,
+        "area_sqm": 90,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "3000元观察可能为异常/非完整整租，须核实",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2024-06-16",
+        "kind": "signed",
+        "rent_rmb_month": 7100,
+        "area_sqm": 90.06,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "3000元观察可能为异常/非完整整租，须核实",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2025-08-17",
+        "kind": "signed",
+        "rent_rmb_month": 3000,
+        "area_sqm": 90,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/tangzhen/a4o5/",
+        "note": "3000元观察可能为异常/非完整整租，须核实",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-017",
+    "name": "大华锦绣华城第1街区",
+    "area": "北蔡",
+    "address": "华绣路179弄、255弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.6,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210755400/"
+    ],
+    "notes": "第1街区，不能沿用其他街区位置",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-018",
+    "name": "碧桂园浦东星作",
+    "area": "泥城",
+    "address": "青鸟路599号",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.6,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210124804/"
+    ],
+    "notes": "改善型初筛，品质待核",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-019",
+    "name": "碧云新天地一期",
+    "area": "金桥",
+    "address": "长岛路825弄、823弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.66,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.fang.com/xiaoqu/strategy/sh/1210019679.html"
+    ],
+    "notes": "一期口径；其他分期单列观察",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-08-23",
+        "kind": "signed",
+        "rent_rmb_month": 8100,
+        "area_sqm": 96.04,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leased/826279998.html",
+        "note": "一期；列表同社区样本",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-09-09",
+        "kind": "signed",
+        "rent_rmb_month": 8700,
+        "area_sqm": 95.78,
+        "rooms": "2室2厅1卫",
+        "source": "https://sh.5i5j.com/leased/826279998.html",
+        "note": "一期；列表同社区样本",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-020",
+    "name": "浦发罗兰翡丽",
+    "area": "唐镇",
+    "address": "唐龙路华东路路口",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.7,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://house.leju.com/sh/129541/xinxi/"
+    ],
+    "notes": "楼盘介绍参考，项目及备案名待核",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-021",
+    "name": "中天碧云苑",
+    "area": "碧云",
+    "address": "碧云路333弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.72,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210030473/"
+    ],
+    "notes": "改善型初筛",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.237857,
+      "lng": 121.576764,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00155QIUY",
+      "label": "中天碧云苑",
+      "address": "碧云路333弄"
+    },
+    "observations": [
+      {
+        "date": "2024-08-20",
+        "kind": "signed",
+        "rent_rmb_month": 13800,
+        "area_sqm": 127.12,
+        "rooms": "3室2厅2卫",
+        "source": "https://sh.5i5j.com/leased/38856/",
+        "note": "公开签约样本；不同面积户型",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      },
+      {
+        "date": "2026-06-21",
+        "kind": "signed",
+        "rent_rmb_month": 10500,
+        "area_sqm": 97.4,
+        "rooms": "2室1厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/biyun/n2/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-022",
+    "name": "浦东星河湾",
+    "area": "北蔡",
+    "address": "锦绣路2580弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.72,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210691818/",
+      "https://www.taiwu.com/xiaoqu/E00116226.html"
+    ],
+    "notes": "高端大平层样本",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-09-25",
+        "kind": "asking",
+        "rent_rmb_month": 46000,
+        "area_sqm": 286.22,
+        "rooms": "4室2厅3卫",
+        "source": "https://m.fang.com/zf/sh/8_1017759867.html",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-11",
+        "kind": "asking",
+        "rent_rmb_month": 38000,
+        "area_sqm": 244,
+        "rooms": "4室2厅4卫",
+        "source": "https://zu.fang.com/sh/chuzu/8_1008789680_1.htm",
+        "note": "公开页面快照月份",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-023",
+    "name": "前滩东方逸品",
+    "area": "前滩",
+    "address": "海阳西路500弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.8,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00116191.html"
+    ],
+    "notes": "需核实大户型供给",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.150148,
+      "lng": 121.480976,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B0FFIAHIUL",
+      "label": "前滩东方逸品",
+      "address": "海阳西路500弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-024",
+    "name": "仁恒森兰雅苑一期",
+    "area": "森兰",
+    "address": "兰谷路1888号（参照）",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.8,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210737698/"
+    ],
+    "notes": "混合项目一期，实际公寓组团待查",
+    "related_villa_ids": [
+      "PDV-166"
+    ],
+    "geo": {
+      "lat": 31.298838,
+      "lng": 121.591628,
+      "system": "GCJ-02",
+      "precision": "同项目参照点（公寓独立定位待核）",
+      "source": "https://www.amap.com/place/B00155QUOY",
+      "label": "仁恒·森兰雅苑一期",
+      "address": "上海市浦东新区高行镇兰谷路1888号"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-025",
+    "name": "华丽家族花园",
+    "area": "联洋",
+    "address": "锦绣路666弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.87,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210009140/"
+    ],
+    "notes": "分期及品质待核",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.223455,
+      "lng": 121.557791,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00155KVKQ",
+      "label": "华丽家族花园",
+      "address": "锦绣路666弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-026",
+    "name": "水清木华",
+    "area": "联洋",
+    "address": "芳甸路333弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.9,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210021792/"
+    ],
+    "notes": "改善型初筛",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-027",
+    "name": "盛世年华",
+    "area": "源深",
+    "address": "羽山路100弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.9,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00115034.html"
+    ],
+    "notes": "物业形态和商品住宅产权待核",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.228646,
+      "lng": 121.538831,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00155R19M",
+      "label": "盛世年华花园",
+      "address": "羽山路100弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-028",
+    "name": "香梅花园一期",
+    "area": "花木",
+    "address": "锦绣路1650弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 1.9,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00116048.html"
+    ],
+    "notes": "一期口径",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.21094,
+      "lng": 121.538409,
+      "system": "GCJ-02",
+      "precision": "一期附近参照点",
+      "source": "https://www.amap.com/place/B0FFLG1QE6",
+      "label": "香梅花园",
+      "address": "锦绣路1650弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-029",
+    "name": "森兰名苑",
+    "area": "森兰",
+    "address": "兰谷路2300弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.0,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00116442.html",
+      "https://www.amap.com/place/B0HU3C0BGD"
+    ],
+    "notes": "改善型初筛",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-030",
+    "name": "陆家嘴中央公寓",
+    "area": "杨东",
+    "address": "东绣路99弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.1,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.fang.com/xiaoqu/strategy/sh/1210055374.html"
+    ],
+    "notes": "住宅分项；排除商住",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.214488,
+      "lng": 121.541007,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B00154DT8K",
+      "label": "陆家嘴中央公寓",
+      "address": "东绣路99弄"
+    },
+    "observations": [
+      {
+        "date": "2026-11-02",
+        "kind": "asking",
+        "rent_rmb_month": 19000,
+        "area_sqm": 161.29,
+        "rooms": "3室2厅1卫",
+        "source": "https://www.taiwu.com/zufang/TWZ2026110200457-1.html",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-12-13",
+        "kind": "asking",
+        "rent_rmb_month": 20000,
+        "area_sqm": 149.63,
+        "rooms": "3室2厅2卫",
+        "source": "https://www.taiwu.com/zufang/TWZ2026121300323-1.html",
+        "note": "入住日期与挂牌时间分离",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-031",
+    "name": "联洋花园二期",
+    "area": "联洋",
+    "address": "",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.1,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.taiwu.com/xiaoqu/E00116907.html"
+    ],
+    "notes": "二期平台参考；门牌及定位尚待核实",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-032",
+    "name": "金桥爱建园",
+    "area": "碧云",
+    "address": "",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.25,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://m.fang.com/xiaoqu/strategy/sh/1210012628.html"
+    ],
+    "notes": "对照组",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-08-01",
+        "kind": "signed",
+        "rent_rmb_month": 10000,
+        "area_sqm": 96.77,
+        "rooms": "3室1厅1卫",
+        "source": "https://sh.5i5j.com/leaseds/pudongxinqu/a4o5p7n2/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开平台签约记录（非官方网签）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-033",
+    "name": "仁恒河滨城",
+    "area": "联洋",
+    "address": "丁香路1599弄（一期）、1399弄（二期）；其他分期另核",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.3,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210069627/"
+    ],
+    "notes": "成熟高档公寓基准；分期容积率待核",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.230172,
+      "lng": 121.565527,
+      "system": "GCJ-02",
+      "precision": "二期参照点（丁香路1399弄）",
+      "source": "https://www.amap.com/place/B00154DDQ9",
+      "label": "仁恒河滨城",
+      "address": "丁香路1599弄（一期）、1399弄（二期）；其他分期另核"
+    },
+    "observations": [
+      {
+        "date": "2024-11-22",
+        "kind": "asking",
+        "rent_rmb_month": 31000,
+        "area_sqm": 224.87,
+        "rooms": "4室2厅1卫",
+        "source": "https://m.fang.com/zf/sh/3_424426728.html",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2025-08-01",
+        "kind": "asking",
+        "rent_rmb_month": 20000,
+        "area_sqm": 164.03,
+        "rooms": "3室",
+        "source": "https://m.fang.com/zf/sh/1_56145634.html",
+        "note": "二期",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      },
+      {
+        "date": "2026-12-02",
+        "kind": "asking",
+        "rent_rmb_month": 20000,
+        "area_sqm": 164.03,
+        "rooms": "3室2厅",
+        "source": "https://www.taiwu.com/zufang/TWZ2026120200968-1.html",
+        "note": "二期；与2025记录可能为同户型/重复，非签约",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-034",
+    "name": "九庐",
+    "area": "陆家嘴滨江",
+    "address": "滨江大道1773弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": 2.3,
+    "far_range": null,
+    "status": "平台参考；待规划核验",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.fang.com/xiaoqu/sh-1210130318/"
+    ],
+    "notes": "高档住宅对照组",
+    "related_villa_ids": [],
+    "geo": {
+      "lat": 31.242966,
+      "lng": 121.515497,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://www.amap.com/place/B0FFK8TW5R",
+      "label": "九庐",
+      "address": "滨江大道1773弄"
+    },
+    "observations": [],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  },
+  {
+    "id": "PDA-035",
+    "name": "碧云花园",
+    "area": "碧云",
+    "address": "碧云路777弄",
+    "scope": "公寓候选",
+    "role": "社区/分期研究",
+    "far": null,
+    "far_range": [
+      1.74,
+      2.6
+    ],
+    "status": "平台口径冲突",
+    "verified_date": "2026-12-26",
+    "sources": [
+      "https://www.jia.com/zxq/shanghai/lp-17854/xqcs/",
+      "https://www.taiwu.com/xiaoqu/E00114816.html"
+    ],
+    "notes": "项目/组团口径冲突；不作为确定容积率排序",
+    "related_villa_ids": [],
+    "geo": null,
+    "observations": [
+      {
+        "date": "2026-09-01",
+        "kind": "asking",
+        "rent_rmb_month": 38000,
+        "area_sqm": 268.06,
+        "rooms": "4室2厅",
+        "source": "https://sh.centanet.com/zufang/jinqiao-biyun/g2/",
+        "note": "",
+        "checked_date": "2026-12-26",
+        "evidence": "公开挂牌观察（非成交）"
+      }
+    ],
+    "cashflow": {
+      "annual_growth": null,
+      "vacancy_days": null,
+      "vacancy_pct": null,
+      "renewal_pct": null,
+      "net_yield_pct": null,
+      "status": "待验证"
+    },
+    "prices": []
+  }
+]
