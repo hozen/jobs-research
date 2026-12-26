@@ -2816,7 +2816,8 @@
     "sources": [
       "https://www.fang.com/xiaoqu/sh-1210763588/",
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html"
+      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2731%E5%BC%84/"
     ],
     "prices": [
       {
@@ -2846,13 +2847,19 @@
     ],
     "band": "low",
     "geo": {
-      "lat": 31.141634,
-      "lng": 121.577963,
-      "system": "GCJ-02",
-      "precision": "粗定位：一至三期共同参照点（非单期）",
-      "source": "https://ditu.amap.com/place/B00156D66G",
-      "label": "康桥半岛1-3期",
-      "address": "上海市浦东新区沪南路2727弄"
+      "lng": 121.57958471808183,
+      "lat": 31.14412730740374,
+      "system": "WGS84",
+      "precision": "独立门牌参照点（百度地图导航点换算；非测绘边界或栋号）",
+      "source": "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2731%E5%BC%84/",
+      "label": "沪南路2731弄",
+      "address": "上海市浦东新区沪南路2731弄",
+      "coordinate_original": {
+        "system": "BD09MC",
+        "x": 13535513,
+        "y": 3629681
+      },
+      "verified_date": "2026-12-26"
     }
   },
   {
@@ -3033,7 +3040,8 @@
     "sources": [
       "https://m.fang.com/xiaoqu/strategy/sh/1210763586.html",
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html"
+      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2729%E5%BC%84/"
     ],
     "prices": [
       {
@@ -3047,13 +3055,19 @@
     ],
     "band": "low",
     "geo": {
-      "lat": 31.141634,
-      "lng": 121.577963,
-      "system": "GCJ-02",
-      "precision": "粗定位：一至三期共同参照点（非单期）",
-      "source": "https://ditu.amap.com/place/B00156D66G",
-      "label": "康桥半岛1-3期",
-      "address": "上海市浦东新区沪南路2727弄"
+      "lng": 121.57454254988892,
+      "lat": 31.14354975752847,
+      "system": "WGS84",
+      "precision": "独立门牌参照点（百度地图导航点换算；非测绘边界或栋号）",
+      "source": "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2729%E5%BC%84/",
+      "label": "沪南路2729弄",
+      "address": "上海市浦东新区沪南路2729弄",
+      "coordinate_original": {
+        "system": "BD09MC",
+        "x": 13534950,
+        "y": 3629618
+      },
+      "verified_date": "2026-12-26"
     }
   },
   {
@@ -3710,7 +3724,7 @@
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
       "https://www.pudong.gov.cn/zwgk/ysqzzdgk-kqz/2022/310/264332/cb44d4b0ff844da5875d93e59e409182.pdf#page=3",
       "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
-      "https://www.pudong.gov.cn/zwgk/ysqzzdgk-kqz/2022/310/264332/cb44d4b0ff844da5875d93e59e409182.pdf#page=3"
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2727%E5%BC%84/"
     ],
     "prices": [
       {
@@ -3732,13 +3746,19 @@
     ],
     "band": "low",
     "geo": {
-      "lat": 31.141634,
-      "lng": 121.577963,
-      "system": "GCJ-02",
-      "precision": "粗定位：一至三期共同参照点（非单期）",
-      "source": "https://ditu.amap.com/place/B00156D66G",
-      "label": "康桥半岛1-3期",
-      "address": "上海市浦东新区沪南路2727弄"
+      "lng": 121.57226696745676,
+      "lat": 31.144092004318505,
+      "system": "WGS84",
+      "precision": "独立门牌参照点（百度地图导航点换算；非测绘边界或栋号）",
+      "source": "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2727%E5%BC%84/",
+      "label": "沪南路2727弄",
+      "address": "上海市浦东新区沪南路2727弄",
+      "coordinate_original": {
+        "system": "BD09MC",
+        "x": 13534696,
+        "y": 3629693
+      },
+      "verified_date": "2026-12-26"
     }
   },
   {
