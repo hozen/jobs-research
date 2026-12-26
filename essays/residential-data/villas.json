@@ -1150,7 +1150,7 @@
       "lat": 31.137971,
       "lng": 121.581736,
       "system": "GCJ-02",
-      "precision": "社区或分区参照点",
+      "precision": "粗定位：四期东区参照点（非整个四期边界）",
       "source": "https://ditu.amap.com/place/B00156D6L7",
       "label": "康桥半岛4期东区",
       "address": "上海市浦东新区秀沿路1177弄"
@@ -2310,7 +2310,15 @@
     ],
     "prices": [],
     "band": "unknown",
-    "geo": null
+    "geo": {
+      "lat": 31.141634,
+      "lng": 121.577963,
+      "system": "GCJ-02",
+      "precision": "粗定位：一至三期共同参照点（非单期）",
+      "source": "https://ditu.amap.com/place/B00156D66G",
+      "label": "康桥半岛1-3期",
+      "address": "上海市浦东新区沪南路2727弄"
+    }
   },
   {
     "id": "PDV-073",
@@ -2837,7 +2845,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.141634,
+      "lng": 121.577963,
+      "system": "GCJ-02",
+      "precision": "粗定位：一至三期共同参照点（非单期）",
+      "source": "https://ditu.amap.com/place/B00156D66G",
+      "label": "康桥半岛1-3期",
+      "address": "上海市浦东新区沪南路2727弄"
+    }
   },
   {
     "id": "PDV-089",
@@ -2994,7 +3010,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.133941952130446,
+      "lng": 121.57975026087674,
+      "system": "WGS84",
+      "precision": "粗定位：五期地图参考点（2022年地图）",
+      "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
+      "label": "康桥半岛-五期",
+      "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    }
   },
   {
     "id": "PDV-094",
@@ -3022,7 +3046,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.141634,
+      "lng": 121.577963,
+      "system": "GCJ-02",
+      "precision": "粗定位：一至三期共同参照点（非单期）",
+      "source": "https://ditu.amap.com/place/B00156D66G",
+      "label": "康桥半岛1-3期",
+      "address": "上海市浦东新区沪南路2727弄"
+    }
   },
   {
     "id": "PDV-095",
@@ -3699,7 +3731,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.141634,
+      "lng": 121.577963,
+      "system": "GCJ-02",
+      "precision": "粗定位：一至三期共同参照点（非单期）",
+      "source": "https://ditu.amap.com/place/B00156D66G",
+      "label": "康桥半岛1-3期",
+      "address": "上海市浦东新区沪南路2727弄"
+    }
   },
   {
     "id": "PDV-114",
@@ -4066,7 +4106,15 @@
     ],
     "prices": [],
     "band": "unknown",
-    "geo": null
+    "geo": {
+      "lat": 31.134913,
+      "lng": 121.581991,
+      "system": "GCJ-02",
+      "precision": "粗定位：四至五期管理区域内1166弄参照（非管理范围边界）",
+      "source": "https://ditu.amap.com/place/B00155LRI8",
+      "label": "康桥半岛国际公寓",
+      "address": "秀沿路1166弄"
+    }
   },
   {
     "id": "PDV-128",
@@ -4093,7 +4141,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.137971,
+      "lng": 121.581736,
+      "system": "GCJ-02",
+      "precision": "粗定位：四期东区参照点（非1155弄）",
+      "source": "https://ditu.amap.com/place/B00156D6L7",
+      "label": "康桥半岛4期东区",
+      "address": "上海市浦东新区秀沿路1177弄"
+    }
   },
   {
     "id": "PDV-129",
@@ -4153,7 +4209,15 @@
     ],
     "prices": [],
     "band": "unknown",
-    "geo": null
+    "geo": {
+      "lat": 31.133941952130446,
+      "lng": 121.57975026087674,
+      "system": "WGS84",
+      "precision": "粗定位：五期共同参照点（非子苑精准坐标）",
+      "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
+      "label": "康桥半岛-五期",
+      "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    }
   },
   {
     "id": "PDV-131",
@@ -4181,20 +4245,30 @@
       }
     ],
     "band": "high",
-    "geo": null
+    "geo": {
+      "lat": 31.133941952130446,
+      "lng": 121.57975026087674,
+      "system": "WGS84",
+      "precision": "粗定位：五期共同参照点（非子苑精准坐标）",
+      "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
+      "label": "康桥半岛-五期",
+      "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    }
   },
   {
     "id": "PDV-132",
     "name": "康桥半岛翠庭别墅",
     "area": "康桥",
-    "address": "待核",
+    "address": "秀沿路1168弄2支弄",
     "scope": "别墅子苑",
     "far": null,
-    "status": "待核",
+    "status": "待核；都市圈及安居客公开地址交叉核对，2026-12-26",
     "role": "子苑/弄号",
     "verified_date": "2026-12-23",
     "sources": [
-      "https://news.lianjia.com/sh/xiaoqu/5011000002913.html"
+      "https://news.lianjia.com/sh/xiaoqu/5011000002913.html",
+      "https://sh.dushiquan.net/xiaoqu/35874/",
+      "https://shanghai.anjuke.com/sale/pudong-q-kangqiao/t2-y4-fv1/"
     ],
     "prices": [
       {
@@ -4215,7 +4289,15 @@
       }
     ],
     "band": "middle",
-    "geo": null
+    "geo": {
+      "lat": 31.133941952130446,
+      "lng": 121.57975026087674,
+      "system": "WGS84",
+      "precision": "粗定位：五期共同参照点（非子苑精准坐标）",
+      "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
+      "label": "康桥半岛-五期",
+      "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    }
   },
   {
     "id": "PDV-133",
@@ -4260,7 +4342,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.131284,
+      "lng": 121.57702,
+      "system": "GCJ-02",
+      "precision": "粗定位：1028弄城中花园邻近参照点（非目标子苑）",
+      "source": "https://www.amap.com/place/B001557D9N",
+      "label": "康桥半岛城中花园",
+      "address": "上海市浦东新区康桥镇秀沿路1028弄2支弄922号"
+    }
   },
   {
     "id": "PDV-135",
@@ -4295,7 +4385,15 @@
       }
     ],
     "band": "low",
-    "geo": null
+    "geo": {
+      "lat": 31.131284,
+      "lng": 121.57702,
+      "system": "GCJ-02",
+      "precision": "粗定位：1028弄城中花园邻近参照点（非目标子苑）",
+      "source": "https://www.amap.com/place/B001557D9N",
+      "label": "康桥半岛城中花园",
+      "address": "上海市浦东新区康桥镇秀沿路1028弄2支弄922号"
+    }
   },
   {
     "id": "PDV-136",
@@ -4313,7 +4411,15 @@
     ],
     "prices": [],
     "band": "unknown",
-    "geo": null
+    "geo": {
+      "lat": 31.134913,
+      "lng": 121.581991,
+      "system": "GCJ-02",
+      "precision": "社区POI",
+      "source": "https://ditu.amap.com/place/B00155LRI8",
+      "label": "康桥半岛国际公寓",
+      "address": "秀沿路1166弄"
+    }
   },
   {
     "id": "PDV-137",
