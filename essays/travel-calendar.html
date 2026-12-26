@@ -109,6 +109,55 @@ dialog[open]{display:flex;flex-direction:column}dialog header{flex:none}
 #visit-london-citywalk .desc{display:block}
 @media(max-width:720px){.when{width:auto}.routeTime{font-size:14px}.bar>div{grid-template-columns:1fr auto}.actions{flex-wrap:wrap;gap:8px 14px}}
 
+.loadKey{display:block;margin:0 0 10px;line-height:1.5}
+.dayMeter,.loadSummary{--meter:#147568}
+.moderate{--meter:#936014}
+.busy{--meter:#ac412d}
+.dayMeter{width:100%;margin-top:auto;padding-top:7px;color:var(--meter);font-variant-numeric:tabular-nums}
+.meterText{display:flex;align-items:baseline;gap:5px;line-height:1.35}
+.dates button .meterText b,.dates button .meterText span,.meterText em{font-size:13px;color:inherit;font-weight:650;white-space:nowrap}
+.meterText em{font-style:normal}
+.meterText.over{gap:3px}
+.dates button .meterText.over b,.dates button .meterText.over span,.meterText.over em{font-size:12px}
+.dayMeter progress{display:block;width:100%;height:5px;margin-top:4px}
+.dayMeter progress::-webkit-progress-value{background:var(--meter)}
+.dayMeter progress::-moz-progress-bar{background:var(--meter)}
+.dates button[aria-pressed=true] .dayMeter{--meter:#fff}
+.dates button[aria-pressed=true] .dayMeter progress::-webkit-progress-bar{background:#ffffff45}
+.loadSummary{margin:10px 0 12px;padding-left:12px;border-left:3px solid var(--meter)}
+.loadLine{display:flex;gap:3px 12px;align-items:baseline;flex-wrap:wrap;font-size:15px}
+.loadLine strong,.loadLine b{color:var(--meter)}
+.loadSummary small{display:block;line-height:1.5;margin-top:3px}
+.loadSummary .optionalWarning{color:#9b3f25;font-weight:600}
+.routeNote{padding:12px 16px;margin:12px 0;background:#e9f4ef;border-radius:12px;font-size:15px;line-height:1.6}
+.routeNote small{display:block;margin-top:4px}
+.dates button .meterText span:last-child{display:inline}
+.dates button[aria-pressed=true] .meterText span{color:inherit}
+@media(max-width:1020px){
+ .meterText{flex-wrap:wrap;gap:1px 4px}
+ .dates button .meterText b,.dates button .meterText span,.meterText em{font-size:12px}
+}
+@media(max-width:720px){
+ .meterText{justify-content:center}
+ .dates button>span:last-of-type{font-size:11px;white-space:nowrap;letter-spacing:-.5px}
+ .dates button .meterText b,.dates button .meterText span,.meterText em{font-size:12px;letter-spacing:0}
+ .loadKey,.loadSummary small{font-size:13px}
+}
+@media(max-width:560px){
+ .meterText{flex-direction:column;align-items:center}
+ .dates button .meterText.over span{display:none}
+}
+@media(max-width:430px){
+ .dates button>span:last-of-type{font-size:10px}
+}
+@media(max-width:390px){
+ .dates button>span:last-of-type{display:none}
+}
+@media(max-width:350px){
+ .dates button{padding-inline:1px}
+ .dates button .meterText.over b{font-size:11px;letter-spacing:-.7px}
+}
+
 /* Detail panel only */
 dialog article{overscroll-behavior:contain;padding-bottom:max(32px,env(safe-area-inset-bottom))}
 dialog article>.line{flex-wrap:wrap;gap:6px 12px}
@@ -294,8 +343,9 @@ Error generating stack: `+l.message+`
  * See the LICENSE file in the root directory of this source tree.
  */var km=ca(He());
 var La={items:[
-{title:"华纳兄弟影城",group:"门票",city:"伦敦",visit:"2027-02-08",action:"2026-12-20",time:"16:00",kind:"建议预订",hp:!0,description:"暂排 2 月 8 日，从伦敦市区出发。四人门票须提前预订，确认场次后再安排交通。",status:"待订",note:"",update:"2 月 1 日下午已预约大英博物馆。暂选 2 月 8 日 16:00，来自 12 月 20 日的余票记录，尚未订票，需重新核实四人余票。",cancel:"",release:"",url:"https://www.wbstudiotour.co.uk/tickets/",id:"studio",rev:3,updated:"2026-12-20T12:53:08.854Z",checkout:""},
-{id:"show",title:"哈利·波特与被诅咒的孩子 · 候选晚场",group:"门票",city:"伦敦",visit:"2027-02-09",time:"",action:"2026-12-20",kind:"另选场次",description:"暂列在牛津一日游后。先核对演出场次、余票和回程车次，时间偏紧就另选日期。2 月 11 日晚前往机场，不安排演出。",url:"https://theatre.ticketmaster.co.uk/book/1J44R-harry-potter-and-the-cursed-child-one-part/",hp:!0,status:"待订",release:"",note:"",update:"可优先考虑 2 月 7 日周日 14:30 场，避开牛津一日游。原候选 2 月 9 日票务页列 19:00，若保留，先确认返程和进场时间。订票后同步调整晚餐。",cancel:"",rev:0,updated:"",checkout:""},
+{id:"wolseley","title":"The Wolseley Piccadilly · 下午茶","group":"餐厅","city":"伦敦","visit":"2027-02-01","time":"17:15","endTime":"19:15","action":"2027-02-01","status":"已预订","kind":"四人订位","description":"四人，下午茶或全天菜单。餐厅位于皮卡迪利街 160 号。从大英博物馆正门步行约 2 公里，建议 16:20 离馆，17:05 前到店。","url":"https://www.thewolseleypiccadilly.com/visit/","hp":false,"checkout":"","note":"","cancel":"","release":"","update":"","rev":0,"updated":""},
+{title:"华纳兄弟影城",group:"门票",city:"伦敦",visit:"2027-02-07",action:"2026-12-20",time:"",kind:"优先查四人日间票",hp:!0,description:"给影城单独留一天，优先查中午前后入场的四人票。霍格沃茨学院主题活动期间，建议留 4.5 小时参观和拍照。",status:"待订",note:"",update:"2 月 7 日霍格沃茨四大学院主题活动，优先查中午前后的四人票。上午尤斯顿部分列车调整，预留换乘和安检时间。",cancel:"",release:"",url:"https://www.wbstudiotour.co.uk/tickets/",id:"studio",rev:3,updated:"2026-12-20T12:53:08.854Z",checkout:""},
+{estimate:true,id:"show",title:"哈利·波特与被诅咒的孩子 · 可选",group:"门票",city:"伦敦",visit:"2027-02-09",time:"19:00",action:"2027-02-09",kind:"后续确认场次",description:"2 月 9 日 19:00 为候选晚场。若决定观看，建议 18:00 到剧场，含中场休息约 2 小时 50 分钟。",url:"https://theatre.ticketmaster.co.uk/book/1J44R-harry-potter-and-the-cursed-child-one-part/",hp:!0,status:"待确认",release:"",note:"",update:"暂留晚场作为备选。待确认是否观看，再核对四人连座和演前晚餐。",cancel:"",rev:0,updated:"",checkout:""},
 {title:"The Potter Trail 老城导览",group:"门票",city:"爱丁堡",visit:"2027-02-03",action:"2026-12-21",time:"11:00",kind:"优先预约",hp:!0,description:"四人免费文学步行导览，须提前预约，自愿打赏。10:50 到 Bobby’s Sandwich Shop（4 Greyfriars Place, EH1 2QQ），找拿蓝色大伞的导游。每人带一支笔当魔杖。11:00 出发，约 12:15–12:30 在 Victoria Street 结束，就近午餐。",status:"待订",note:"",update:"全家优先活动 · 4 人待预约。建议 12 月 21 日前查看官网 Book Now，选 2 月 3 日 11:00，余位以预约页为准。",cancel:"",release:"",url:"https://www.pottertrail.com/public-tours",id:"trail",rev:1,updated:"2026-12-20T12:54:51.251Z",checkout:""},
 {id:"flight",title:"去程航班 · 上海至伦敦",destination:"伦敦希思罗",endTime:"17:30",estimate:true,group:"交通",city:"上海",visit:"2027-01-30",time:"",action:"2026-12-21",kind:"核对订单",description:"起降时间、航站楼、四人座位及行李额度以机票为准。",url:"https://www.ceair.com/",hp:!1,status:"待核实",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"stay-1",title:"伦敦市区住宿 · 首段",group:"住宿",city:"伦敦",visit:"2027-01-30",time:"",action:"2026-12-21",kind:"核对订单",description:"1 月 30 日入住，2 月 2 日退房，共 3 晚。核对床型、连通房和免费取消期限。",url:"",hp:!1,status:"待核实",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:"2027-02-02"},
@@ -307,28 +357,28 @@ var La={items:[
 {id:"eve",title:"除夕晚餐 · 四人桌",group:"餐厅",city:"爱丁堡",visit:"2027-02-05",time:"18:00",action:"2026-12-22",kind:"建议预订",description:"建议提前 6 周以上预订。先确认菜单、青少年入场、订金和退订规则。餐厅尚未确定。",url:"",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"nye",title:"初一晚餐 · 伦敦",group:"餐厅",city:"伦敦",visit:"2027-02-06",time:"18:30",action:"2026-12-26",kind:"建议预订",description:"建议提前 6 周，先定伦敦市区餐厅，给国王十字站拍照、行李和入住留足时间。",url:"",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"scran",title:"The Scran & Scallie",group:"餐厅",city:"爱丁堡",visit:"2027-02-03",time:"17:30",action:"2027-01-06",kind:"建议预订",description:"Stockbridge 四人晚餐，欢迎青少年。官网选 4 人，订位需银行卡担保。可提前问店里是否提供成人三款威士忌品鉴。",url:"https://scranandscallie.com/table-reservations/",hp:!1,status:"待订",release:"",note:"",update:"至少提前 24 小时点击邮件链接确认，改期或取消也要提前 24 小时。晚餐逾期取消或未到，可能收取每人 £40，四人合计 £160。迟到请致电，超过 20 分钟可能不再留桌。",cancel:"",rev:0,updated:"",checkout:""},
-{id:"theatredinner",title:"剧场附近 · 演出前晚餐（暂定）",group:"餐厅",city:"伦敦",visit:"2027-02-09",time:"",action:"2027-01-19",kind:"待定场次",description:"随演出日期调整。确认牛津回城时间和开场时间后，再决定是否在剧场附近用餐。",url:"",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
-{id:"bod",title:"博德利图书馆 · 30 分钟导览",group:"门票",city:"牛津",visit:"2027-02-09",time:"",action:"2027-01-15",kind:"官方放票",description:"1 月 15 日英国 09:00 放 2 月上半月部分票。Duke Humfrey’s Library 是霍格沃茨图书馆。神学院开放时可进校医院取景地。11 岁以上，四人 £50 起。",url:"https://visit.bodleian.ox.ac.uk/node/4955271",hp:!0,status:"待放票",release:"09:00",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
-{id:"christ",title:"基督堂学院 · 电影楼梯",group:"门票",city:"牛津",visit:"2027-02-09",time:"",action:"2027-02-05",kind:"预计放票",description:"按每周五约 10:00 开放下周票推算，人在爱丁堡时跟进。若准申请人参观未覆盖家人或电影楼梯、大礼堂，选择普通参观票。先核对临时关闭信息，避开午餐闭厅，与图书馆错开至少 90 分钟。",url:"https://www.chch.ox.ac.uk/visit/daily-multimedia-tours",hp:!0,status:"待放票",release:"10:00",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{estimate:true,id:"theatredinner",title:"剧场附近 · 演出前晚餐（可选）",group:"餐厅",city:"伦敦",visit:"2027-02-09",time:"16:30",action:"2027-02-09",kind:"随演出确认",description:"待确定是否观看《哈利·波特与被诅咒的孩子》后再安排。若选 19:00 晚场，建议 16:30 用餐，17:45 前结账，18:00 到剧场。",url:"",hp:!1,status:"待确认",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{estimate:true,id:"bod",title:"博德利图书馆 · 30 分钟导览",group:"门票",city:"牛津",visit:"2027-02-08",time:"12:00",action:"2027-01-15",kind:"官方放票",description:"目标为中午场，具体场次待放票。1 月 15 日英国 09:00 放 2 月上半月部分票。神学院开放时可看校医院取景地。11 岁以上，四人 £50 起。",url:"https://visit.bodleian.ox.ac.uk/node/4955271",hp:!0,status:"待放票",release:"09:00",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{estimate:true,id:"christ",title:"基督堂学院 · 电影楼梯",group:"门票",city:"牛津",visit:"2027-02-08",time:"14:00",action:"2027-02-05",kind:"预计放票",description:"预计 2 月 5 日英国 10:00 放下周票。大礼堂午间 12:00–14:00 关闭，建议 14:00 入场，先核对当天楼梯和大礼堂开放情况及准申请人参观范围。",url:"https://www.chch.ox.ac.uk/visit/daily-multimedia-tours",hp:!0,status:"待放票",release:"10:00",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {title:"国家美术馆",group:"其他",city:"伦敦",visit:"2027-01-31",action:"2026-12-27",time:"10:30",kind:"已预约",hp:!1,description:"1 月 31 日上午 10:30 入场。雷诺阿特展是否包含在预约内待核实。",status:"已预订",note:"",update:"已确认美术馆入场预约，雷诺阿特展未单独确认。",cancel:"",release:"",url:"https://www.nationalgallery.org.uk/visiting",id:"renoir",rev:1,updated:"2026-12-20T12:53:01.886Z",checkout:""},
-{title:"大英博物馆",group:"其他",city:"伦敦",visit:"2027-02-01",action:"2027-01-10",time:"13:30",kind:"已预约",hp:!1,description:"2 月 1 日下午 13:30 入场，下午留给大英博物馆。",status:"已预订",note:"",update:"已确认 2 月 1 日 13:30 入场。",cancel:"",release:"",url:"https://www.britishmuseum.org/visit",id:"bm",rev:1,updated:"2026-12-20T12:53:05.511Z",checkout:""},
-{id:"cam",title:"剑桥国王学院礼拜堂",group:"其他",city:"剑桥",visit:"2027-02-10",time:"",action:"2027-01-08",kind:"核对是否需另购",description:"2 月 10 日已列出 12 个时段。若准申请人参观证或私人导览未覆盖全家，再核对四人家庭票 Family Pass 2。早鸟优惠至 2 月 7 日，票不可退。",url:"https://www.tickettailor.com/events/kings/2569316",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
-{id:"railox",title:"伦敦往返牛津 · 火车",group:"交通",city:"伦敦",visit:"2027-02-09",time:"",action:"2027-01-15",kind:"建议预订",description:"先看图书馆时段，再选 Paddington 或 Marylebone 出发。若晚场演出改到当天，预留充裕返程时间。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
-{id:"railcam",title:"伦敦往返剑桥 · 火车",group:"交通",city:"伦敦",visit:"2027-02-10",time:"",action:"2027-01-16",kind:"建议预订",description:"按礼拜堂和学校导览时间选往返车，核对临时工程。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{title:"大英博物馆",group:"其他",city:"伦敦",visit:"2027-02-01",action:"2027-01-10",time:"13:30",kind:"已预约",hp:!1,description:"13:30 入场。建议 16:00 结束参观，取好物品，16:20 前从大罗素街正门出发去餐厅。",status:"已预订",note:"",update:"已预约 13:30 入场。16:20 前离馆，步行约 2 公里到 The Wolseley，17:15 四人用餐。",cancel:"",release:"",url:"https://www.britishmuseum.org/visit",id:"bm",rev:1,updated:"2026-12-20T12:53:05.511Z",checkout:""},
+{estimate:true,id:"cam",title:"剑桥国王学院礼拜堂",group:"其他",city:"剑桥",visit:"2027-02-09",time:"11:30",action:"2027-01-08",kind:"核对是否需另购",description:"2 月 9 日有 12 个入场时段。暂选 11:30，预留 60 分钟。若导览已含礼拜堂或参观证覆盖家人，避免重复购票。早鸟优惠至 2 月 7 日，票不可退。",url:"https://www.tickettailor.com/events/kings/2569316",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{id:"railox",title:"伦敦往返牛津 · 火车",group:"交通",city:"伦敦",visit:"2027-02-08",time:"",action:"2027-01-15",kind:"建议预订",description:"按工作日时刻表查帕丁顿 08:23 → 牛津 09:19，返程 16:32 → 17:26。到站后步行前往导览集合点。先确认导览和图书馆场次，再核实往返车次及余票。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{id:"railcam",title:"伦敦往返剑桥 · 火车",group:"交通",city:"伦敦",visit:"2027-02-09",time:"",action:"2027-01-16",kind:"建议预订",description:"按工作日时刻表查国王十字站 07:54 → 剑桥 08:43，返程 13:42 → 14:32。目标 15:00 前回伦敦，下午休息。车次待核实。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"trolley",title:"国王十字站 · 9¾ 行李车",group:"其他",city:"伦敦",visit:"2027-02-06",time:"14:15",action:"2027-02-06",kind:"现场排队",description:"下车出闸，找大厅 Harry Potter Shop 门外的手推车，留 30–60 分钟。无需订票。",url:"https://harrypottershop.co.uk/pages/kings-cross",hp:!0,status:"免预约",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"walk",title:"上午可选 · 破釜酒吧与千禧桥",group:"其他",city:"伦敦",visit:"2027-02-11",time:"",action:"2027-02-11",kind:"自由参观",description:"退房并寄存行李后，视时间选逛利德贺市场、博罗市场旁的 Stoney Street 或千禧桥。下午取回行李，前往盖特维克机场。",url:"https://www.google.com/maps/dir/Leadenhall+Market,+London/7+Stoney+Street,+London/Millennium+Bridge,+London/",hp:!0,status:"免预约",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"gat",destination:"上海",arrivalDate:"2027-02-13",title:"早班机返程 · 伦敦盖特维克机场（LGW）",group:"交通",city:"盖特维克",visit:"2027-02-12",time:"",action:"2027-01-28",kind:"核对订单",description:"早上退房，前往盖特维克机场值机。按机票确认起飞时间、出发航站楼和值机截止时间，预留航站楼之间的换乘时间。",url:"https://www.gatwickairport.com/",hp:!1,status:"待核实",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {id:"transfer-lgw",rev:0,updated:"",checkout:"",title:"下午转场 · 伦敦市区至盖特维克机场",group:"交通",visit:"2027-02-11",time:"",city:"伦敦",status:"待核实",kind:"核对交通",action:"2027-01-28",hp:!1,release:"",note:"",update:"",cancel:"",description:"取回行李后前往伦敦 Victoria 站，乘火车到 Gatwick Airport 站。出站后按指示前往机场住宿地点。",url:"https://www.gatwickexpress.com/"},
 {title:"四人旅行保险",group:"其他",city:"上海",visit:"2027-01-30",checkout:"",time:"",action:"2026-12-21",kind:"待购买 · 提前 40 天跟进",description:"建议 12 月 31 日前买好，提前 30 天。保障需覆盖 2027 年 1 月 30 日离沪至 2 月 13 日抵沪，共 15 个自然日。核对四人名单、起止时区和生效时间，确认医疗救援、行程取消及延误条款。投保后保存电子保单和救援电话。目标日期可调整，投保时限以条款为准。",hp:!1,url:"",status:"待订",release:"",cancel:"",note:"",update:"",id:"travel-insurance",rev:0,updated:""},
-{group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"牛津 · 英文私人访校导览",city:"牛津",visit:"2027-02-09",time:"",action:"2026-12-22",description:"四人约 90 分钟，优先约毕业生，提前说明想聊人文、艺术、心理学和导师制。先询能否调时，再按图书馆放票排时段。新学院为可选加项，博德利和基督堂需单独安排。可向 admissions@chch.ox.ac.uk 询问准申请人及家人参观范围。",url:"https://cambridgealumnitours.co.uk/tours/private-oxford-university-college-walking-tour-led-by-university-alumni/",id:"oxford-guide",rev:0,updated:""},
-{group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"剑桥 · 英文私人访校导览",city:"剑桥",visit:"2027-02-10",time:"",action:"2026-12-22",description:"建议上午安排 90 分钟，优先约毕业生。询问专业选择、督导课及学生生活。可选含国王学院的方案，先核实四人是否含礼拜堂门票，避免重复购买。",url:"https://cambridgealumnitours.co.uk/tours/private-walking/",id:"cambridge-guide",rev:0,updated:""},
-{group:"其他",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议联系学校",title:"国王学院 · 准申请人参观咨询",city:"剑桥",visit:"2027-02-10",time:"",action:"2027-01-04",description:"如有申请意向，至少提前 5 个工作日联系学校，提供姓名、意向专业、年级及希望到访的时间。询问免费参观证是否适用、家人能否同行。校方申请人导览仅在开放日提供。未获确认先保留自助票方案。",url:"https://www.kings.cam.ac.uk/study/undergraduate-study/open-days-applicants",id:"kings-visit",rev:0,updated:""},
-{group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"选剧与查连座",title:"西区音乐剧 · 歌剧魅影（备选）",city:"伦敦",visit:"2027-02-01",time:"19:30",action:"2026-12-22",description:"大英博物馆参观后留出晚餐时间。票务网站列出当晚场次，先查四个相邻座位。与《被诅咒的孩子》分别售票，后者是话剧。",url:"https://www.ticketmaster.co.uk/the-phantom-of-the-opera-tickets/artist/804174?page=1&venueId=450798",id:"west-end",rev:0,updated:""},
+{estimate:true,group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"牛津 · 英文私人访校导览",city:"牛津",visit:"2027-02-08",time:"10:00",action:"2026-12-22",description:"暂排 10:00–11:30，优先约毕业生，聊人文、艺术、心理学和导师制。请导游在博德利图书馆附近结束。新学院可选，博德利和基督堂各自核票。",url:"https://cambridgealumnitours.co.uk/tours/private-oxford-university-college-walking-tour-led-by-university-alumni/",id:"oxford-guide",rev:0,updated:""},
+{estimate:true,group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"剑桥 · 英文私人访校导览",city:"剑桥",visit:"2027-02-09",time:"10:00",action:"2026-12-22",description:"暂排 10:00–11:30，优先约毕业生，询问专业选择、督导课和学生生活。若含国王学院礼拜堂，全程约 2.5 小时，先问清门票和参观范围。",url:"https://cambridgealumnitours.co.uk/tours/private-walking/",id:"cambridge-guide",rev:0,updated:""},
+{group:"其他",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议联系学校",title:"国王学院 · 准申请人参观咨询",city:"剑桥",visit:"2027-02-09",time:"",action:"2027-01-04",description:"如有申请意向，至少提前 5 个工作日联系学校，提供姓名、意向专业、年级及希望到访的时间。询问免费参观证是否适用、家人能否同行。校方申请人导览仅在开放日提供。未获确认先保留自助票方案。",url:"https://www.kings.cam.ac.uk/study/undergraduate-study/open-days-applicants",id:"kings-visit",rev:0,updated:""},
+{estimate:true,endTime:"17:00",group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"核对午场与连座",title:"西区音乐剧 · 歌剧魅影（备选）",city:"伦敦",visit:"2027-02-10",time:"14:30",action:"2026-12-22",description:"候选场次为 2 月 10 日 14:30，先查四个相邻座位。2 月 1 日餐厅订位到 19:15，赶 19:30 晚场太紧。2 月 11 日下午需转往机场。",url:"https://www.ticketmaster.co.uk/the-phantom-of-the-opera-tickets/artist/804174?page=2&venueId=450798",id:"west-end",rev:0,updated:""},
 {group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议跟进",title:"爱丁堡城堡 · 候选上午",city:"爱丁堡",visit:"2027-02-05",time:"",action:"2026-12-27",description:"如决定入内，先选上午时段，预留至少 2 小时，晚上保留除夕晚餐。网上售罄后现场不再售票。",url:"https://www.edinburghcastle.scot/plan-your-visit/tickets/",id:"castle-eh",rev:0,updated:""},
 {group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议跟进",title:"圣吉尔斯大教堂 · 可选入内",city:"爱丁堡",visit:"2027-02-03",time:"",action:"2027-01-15",description:"可接在老城导览和午餐后。普通参观可提前购票快速入场，非苏格兰居民年满 16 岁需普通票。到访前核对礼拜安排。",url:"https://www.stgilescathedral.org.uk/visitor-information",id:"st-giles",rev:0,updated:""},
 {group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议跟进",title:"圣保罗大教堂 · 可选入内",city:"伦敦",visit:"2027-02-11",time:"",action:"2027-01-15",description:"可与千禧桥步行线一起安排。只看外观无需购票。入内观光可提前订或当天购票，先看当天开放时间，下午留给取行李和前往机场。",url:"https://www.stpauls.co.uk/booking-tickets-faq",id:"st-pauls",rev:0,updated:""},
 {group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"核对是否含特展",title:"雷诺阿特展 · 可选",city:"伦敦",visit:"2027-01-31",time:"",action:"2026-12-21",description:"《Renoir and Love》展览最后一天。先核对 10:30 的确认单是否包含特展，若只看常设展无需加订。",url:"https://www.nationalgallery.org.uk/exhibitions/renoir-and-love/",id:"renoir-special",rev:0,updated:""},
-{"id":"london-citywalk","endTime":"18:00","title":"伦敦 Citywalk · 圣保罗大教堂","group":"其他","city":"伦敦","visit":"2027-01-31","time":"14:00","action":"2027-01-31","kind":"当地导游带队","description":"当地导游带队。可选 15:00–15:45 合唱晚祷（免费，场次待确认）。建议 14:40 到教堂安检，礼拜结束后继续步行。礼拜期间请留在座位上，不拍照或录像。","url":"https://www.stpauls.co.uk/resources/our-service-schedule","hp":false,"status":"已安排","release":"","note":"","update":"","cancel":"","rev":0,"updated":"","checkout":""}],days:["2027-01-30","2027-02-12"],title:"英国春节行",subtitle:"1 月 30 日 — 2 月 12 日　·　全家 4 人",eyebrow:"UNITED KINGDOM　 /　 2027",cities:"伦敦　/　爱丁堡　/　牛津　/　剑桥",labels:{studio:"华纳影城",show:"西区剧场",trail:"魔法导览",flight:"抵达伦敦",up:"去爱丁堡",down:"回伦敦",bod:"牛津",christ:"牛津",cam:"剑桥",bm:"大英博物馆",renoir:"国家美术馆",eve:"除夕晚餐",trolley:"9¾ 站台",railcam:"剑桥",railox:"牛津",gat:"早班机",walk:"电影取景地",scran:"苏格兰晚餐","transfer-lgw":"前往机场","stay-1":"伦敦住宿","stay-2":"爱丁堡住宿","stay-3":"伦敦住宿","stay-4":"机场住宿","castle-eh":"城堡与除夕"},route:[["出发","从市区直接打车，或前往 London Euston 换乘停靠 Watford Junction 的快车。"],["转乘","在 Watford Junction 换乘影城接驳巴士，车程约 15 分钟。预留等车和安检时间。"],["入场","提前 30 分钟到场。先看大礼堂和禁林，再去 9¾ 站台与霍格沃茨特快。"],["返程","提前查当天的闭馆时间和末班车。可乘接驳车换火车或直接打车回酒店。"]]};var Qu=[],fe={},Ul=["门票","交通","住宿","餐厅","其他"];var qe=[],oe=a=>a.group==="住宿"&&a.checkout||"";function ex(a,e){return a.filter(t=>t.visit===e||t.visit<e&&oe(t)>=e&&!["不参加","已取消"].includes(t.status))}var Ci=(a,e)=>a.group!=="住宿"?"":a.visit===e?"入住":oe(a)===e?"退房":"续住";function Mm(a,e){let t=Ci(a,e);return t==="退房"?"00:00":t==="续住"?"25":a.time||{"st-pauls":"10:30","oxford-guide":"10:00","cambridge-guide":"10:00","kings-visit":"11:00","castle-eh":"10:00","st-giles":"14:00",railox:"08:00",railcam:"08:00",bod:"11:00",christ:"14:00",walk:"10:00","transfer-lgw":"15:00","stay-4":"18:00",show:"21:00",theatredinner:"20:00",gat:"06:00"}[a.id]||"24"}function Ii(a,e){return ex(a,e).sort((t,l)=>Mm(t,e).localeCompare(Mm(l,e)))}
+{"id":"london-citywalk","endTime":"18:00","title":"伦敦步行导览 · 圣保罗大教堂","group":"其他","city":"伦敦","visit":"2027-01-31","time":"14:00","action":"2027-01-31","kind":"当地导游带队","description":"当地导游带队。可选 15:00–15:45 合唱晚祷（免费，场次待确认）。建议 14:40 到教堂安检，礼拜结束后继续步行。礼拜期间请留在座位上，不拍照或录像。","url":"https://www.stpauls.co.uk/resources/our-service-schedule","hp":false,"status":"已安排","release":"","note":"","update":"","cancel":"","rev":0,"updated":"","checkout":""}],days:["2027-01-30","2027-02-12"],title:"英国春节行",subtitle:"1 月 30 日 — 2 月 12 日　·　全家 4 人",eyebrow:"英国　 /　 2027 年",cities:"伦敦　/　爱丁堡　/　牛津　/　剑桥",labels:{wolseley:"下午茶","west-end":"歌剧魅影",studio:"华纳影城",show:"西区剧场",trail:"魔法导览",flight:"抵达伦敦",up:"去爱丁堡",down:"回伦敦",bod:"牛津",christ:"牛津",cam:"剑桥",bm:"大英博物馆",renoir:"国家美术馆",eve:"除夕晚餐",trolley:"9¾ 站台",railcam:"剑桥",railox:"牛津",gat:"早班机",walk:"电影取景地",scran:"苏格兰晚餐","transfer-lgw":"前往机场","stay-1":"伦敦住宿","stay-2":"爱丁堡住宿","stay-3":"伦敦住宿","stay-4":"机场住宿","castle-eh":"城堡与除夕"},route:[["出发","从市区直接打车，或从伦敦尤斯顿站坐火车到沃特福德交汇站。直达车约 20 分钟，周日早班车有调整。"],["转乘","到站换乘影城接驳巴士，车程约 15 分钟。单程连同市内交通和候车预留约 90 分钟。"],["入场","提前 30 分钟到场。先看大礼堂和禁林，再去 9¾ 站台与霍格沃茨特快。留意四大学院主题讲解。"],["返程","提前查当天的闭馆时间和末班车。可乘接驳车换火车或直接打车回酒店。"]]};var Qu=[],fe={},Ul=["门票","交通","住宿","餐厅","其他"];var qe=[],oe=a=>a.group==="住宿"&&a.checkout||"";function ex(a,e){return a.filter(t=>t.visit===e||t.visit<e&&oe(t)>=e&&!["不参加","已取消"].includes(t.status))}var Ci=(a,e)=>a.group!=="住宿"?"":a.visit===e?"入住":oe(a)===e?"退房":"续住";function Mm(a,e){let t=Ci(a,e);return t==="退房"?"00:00":t==="续住"?"25":a.time||{"st-pauls":"10:30","oxford-guide":"10:00","cambridge-guide":"10:00","kings-visit":"11:00","castle-eh":"10:00","st-giles":"14:00",railox:"08:00",railcam:"08:00",bod:"11:00",christ:"14:00",walk:"10:00","transfer-lgw":"15:00","stay-4":"18:00",show:"21:00",theatredinner:"20:00",gat:"06:00"}[a.id]||"24"}function Ii(a,e){return ex(a,e).sort((t,l)=>Mm(t,e).localeCompare(Mm(l,e)))}
 Object.assign(fe,La);
 Qu.push(...La.items);
 for(let day=Date.parse(La.days[0]);day<=Date.parse(La.days[1]);day+=864e5)
@@ -337,32 +387,156 @@ for(let day=Date.parse(La.days[0]);day<=Date.parse(La.days[1]);day+=864e5)
 function timeLabel(item){
   if(item.destination){
     const arrive=item.arrivalDate?Yu(item.arrivalDate)+" ":"";
-    const start=item.time?item.time+" 出发":"出发（时间待定）";
+    const start=item.time?(item.estimate?"暂排 ":"")+item.time+" 出发":"出发（时间待定）";
     const end=item.endTime?(item.estimate?"预计 ":"")+item.endTime+" 抵达":"抵达（时间待定）";
     return item.city+" "+start+" → "+item.destination+" "+arrive+end;
   }
   if(item.group==="住宿")return item.city+" · "+Yu(item.visit)+" 入住"+(item.checkout?" · "+Yu(item.checkout)+" 退房":"");
-  return item.city+" · "+(item.time?item.time+(item.endTime?"–"+item.endTime:""):"时间待定");
+  return item.city+" · "+(item.time?(item.estimate?"暂排 ":"")+item.time+(item.endTime?"–"+item.endTime:""):"时间待定");
 }
 function dayTime(item){
   if(item.destination)return item.time||"待定";
   return item.time?(item.time+(item.endTime?"–"+item.endTime:"")):"待定";
 }
-var H=ca(Pa());function Um(){return(0,H.jsxs)("svg",{className:"scene",viewBox:"0 0 600 230","aria-hidden":"true",children:[(0,H.jsxs)("defs",{children:[(0,H.jsxs)("linearGradient",{id:"sky",children:[(0,H.jsx)("stop",{stopColor:"#12374a",stopOpacity:"0"}),(0,H.jsx)("stop",{offset:"1",stopColor:"#386374"})]}),(0,H.jsxs)("linearGradient",{id:"fade",children:[(0,H.jsx)("stop",{stopColor:"white",stopOpacity:"0"}),(0,H.jsx)("stop",{offset:".34",stopColor:"white"})]}),(0,H.jsx)("mask",{id:"scene",children:(0,H.jsx)("rect",{width:"600",height:"230",fill:"url(#fade)"})})]}),(0,H.jsxs)("g",{mask:"url(#scene)",children:[(0,H.jsx)("path",{fill:"url(#sky)",d:"M0 0h600v230H0z"}),(0,H.jsx)("circle",{cx:"457",cy:"80",r:"47",fill:"#ffe2a0"}),Array.from({length:34},(a,e)=>(0,H.jsx)("circle",{cx:e*131%600,cy:e*23%88,r:e%3===0?1.4:.8,fill:"#ffe8be"},e)),(0,H.jsx)("path",{fill:"#61818b",d:"M0 160L150 86 217 104 300 53 400 135 530 72 600 103V230H0Z"}),(0,H.jsx)("path",{fill:"#dde6e1",d:"M240 90L300 53 356 99 308 73 315 87 296 71 269 87 277 75ZM478 97L530 72 570 90 531 81 521 89 512 86Z"}),(0,H.jsx)("path",{fill:"#275564",d:"M0 120L120 100 297 164 398 105 511 144 600 93V230H0Z"}),(0,H.jsx)("path",{fill:"#163d50",d:"M0 130 Q205 146 315 196 T600 120V230H0Z"}),(0,H.jsxs)("g",{fill:"#0a2639",children:[Array.from({length:8},(a,e)=>(0,H.jsx)("path",{d:"M0 0h80v82h-8V59a32 32 0 0 0-64 0v23H0Z",transform:"translate("+e*80+" 149)"},e)),(0,H.jsx)("path",{d:"M0 146H600",stroke:"#eac485",strokeWidth:"3"})]}),[115,188,261,334].map(a=>(0,H.jsxs)("g",{transform:"translate("+a+" 124)",children:[(0,H.jsx)("rect",{fill:"#913e32",width:"70",height:"19"}),(0,H.jsx)("rect",{fill:"#071f30",width:"70",height:"5"}),[5,17,29,41,53].map(e=>(0,H.jsx)("rect",{x:e,y:"7",width:"8",height:"7",fill:"#ffda84"},e))]},a)),(0,H.jsx)("path",{fill:"#061f2d",d:"M407 142v-23h25v9h28v-14h10v14h7v14Z"}),(0,H.jsx)("path",{stroke:"#ffda84",strokeWidth:"7",d:"M414 126h10M474 133h4"}),[420,438,458,470].map(a=>(0,H.jsx)("circle",{cx:a,cy:"142",r:"5",stroke:"#9e6c44",fill:"#0b2334"},a)),(0,H.jsx)("path",{fill:"#c4d8d9",opacity:".66",d:"M464 111Q468 96 446 98Q436 84 412 90Q390 73 368 88Q357 87 349 89Q368 89 380 96Q400 106 422 101Q457 100 464 111Z"}),[504,535,572,592,185,122].map((a,e)=>(0,H.jsx)("path",{transform:"translate("+a+" 231) scale("+(.77+e%4*.24)+")",d:"M-30 0L-12-33H-23L-8-61H-16L0-101L16-61H8L23-33H12L30 0Z",fill:"#0d2c39"},a))]})]})}var B=ca(Pa()),Yu=a=>Number(a.slice(5,7))+"月"+Number(a.slice(8))+"日",qm=a=>"周"+"日一二三四五六"[new Date(a).getUTCDay()],Ai=a=>!["不参加","已取消"].includes(a.status),ux=a=>fe.labels[a.id]||a.title.split(" · ")[0];function bi(){return(0,B.jsxs)("div",{className:"dining",children:[(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://www.youtube.com/watch?v=pIsyAo-X9c0&t=137s",children:"视频 02:17"}),(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://scranandscallie.com/menus/",children:"菜单与酒单"}),(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://www.google.com/maps/search/?api=1&query=The+Scran+%26+Scallie+1+Comely+Bank+Road+Edinburgh",children:"地图"}),(0,B.jsx)("a",{href:"tel:+441313326281",children:"致电餐厅"})]})}function Em({list:a,day:e,pick:t,details:u,jump:f,today:o,link:d}){let s=[...new Set([...qe,...a.map(n=>n.visit)])].sort(),i=s.indexOf(e),p=Ii(a,e),h=p.filter(n=>Ai(n)&&n.group==="住宿"&&oe(n)!==e);return(0,B.jsxs)("section",{className:"calendar",children:[(0,B.jsx)("div",{className:"dates",children:s.map(n=>{let m=Ii(a,n).filter(Ai),I=m.filter(r=>r.group!=="住宿"),y=I.find(r=>r.id==="transfer-lgw"||r.id==="gat")||I.find(r=>r.id==="railox"||r.id==="railcam")||I.find(r=>r.hp&&r.group==="门票")||I.find(r=>r.group!=="餐厅")||I[0],M=m.filter(r=>r.status.startsWith("待")).length;return(0,B.jsxs)("button",{"aria-pressed":n===e,onClick:()=>t(n),title:m.map(r=>r.title).join("、")||"自由安排",children:[(0,B.jsxs)("span",{children:[qm(n)," ",n===o?"· 今天":""]}),(0,B.jsxs)("b",{children:[+n.slice(5,7),"/",+n.slice(8)]}),(0,B.jsx)("strong",{children:y?ux(y):"自由安排"}),(0,B.jsx)("span",{children:M?M+" 项待办":m.length?"已安排":"无预订"})]},n)})}),(0,B.jsxs)("div",{className:"dayHead",children:[(0,B.jsxs)("div",{children:[(0,B.jsx)("button",{"aria-label":"前一天",disabled:i<=0,onClick:()=>t(s[i-1]),children:(0,B.jsx)(Gu,{})}),(0,B.jsxs)("h2",{children:[Yu(e)," ",(0,B.jsx)("span",{children:qm(e)})]}),(0,B.jsx)("button",{"aria-label":"后一天",disabled:i<0||i===s.length-1,onClick:()=>t(s[i+1]),children:(0,B.jsx)(_u,{})})]})]}),(0,B.jsx)("small",{children:"出发和抵达均按各地当地时间显示。点开行程可查看详情。"}),h.length>1&&(0,B.jsx)("aside",{className:"offer",children:"当晚有两处候选住宿，请核对酒店和退房日。"}),!p.length&&(0,B.jsxs)("div",{className:"empty",children:[(0,B.jsx)(rt,{}),"当天暂无匹配的预订"]}),p.map(n=>{let m=Ci(n,e),I=n.status.startsWith("待"),y=n.release?" · 英国 "+n.release+" / 上海 "+String(+n.release.slice(0,2)+8).padStart(2,"0")+n.release.slice(2):"";return(0,B.jsxs)("div",{id:"visit-"+n.id,className:"bound "+(Ai(n)?"":"muted"),children:[(0,B.jsxs)("button",{onClick:()=>u(n),className:"boundMain",children:[(0,B.jsxs)("span",{className:"when",children:[m||(n.destination?"交通":dayTime(n)),!n.destination&&(0,B.jsx)("small",{children:n.city})]}),(0,B.jsxs)("div",{className:"body",children:[(0,B.jsxs)("div",{className:"line",children:[(0,B.jsx)("b",{children:n.title}),(0,B.jsx)("span",{className:"status "+(I?n.action<=o?"hot":"wait":""),children:n.status})]}),n.destination&&(0,B.jsx)("div",{className:"routeTime",children:timeLabel(n)}),m&&(0,B.jsxs)("div",{className:"meta",children:[Yu(n.visit)," 入住　",oe(n)?Yu(oe(n))+" 退房":"退房日待定"]}),(0,B.jsx)("div",{className:"desc",children:n.note||(n.id==="scran"?n.description:n.update||n.description)})]})]}),n.id==="scran"&&(0,B.jsx)(bi,{}),(0,B.jsxs)("div",{className:"bindTools",children:[(0,B.jsx)("button",{onClick:()=>f(n),children:I?Yu(n.action)+" "+n.kind+y:n.cancel&&n.status==="已预订"?Yu(n.cancel)+" 取消期限":"预订记录"}),(0,B.jsxs)("div",{children:[(0,B.jsx)("button",{onClick:()=>u(n),children:n.id==="studio"?"查看路线":n.id==="scran"?"订位须知":"查看详情"}),d(n)]})]})]},n.id)})]})}var ht=ca(Pa());function zm({time:a,visit:e}){return(0,ht.jsxs)("section",{className:"studio",children:[(0,ht.jsx)("h3",{children:"影城交通与参观"}),(0,ht.jsxs)("small",{children:[e,"　",a||"时间待定"," · 当地时间"]}),fe.route.map(([t,l])=>(0,ht.jsxs)("div",{children:[(0,ht.jsx)("b",{children:t}),(0,ht.jsx)("span",{children:l})]},t))]})}var x=ca(Pa()),Hm=["全部","待处理","哈利波特","场次与车票","餐厅","住宿","其他","已预订"];function Ft(a){return+a.slice(5,7)+"月"+ +a.slice(8)+"日"}var Ro=a=>new Date().toLocaleDateString("sv-SE",{timeZone:a}),Ht=a=>a.status.startsWith("待"),El=a=>!["不参加","已取消"].includes(a.status);function fx(a){return a.status==="已预订"&&a.cancel?a.cancel:Ht(a)?a.action:a.visit}function ox(a){return a.release?" · 英国 "+a.release+" / 上海 "+String(+a.release.slice(0,2)+8).padStart(2,"0")+a.release.slice(2):""}function Mi({i:a}){return a.url?(0,x.jsx)("a",{className:"link",target:"_blank",rel:"noreferrer",href:a.url,children:a.id==="scran"?"官网订桌":a.id==="walk"?"路线地图":a.id==="london-citywalk"?"礼拜时间表":a.id==="studio"?"官方购票":a.group==="餐厅"?"查看餐厅":a.group==="住宿"?"查询订单":"查看官网"}):null}
+var H=ca(Pa());function Um(){return(0,H.jsxs)("svg",{className:"scene",viewBox:"0 0 600 230","aria-hidden":"true",children:[(0,H.jsxs)("defs",{children:[(0,H.jsxs)("linearGradient",{id:"sky",children:[(0,H.jsx)("stop",{stopColor:"#12374a",stopOpacity:"0"}),(0,H.jsx)("stop",{offset:"1",stopColor:"#386374"})]}),(0,H.jsxs)("linearGradient",{id:"fade",children:[(0,H.jsx)("stop",{stopColor:"white",stopOpacity:"0"}),(0,H.jsx)("stop",{offset:".34",stopColor:"white"})]}),(0,H.jsx)("mask",{id:"scene",children:(0,H.jsx)("rect",{width:"600",height:"230",fill:"url(#fade)"})})]}),(0,H.jsxs)("g",{mask:"url(#scene)",children:[(0,H.jsx)("path",{fill:"url(#sky)",d:"M0 0h600v230H0z"}),(0,H.jsx)("circle",{cx:"457",cy:"80",r:"47",fill:"#ffe2a0"}),Array.from({length:34},(a,e)=>(0,H.jsx)("circle",{cx:e*131%600,cy:e*23%88,r:e%3===0?1.4:.8,fill:"#ffe8be"},e)),(0,H.jsx)("path",{fill:"#61818b",d:"M0 160L150 86 217 104 300 53 400 135 530 72 600 103V230H0Z"}),(0,H.jsx)("path",{fill:"#dde6e1",d:"M240 90L300 53 356 99 308 73 315 87 296 71 269 87 277 75ZM478 97L530 72 570 90 531 81 521 89 512 86Z"}),(0,H.jsx)("path",{fill:"#275564",d:"M0 120L120 100 297 164 398 105 511 144 600 93V230H0Z"}),(0,H.jsx)("path",{fill:"#163d50",d:"M0 130 Q205 146 315 196 T600 120V230H0Z"}),(0,H.jsxs)("g",{fill:"#0a2639",children:[Array.from({length:8},(a,e)=>(0,H.jsx)("path",{d:"M0 0h80v82h-8V59a32 32 0 0 0-64 0v23H0Z",transform:"translate("+e*80+" 149)"},e)),(0,H.jsx)("path",{d:"M0 146H600",stroke:"#eac485",strokeWidth:"3"})]}),[115,188,261,334].map(a=>(0,H.jsxs)("g",{transform:"translate("+a+" 124)",children:[(0,H.jsx)("rect",{fill:"#913e32",width:"70",height:"19"}),(0,H.jsx)("rect",{fill:"#071f30",width:"70",height:"5"}),[5,17,29,41,53].map(e=>(0,H.jsx)("rect",{x:e,y:"7",width:"8",height:"7",fill:"#ffda84"},e))]},a)),(0,H.jsx)("path",{fill:"#061f2d",d:"M407 142v-23h25v9h28v-14h10v14h7v14Z"}),(0,H.jsx)("path",{stroke:"#ffda84",strokeWidth:"7",d:"M414 126h10M474 133h4"}),[420,438,458,470].map(a=>(0,H.jsx)("circle",{cx:a,cy:"142",r:"5",stroke:"#9e6c44",fill:"#0b2334"},a)),(0,H.jsx)("path",{fill:"#c4d8d9",opacity:".66",d:"M464 111Q468 96 446 98Q436 84 412 90Q390 73 368 88Q357 87 349 89Q368 89 380 96Q400 106 422 101Q457 100 464 111Z"}),[504,535,572,592,185,122].map((a,e)=>(0,H.jsx)("path",{transform:"translate("+a+" 231) scale("+(.77+e%4*.24)+")",d:"M-30 0L-12-33H-23L-8-61H-16L0-101L16-61H8L23-33H12L30 0Z",fill:"#0d2c39"},a))]})]})}var B=ca(Pa()),Yu=a=>Number(a.slice(5,7))+"月"+Number(a.slice(8))+"日",qm=a=>"周"+"日一二三四五六"[new Date(a).getUTCDay()],Ai=a=>!["不参加","已取消"].includes(a.status),ux=a=>fe.labels[a.id]||a.title.split(" · ")[0];function bi(){return(0,B.jsxs)("div",{className:"dining",children:[(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://www.youtube.com/watch?v=pIsyAo-X9c0&t=137s",children:"视频 02:17"}),(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://scranandscallie.com/menus/",children:"菜单与酒单"}),(0,B.jsx)("a",{target:"_blank",rel:"noreferrer",href:"https://www.google.com/maps/search/?api=1&query=The+Scran+%26+Scallie+1+Comely+Bank+Road+Edinburgh",children:"地图"}),(0,B.jsx)("a",{href:"tel:+441313326281",children:"致电餐厅"})]})}function Em({list:a,day:e,pick:t,details:u,jump:f,today:o,link:d}){let s=[...new Set([...qe,...a.map(n=>n.visit)])].sort(),i=s.indexOf(e),p=Ii(a,e),h=p.filter(n=>Ai(n)&&n.group==="住宿"&&oe(n)!==e);return(0,B.jsxs)("section",{className:"calendar",children:[B.jsx("small",{className:"loadKey",children:"行程饱和度（估算） · 每天按 10 小时计算，含待确认安排，可选项目另列。"}),(0,B.jsx)("div",{className:"dates",children:s.map(n=>{let m=Ii(a,n).filter(Ai),I=m.filter(r=>r.group!=="住宿"),y=I.find(r=>r.id==="transfer-lgw"||r.id==="gat")||I.find(r=>r.id==="railox"||r.id==="railcam")||I.find(r=>r.hp&&r.group==="门票")||I.find(r=>r.group!=="餐厅")||I[0],M=m.filter(r=>r.status.startsWith("待")).length;return(0,B.jsxs)("button",{"aria-pressed":n===e,onClick:()=>t(n),title:m.map(r=>r.title).join("、")||"自由安排",children:[(0,B.jsxs)("span",{children:[qm(n)," ",n===o?"· 今天":""]}),(0,B.jsxs)("b",{children:[+n.slice(5,7),"/",+n.slice(8)]}),(0,B.jsx)("strong",{children:y?ux(y):"自由安排"}),(0,B.jsx)("span",{children:M?M+"项待办":m.length?"已安排":"无预订"}),B.jsx(DayMeter,{load:dayLoads.get(n)})]},n)})}),(0,B.jsxs)("div",{className:"dayHead",children:[(0,B.jsxs)("div",{children:[(0,B.jsx)("button",{"aria-label":"前一天",disabled:i<=0,onClick:()=>t(s[i-1]),children:(0,B.jsx)(Gu,{})}),(0,B.jsxs)("h2",{children:[Yu(e)," ",(0,B.jsx)("span",{children:qm(e)})]}),(0,B.jsx)("button",{"aria-label":"后一天",disabled:i<0||i===s.length-1,onClick:()=>t(s[i+1]),children:(0,B.jsx)(_u,{})})]})]}),(0,B.jsx)("small",{children:"出发和抵达均按各地当地时间显示。点开行程可查看详情。"}),B.jsx(DaySummary,{load:dayLoads.get(e)}),h.length>1&&(0,B.jsx)("aside",{className:"offer",children:"当晚有两处候选住宿，请核对酒店和退房日。"}),!p.length&&(0,B.jsxs)("div",{className:"empty",children:[(0,B.jsx)(rt,{}),"当天暂无匹配的预订"]}),p.map(n=>{let m=Ci(n,e),I=n.status.startsWith("待"),y=n.release?" · 英国 "+n.release+" / 上海 "+String(+n.release.slice(0,2)+8).padStart(2,"0")+n.release.slice(2):"";return(0,B.jsxs)("div",{id:"visit-"+n.id,className:"bound "+(Ai(n)?"":"muted"),children:[(0,B.jsxs)("button",{onClick:()=>u(n),className:"boundMain",children:[(0,B.jsxs)("span",{className:"when",children:[m||(n.destination?"交通":dayTime(n)),n.estimate&&n.time?(0,B.jsx)("small",{children:"暂排"}):!n.destination&&(0,B.jsx)("small",{children:n.city})]}),(0,B.jsxs)("div",{className:"body",children:[(0,B.jsxs)("div",{className:"line",children:[(0,B.jsx)("b",{children:n.title}),(0,B.jsx)("span",{className:"status "+(I?n.action<=o?"hot":"wait":""),children:n.status})]}),n.destination&&(0,B.jsx)("div",{className:"routeTime",children:timeLabel(n)}),m&&(0,B.jsxs)("div",{className:"meta",children:[Yu(n.visit)," 入住　",oe(n)?Yu(oe(n))+" 退房":"退房日待定"]}),(0,B.jsx)("div",{className:"desc",children:n.note||(n.id==="scran"?n.description:n.update||n.description)})]})]}),n.id==="scran"&&(0,B.jsx)(bi,{}),(0,B.jsxs)("div",{className:"bindTools",children:[(0,B.jsx)("button",{onClick:()=>f(n),children:I?Yu(n.action)+" "+n.kind+y:n.cancel&&n.status==="已预订"?Yu(n.cancel)+" 取消期限":"预订记录"}),(0,B.jsxs)("div",{children:[(0,B.jsx)("button",{onClick:()=>u(n),children:n.id==="studio"?"查看路线":n.id==="scran"?"订位须知":"查看详情"}),d(n)]})]})]},n.id)})]})}var ht=ca(Pa());function zm({time:a,visit:e}){return(0,ht.jsxs)("section",{className:"studio",children:[(0,ht.jsx)("h3",{children:"影城交通与参观"}),(0,ht.jsxs)("small",{children:[e,"　",a||"时间待定"," · 当地时间"]}),fe.route.map(([t,l])=>(0,ht.jsxs)("div",{children:[(0,ht.jsx)("b",{children:t}),(0,ht.jsx)("span",{children:l})]},t))]})}var x=ca(Pa()),Hm=["全部","待处理","哈利波特","场次与车票","餐厅","住宿","其他","已预订"];function Ft(a){return+a.slice(5,7)+"月"+ +a.slice(8)+"日"}var Ro=a=>new Date().toLocaleDateString("sv-SE",{timeZone:a}),Ht=a=>a.status.startsWith("待"),El=a=>!["不参加","已取消"].includes(a.status);function fx(a){return a.status==="已预订"&&a.cancel?a.cancel:Ht(a)?a.action:a.visit}function ox(a){return a.release?" · 英国 "+a.release+" / 上海 "+String(+a.release.slice(0,2)+8).padStart(2,"0")+a.release.slice(2):""}function Mi({i:a}){return a.url?(0,x.jsx)("a",{className:"link",target:"_blank",rel:"noreferrer",href:a.url,children:a.id==="scran"?"官网订桌":a.id==="walk"?"路线地图":a.id==="london-citywalk"?"礼拜时间表":a.id==="studio"?"官方购票":a.group==="餐厅"?"查看餐厅":a.group==="住宿"?"查询订单":"查看官网"}):null}
+
+// 单位为分钟。固定时段优先使用行程中的起止时间，其他项目按参观指南估算。
+const sightseeingDay = 10 * 60;
+const optionalVisits = new Set(["renoir-special","st-giles","walk","st-pauls","west-end","show","theatredinner"]);
+// 活动、往返交通、提前到场。当天的往返列车分段计算，避免占用访校时间。
+const visitMinutes = {
+  renoir:[90,40,20], "renoir-special":[45,0,0],
+  "london-citywalk":[240,30,0], // 晚祷及安检已在步行导览内
+  bm:[150,30,20], wolseley:[120,35,10],
+  up:[250,60,30], down:[250,60,30], trolley:[45,0,0],
+  trail:[90,30,10], "st-giles":[35,0,0], scran:[90,40,10],
+  "castle-eh":[135,40,15], eve:[90,30,10], nye:[90,30,10],
+  studio:[270,180,30], "oxford-guide":[90,0,0], bod:[30,0,15], christ:[75,0,15],
+  "cambridge-guide":[90,0,0], cam:[60,0,0], // 导览含礼拜堂时，最后一小时只计算一次
+  theatredinner:[75,30,0], show:[170,30,60], "west-end":[150,40,45],
+  walk:[105,30,0], "st-pauls":[75,0,15], "transfer-lgw":[0,105,15],
+  flight:[90,75,20], gat:[0,30,180]
+};
+const railLegs = {
+  railox:[["07:30","09:45"],["16:00","18:00"]],
+  railcam:[["07:00","09:15"],["13:10","15:00"]]
+};
+function minutesAt(time){
+  const [hour,minute]=time.split(":").map(Number);
+  return hour*60+minute;
+}
+function visitBlocks(item){
+  const {id,time,endTime,group}=item;
+  if(railLegs[id]) return railLegs[id].map(([start,end])=>[minutesAt(start),minutesAt(end)]);
+  const estimate=visitMinutes[id] || (group==="餐厅" ? [90,30,10] : null);
+  if(!estimate) return []; // 住宿、保险和行前咨询
+  const [activity,transport,buffer]=estimate;
+  const start=time && minutesAt(time);
+  const duration=time && endTime ? minutesAt(endTime)-start : activity;
+  if(!time) return [[null,duration+transport+buffer]];
+  const before=["wolseley","theatredinner"].includes(id) ? transport : Math.floor(transport/2);
+  return [[start-before-buffer,start+duration+transport-before]];
+}
+function occupiedMinutes(blocks){
+  // 未定时段只计一次。已知时段合并后再求总长，包含跨项目重叠的交通和等候。
+  let total=0, end=0;
+  for(const [start,finish] of [...blocks].sort((a,b)=>a[0]-b[0])){
+    if(start===null){
+      total+=finish;
+    }else if(finish>end){
+      total+=finish-Math.max(start,end);
+      end=finish;
+    }
+  }
+  return total;
+}
+function estimateDay(items){
+  const fixed=[],pending=[],optional=[];
+  let travel="";
+  for(const item of items.filter(Ai)){
+    if(item.id==="flight") travel="抵达日";
+    if(item.id==="gat") travel="返程日";
+    const blocks=visitBlocks(item);
+    const target=optionalVisits.has(item.id) && item.status!=="已预订" ? optional : Ht(item) ? pending : fixed;
+    target.push(...blocks);
+  }
+  const minutes=occupiedMinutes([...fixed,...pending]);
+  const percent=Math.min(100,Math.round(minutes*100/sightseeingDay));
+  return {
+    minutes,percent,travel,
+    pending:minutes-occupiedMinutes(fixed),
+    optional:occupiedMinutes([...fixed,...pending,...optional])-minutes,
+    over:Math.max(0,minutes-sightseeingDay),
+    label:percent<=60?"轻松":percent<=80?"适中":"忙碌",
+    tone:percent<=60?"light":percent<=80?"moderate":"busy"
+  };
+}
+// 始终按完整行程计算，切换预订筛选时只改变下方列表。
+const dayLoads=new Map(qe.map(day=>{
+  const items=Ii(Qu,day).filter(Ai);
+  return [day,{...estimateDay(items),ids:items.map(item=>item.id)}];
+}));
+function hoursText(minutes){
+  const hours=Math.floor(minutes/60), rest=minutes%60;
+  return (hours?hours+"小时":"")+(rest||!hours?rest+"分钟":"");
+}
+function DayMeter({load}){
+  const {percent,label,tone,over,travel}=load;
+  const description=(travel||"行程")+"预计占用 "+percent+"%，"+label+(over?"，超出"+hoursText(over):"");
+  return B.jsxs("div",{className:"dayMeter "+tone,"aria-label":description,children:[
+    B.jsxs("div",{className:"meterText"+(over?" over":""),children:[
+      B.jsx("b",{children:percent+"%"}),
+      B.jsx("span",{children:label}),
+      over>0&&B.jsx("em",{children:"超时"})
+    ]}),
+    B.jsx("progress",{max:100,value:percent,"aria-label":description})
+  ]});
+}
+function DaySummary({load}){
+  const {minutes,over,pending,optional,travel,label,percent,tone,ids}=load;
+  const details=[
+    pending>0 && "含待确认 "+hoursText(pending),
+    optional>0 && "另有可选 "+hoursText(optional)
+  ].filter(Boolean);
+  const travelNote=travel==="抵达日"?"只估算入境、取行李、进城和入住时间。":travel==="返程日"?"只估算退房、机场接驳、值机和安检时间。":"";
+  return B.jsxs(B.Fragment,{children:[
+    B.jsxs("div",{className:"loadSummary "+tone,children:[
+      B.jsxs("div",{className:"loadLine",children:[
+        B.jsx("strong",{children:(travel||"行程")+"预计 "+percent+"% · "+label}),
+        B.jsx("span",{children:hoursText(minutes)+" / 10小时"}),
+        over>0&&B.jsx("b",{children:"超出 "+hoursText(over)})
+      ]}),
+      details.length>0&&B.jsx("small",{children:details.join(" · ")}),
+      optional>0&&minutes+optional>sightseeingDay&&B.jsx("small",{className:"optionalWarning",
+        children:"若加入全部可选项目，预计超出 "+hoursText(minutes+optional-sightseeingDay)+"。"}),
+      travelNote&&B.jsx("small",{children:travelNote+" 飞行时间另计。"}),
+      B.jsx("small",{children:"按活动、交通和提前到场时间估算，重叠时段只计一次。"})
+    ]}),
+    ids.includes("wolseley")&&B.jsxs("aside",{className:"routeNote",children:[
+      B.jsx("strong",{children:"大英博物馆 → The Wolseley Piccadilly"}),
+      B.jsx("div",{children:"建议 16:20 离馆。步行约 2 公里，预留 30–35 分钟。下雨可从霍尔本站乘皮卡迪利线到绿园站，全程约 25–35 分钟。17:15 入座。"}),
+      B.jsx("small",{children:"原晚场只留 15 分钟赶剧院，已改为 2 月 10 日午场候选。"})
+    ]}),
+    ids.includes("studio")&&B.jsx("aside",{className:"routeNote",children:"影城单独留一天。周日上午尤斯顿部分列车调整，优先查中午前后入场的四人票。"}),
+    ids.includes("railcam")&&ids.includes("show")&&B.jsx("aside",{className:"routeNote",children:"剑桥访校后留出休息时间。哈利·波特舞台剧和演前晚餐为可选项目，后续再确认。"})
+  ]});
+}
+
 
 /* Practical notes by itinerary ID. Maps open only on user request. */
 const visitGuides = {
+  "wolseley": ["从大英博物馆到皮卡迪利街", "四人 · 17:15–19:15", "The Wolseley Piccadilly, 160 Piccadilly, London W1J 9EB", [["步行约 2 公里", "从大罗素街正门出发，沿沙夫茨伯里大道到皮卡迪利广场，再沿皮卡迪利街往西走。四人同行、等红灯预留 30–35 分钟。16:20 离馆，预计 16:50–16:55 到店。"], ["下雨时坐地铁", "步行到霍尔本站，乘皮卡迪利线西行至绿园站，出站后步行约 2 分钟。全程预留 25–35 分钟，出发前查看当天线路。"], ["用餐安排", "下午茶和全天菜单均可选。餐厅在皮卡迪利街 160 号。原候选晚场只留 15 分钟赶剧院，已改为 2 月 10 日午场候选。"]], ["步行导航", "https://www.google.com/maps/dir/?api=1&origin=British+Museum+Great+Russell+Street+London&destination=The+Wolseley+160+Piccadilly+London&travelmode=walking"], ["地铁线路", "https://tfl.gov.uk/tube/route/piccadilly"], ["餐厅菜单", "https://www.thewolseleypiccadilly.com/afternoon-tea/"]],
   "renoir": ["从一面镜子看起","建议 75–90 分钟","Sainsbury Wing National Gallery Trafalgar Square London",[["入馆","建议 10:10 到特拉法加广场，沿广场西北角找 Sainsbury Wing。入口靠近 Pall Mall 和 Whitcomb Street 交会处。先查当天展厅图，把想看的两幅画标出来。"],["先看细节","若在展，先找凡·艾克的《阿尔诺芬尼夫妇像》。站远看两个人，再靠近看后墙的凸面镜。镜里多出的两个人站在哪里？试着从他们的位置想象画家站在哪儿。"],["再看颜色","到梵高《向日葵》前，每人找一种不同的黄色。退后几步，再看哪朵花最先跳出来。若看雷诺阿特展，常设展只留一幅，给午饭和 14:00 集合留出时间。"]],["展厅平面图","https://www.nationalgallery.org.uk/visiting/floorplans"],["镜中细节","https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait"]],
   "renoir-special": ["先看人物之间的距离","建议 40–60 分钟","Sainsbury Wing National Gallery London",[["先核票","在确认邮件里找 Renoir and Love 和特展时段。只写 Gallery Entry 时，先向工作人员核实。当天是展览末日，没拿到特展票就走常设展路线。"],["看一幅画","挑一幅多人场景，先遮住作品说明。谁和谁熟悉？谁像是刚刚走进来？分别从眼神、手势和身体朝向找证据，再读展签。"],["留出午餐","若入场时段偏晚，先和导游确认下午碰面地点，再决定是否进展。别让特展排队占掉转场时间。"]]],
   "london-citywalk": ["跟着唱诗班听穹顶回声","晚祷可选 · 约 45 分钟","St Paul's Cathedral London EC4M 8AD",[["14:00 会合","按当地导游发来的地点集合。若想听晚祷，请导游先讲教堂外观，争取 14:40 到圣保罗安检。地图标的是教堂，集合点另确认。"],["入座后","先拿一份礼拜程序单（Order of Service），找到 Psalms 和 Anthem。听唱诗班停下来的那一刻，留意最后一个音在穹顶下停留多久。"],["15:45 前后","周日合唱晚祷通常 15:00 开始，免费且无需领票，当天场次待核实。若当天改为诵读晚祷，可选择参加或继续散步。礼拜时留在座位上，勿拍照录像。"],["接着走","和导游约好散场后的会合处。若路线合适，从教堂南侧沿 Peter’s Hill 走到千禧桥，回望穹顶。18:00 前结束。"]],["晚祷说明","https://www.stpauls.co.uk/whats-on/choral-evensong-sunday"],["入场须知","https://www.stpauls.co.uk/attending-service"]],
-  "bm": ["从三种文字走到唐代中国","建议 2–2.5 小时","British Museum Great Russell Street London WC1B 3DG",[["入口与集合","按预约邮件指定入口排队。通常可从 Great Russell Street 主入口进入，安检后到大中庭。先约定走散时在哪个固定标志旁碰头。"],["第一段 · 4 → 18 厅","在 4 厅找罗塞塔石碑，比较三段文字的字形和行距。再去 18 厅看帕特农神庙雕塑，找一匹奔跑的马，看看石头怎样表现速度。"],["第二段 · 33 厅","回大中庭休息，再去 33 厅找唐代陶俑。挑一个人物，从衣服、姿态和手里拿的东西猜身份，再对照说明。"],["走累了","展厅号按馆方地图标注，遇到封厅或人多就跳过一站。若晚上看《歌剧魅影》，建议 16:30 前离馆，晚餐安排在剧场附近。"]],["馆方地图 PDF","https://www.britishmuseum.org/sites/default/files/2025-10/British_Museum_map.pdf"]],
-  "west-end": ["先听序曲，再看舞台","候选晚场","His Majesty's Theatre Haymarket London SW1Y 4QL",[["找剧院","认准 Haymarket 上的 His Majesty’s Theatre。把四张电子票提前打开，按票面楼层和座位区找入口。"],["倒推晚饭","若选 19:30 场，建议 17:15 左右在附近吃饭，18:30 结账，18:45 到剧院。实际入场要求以票面为准。"],["开场留意","序曲响起时盯住舞台上方的吊灯，再比较拍卖场景和歌剧院的灯光。中场休息时，聊聊哪一段音乐最先让人感到不安。"]],["剧院信息","https://officiallondontheatre.com/venue/her-majestys-theatre/"]],
+  "bm": ["从三种文字走到唐代中国","建议 2–2.5 小时","British Museum Great Russell Street London WC1B 3DG",[["入口与集合","按预约邮件指定入口排队。通常可从 Great Russell Street 主入口进入，安检后到大中庭。先约定走散时在哪个固定标志旁碰头。"],["第一段 · 4 → 18 厅","在 4 厅找罗塞塔石碑，比较三段文字的字形和行距。再去 18 厅看帕特农神庙雕塑，找一匹奔跑的马，看看石头怎样表现速度。"],["第二段 · 33 厅","回大中庭休息，再去 33 厅找唐代陶俑。挑一个人物，从衣服、姿态和手里拿的东西猜身份，再对照说明。"],["走累了","展厅号按馆方地图标注，遇到封厅或人多就跳过一站。建议 16:00 结束参观，取好物品，16:20 前从大罗素街正门出发。步行约 2 公里到 The Wolseley，17:15 入座。"]],["馆方地图 PDF","https://www.britishmuseum.org/sites/default/files/2025-10/British_Museum_map.pdf"]],
+  "west-end": ["先听序曲，再看舞台", "候选午场 · 约 2 小时 30 分钟", "His Majesty's Theatre Haymarket London SW1Y 4QL", [["找剧院", "认准干草市场街的国王陛下剧院。建议 13:45 到场，按票面核对楼层和座位。"], ["午场时间", "2 月 10 日 14:30 开演，含中场休息预计 17:00 散场。核对四人连座及票面时间。"], ["开场留意", "序曲响起时盯住舞台上方的吊灯，再比较拍卖场景和歌剧院的灯光。"]], ["演出时长", "https://officiallondontheatre.com/show/the-phantom-of-the-opera-98504/"]],
   "trail": ["跟着蓝伞走进爱丁堡老城","建议预留 90 分钟","Bobby's Sandwich Shop 4 Greyfriars Place Edinburgh EH1 2QQ",[["找人","导览若订在 11:00，10:50 到 4 Greyfriars Place 的 Bobby’s Sandwich Shop 门外。认准巫师装和蓝伞，每人备一支笔当魔杖。"],["问导游","听到熟悉的人名或街景时，问一句 “Which links did the author actually confirm?” 把作者证实的故事和读者的联想分开，会听到更有意思的细节。"],["散团后","终点在 Victoria Street。先沿弯道看彩色店面，再从高处回望街道。午饭后若还有体力，再去圣吉尔斯大教堂。"]],["终点地图","https://www.google.com/maps/search/?api=1&query=Victoria+Street+Edinburgh"]],
   "st-giles": ["找一位吹风笛的天使","建议 25–40 分钟","St Giles' Cathedral High Street Edinburgh",[["从老城过来","从 Victoria Street 上端走到 George IV Bridge，向皇家一英里方向走，到 High Street 找带皇冠形尖顶的教堂，从西门 West Door 进。"],["先抬头，再找木雕","在主堂感受石柱的尺度，再进 Thistle Chapel 看座位上方的纹章。找找手里拿风笛的小天使，猜猜为什么会出现这种苏格兰乐器。"],["若遇礼拜","以当天可参观区域为准。礼拜堂临时关闭时，可只看主堂或在广场看皇冠尖顶，不必等到影响晚餐。"]]],
   "castle-eh": ["从城防看到王宫","建议 2–2.5 小时","Edinburgh Castle Esplanade Castlehill Edinburgh",[["上坡","沿 Castlehill 到城堡前广场 Esplanade。冬天先查临时关闭通知，穿抓地力好的鞋。想少走坡路，可坐车到允许落客的最近位置。"],["建议顺序","进门看当日开放牌。先到高处的 Crown Square 看大礼堂和王宫，王冠展室开放且队短再进。下行找圣玛格丽特礼拜堂和巨炮 Mons Meg。"],["留个问题","在炮台找一段最难从城下攻上来的岩壁。若从海上或陆上靠近，哪一边最容易被守军发现？风大就缩短室外停留，午后留给休息和除夕晚餐。"]],["城堡看点","https://www.edinburghcastle.scot/see-and-do/highlights/"],["当日开放","https://www.edinburghcastle.scot/plan-your-visit/opening-times/"]],
   "trolley": ["在车站大厅拍一张出发照","建议预留 30–60 分钟","Harry Potter Shop at Platform 9 3/4 King's Cross Station London",[["先出闸","从爱丁堡抵达后，拿齐行李再到 King’s Cross 公共大厅，找 Harry Potter Shop 外半截穿墙的行李车。无需进入实际火车站台。"],["四人分工","一人照看四个箱子，其他人先看队尾和预计等待时间。排到前问工作人员能否拍全家照、能否用自己的手机。"],["预留弹性","若列车 14:10 到，14:15 只是准备去排队的时间。队伍过长就先去酒店，给初一晚餐留出余量。"]],["拍照规则","https://harrypottershop.co.uk/pages/faqs/do-i-need-a-ticket-for-the-trolley-photo-opportunity-at-platform-9-3-4"]],
-  "studio": ["跟着一座模型看电影怎么拍","建议留 3–4 小时","Warner Bros Studio Tour London Studio Tour Drive Leavesden",[["进场前","若订到 16:00，建议 15:30 前抵达影城。提前看闭馆和返程接驳时间，四人一起下好电子票。地图指向影城，火车换乘看下方路线。"],["实景布置","大礼堂里选一张桌子看餐具、纹章和光线，再到 9¾ 站台看车厢。回想国王十字站拍过的照片，哪一处更像电影里的车站？"],["留给模型","给美术部门展区至少留 25 分钟。先看白卡模型怎么安排摄影机视角，再绕霍格沃茨城堡模型找同一个角度。试着判断哪些远景可以用模型拍出来。"],["时间不够","先看城堡模型，再按接驳时间安排剩余活动。互动拍照排队较长时只选一个，商店放到最后。"]],["接驳信息","https://www.wbstudiotour.co.uk/plan-your-visit/getting-here/"],["美术与模型","https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/"]],
-  "show": ["看一场现场完成的魔法","建议提前 60 分钟到","Palace Theatre Shaftesbury Avenue London W1D 5AY",[["核对剧场","认准 Shaftesbury Avenue 的 Palace Theatre，邮编 W1D 5AY。按票面核对日期、场次和座位区。行李箱留在酒店。"],["和牛津错开","若订 19:00 场，目标是 18:00 到剧场。先从这个时间倒推火车和晚饭，赶不上就优先考虑另一天下午场。"],["不剧透的玩法","选一次快速换景，留意演员的视线把你引到哪里。中场各自说一个看见的动作，拼一拼刚才忽略了什么。"]],["剧场须知","https://uk.harrypottertheplay.com/frequently-asked-questions/"]],
+  "studio": ["跟着一座模型看电影怎么拍","建议留 4–5 小时","Warner Bros Studio Tour London Studio Tour Drive Leavesden",[["进场前","优先查中午前后的场次，提前 30 分钟到。2 月 7 日影城 22:00 关闭，末班接驳车 22:00 发车，四人一起下好电子票。地图指向影城，火车换乘看下方路线。"],["实景布置","大礼堂里选一张桌子看餐具、纹章和光线，再到 9¾ 站台看车厢。回想国王十字站拍过的照片，哪一处更像电影里的车站？"],["留给模型","给美术部门展区至少留 25 分钟。先看白卡模型怎么安排摄影机视角，再绕霍格沃茨城堡模型找同一个角度。试着判断哪些远景可以用模型拍出来。"],["时间不够","先看城堡模型，再按接驳时间安排剩余活动。互动拍照排队较长时只选一个，商店放到最后。"]],["接驳信息","https://www.wbstudiotour.co.uk/plan-your-visit/getting-here/"],["美术与模型","https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/"]],
+  "show": ["看一场现场完成的魔法","建议提前 60 分钟到","Palace Theatre Shaftesbury Avenue London W1D 5AY",[["核对剧场","认准 Shaftesbury Avenue 的 Palace Theatre，邮编 W1D 5AY。按票面核对日期、场次和座位区。行李箱留在酒店。"],["演前用餐","若订 19:00 场，目标是 18:00 到剧场。建议选步行约 10 分钟内的餐厅。"],["不剧透的玩法","选一次快速换景，留意演员的视线把你引到哪里。中场各自说一个看见的动作，拼一拼刚才忽略了什么。"]],["剧场须知","https://uk.harrypottertheplay.com/frequently-asked-questions/"]],
   "walk": ["找出两扇不同的破釜酒吧门","建议 90–120 分钟","Bull's Head Passage Leadenhall Market London",[["第一部","从 Gracechurch Street 走进 Leadenhall Market，先看玻璃顶和拱廊，再拐进 Bull’s Head Passage，找第一部里酒吧入口的取景处。"],["第三部","经伦敦桥过河，到 Borough Market 旁的 7 Stoney Street，看骑士公共汽车送哈利抵达的那一版入口。站在人行道上对照门面，给商户留出通道。"],["最后一段","沿南岸往西走到 Tate Modern，从千禧桥朝圣保罗方向拍穹顶。若只想走半程，直接从博罗市场开始。下午要回酒店取行李，先定好折返时间。"]],["伦敦取景介绍","https://www.visitlondon.com/blog/leadenhall-market-guide"]],
   "st-pauls": ["从桥上看穹顶，再进主堂","建议 60–90 分钟","St Paul's Cathedral St Paul's Churchyard London",[["从南岸过来","从 Tate Modern 过千禧桥，沿 Peter’s Hill 上坡，走向教堂西侧正立面。按观光入口标志和票面时间入场。"],["和周日晚祷对照","若已参加晚祷，今天换个角度看支撑穹顶的拱和柱。站在穹顶下看一圈，再去地下室 Crypt，比较两个空间的声音。"],["取舍","登穹顶要走楼梯，先核实开放范围和剩余时间。当天还要去机场，时间紧就只看主堂和地下室，或在桥上欣赏外观。"]],["参观范围","https://www.stpauls.co.uk/visit-us"]],
   "bod": ["走进霍格沃茨图书馆","导览 30 分钟","Divinity School Old Bodleian Library Catte Street Oxford",[["集合","建议早到 15 分钟。导航到 Old Bodleian Library，进旧馆庭院后找 Divinity School 入口前厅 Proscholium。不要在圆形的 Radcliffe Camera 门口等。"],["抬头看","神学院开放时，找天花板上交错的石肋和小徽章，想象这里怎样被布置成电影中的校医院。进入 Duke Humfrey’s Library，再看书架和窗户如何分隔阅读空间。"],["走楼梯","这条导览需步行上下楼，沿途没有电梯。若神学院关闭，先查当天导览是否改为仅现场售票。馆内拍摄听从导游安排。"]]],
@@ -371,8 +545,8 @@ const visitGuides = {
   "cambridge-guide": ["用同一道问题比较牛津和剑桥","约 90 分钟","King's College Front Gate King's Parade Cambridge",[["集合","若选当前链接的私人团，通常在 King’s Parade 上国王学院正门前集合。先核对导游邮件，确认四人进礼拜堂的费用是否已经包含。"],["问一次督导课","“What did you have to prepare for your last supervision, and what surprised you?” 请对方从一个具体题目讲起，再与昨天牛津的 tutorial 比较。"],["再问一个选择","如果入学后才发现更爱心理学或艺术史，有什么机会接触其他学科？把导游的个人经历记下来，正式课程要求再查学校官网。"]]],
   "cam": ["从拱顶、彩窗看到鲁本斯","建议 45–60 分钟","King's College Chapel King's Parade Cambridge CB2 1ST",[["找入口","导航到 King’s Parade 一侧，按当天票面和访客标识入场。若跟私人团，先由导游确认检票方式，避免重复购票。"],["三次停步","先沿一根柱子向上看，找石肋怎样展开成扇面。再挑一扇彩窗，试着按人物动作读出故事。最后找鲁本斯的《三王来朝》，比较油画和玻璃怎样表现光。"],["出来以后","若票面允许进入草坪周边步道，沿开放路线回望礼拜堂外墙。礼拜或排练调整动线时，按工作人员指引走。"]],["学院参观说明","https://www.kings.cam.ac.uk/your-visit-kings"]],
   "kings-visit": ["先确认访校证覆盖谁","行前联系","King's College Cambridge King's Parade CB2 1ST",[["向学校说明","至少提前五个工作日，按校方要求写明申请意向、年级和期望到访时间。把想了解的专业写具体，便于对方安排。"],["问清范围","“Does the visit pass cover the Chapel and all four of us, and where should we check in?” 请校方写明同行人数、入口和可参观范围。地图仅标学院位置。"],["收到回复后","把校方回复与私人团所含项目逐一核对。若家人不在访校证范围内，再看普通访客票。校内自助参观与学生带队讲解分开确认。"]]],
-  "railox": ["先定图书馆，再选去程","牛津当日往返","Oxford Railway Station Park End Street Oxford",[["出发前","按实际车票确认从 Paddington 还是 Marylebone 出发，到站选 Oxford。看清是否写着 Oxford Parkway，两个车站位置不同。"],["到了牛津","若先参加私人团，直接往 Broad Street 11 号。若先看图书馆，去 Old Bodleian Library。把步行、找入口和提前集合都算进车站到第一站的时间。"],["回程","若保留伦敦晚场，先在地图上查回城车站到剧场的路程，再留一班车的余量。转场太紧时，优先缩短自由活动。"]]],
-  "railcam": ["从车站到学院门口","剑桥当日往返","Cambridge Railway Station Station Road Cambridge UK",[["认准到站","买票核对 London 出发站和终点 Cambridge，避免错选 Cambridge North。往返分别看车站名和列车停靠站。"],["进城","到站后若快到集合时间，四人可直接打车去 King’s Parade 附近允许落客的位置，再步行到集合点。想省脚力就把步行留给学院区。"],["回车站","离开礼拜堂前先查返程车次和上车站。在地图上直接选 Cambridge Railway Station，别只输入 Cambridge。"]]],
+  "railox": ["先定图书馆，再选去程","牛津当日往返","Oxford Railway Station Park End Street Oxford",[["出发前","按实际车票确认从 Paddington 还是 Marylebone 出发，到站选 Oxford。看清是否写着 Oxford Parkway，两个车站位置不同。"],["到了牛津","若先参加私人团，直接往 Broad Street 11 号。若先看图书馆，去 Old Bodleian Library。把步行、找入口和提前集合都算进车站到第一站的时间。"],["回程","参观基督堂后，预留约 30 分钟走到牛津站并候车。建议查 16:32 的返程车，给最后一站留出余量。"]]],
+  "railcam": ["从车站到学院门口","剑桥当日往返","Cambridge Railway Station Station Road Cambridge UK",[["认准到站","买票核对 London 出发站和终点 Cambridge，避免错选 Cambridge North。往返分别看车站名和列车停靠站。"],["进城","到站后若快到集合时间，四人可直接打车去 King’s Parade 附近允许落客的位置，再步行到集合点。想省脚力就把步行留给学院区。"],["回车站","午饭后尽早回站，目标 13:42 出发，14:32 到国王十字站。在地图上直接选 Cambridge Railway Station，别只输入 Cambridge。"]]],
   "up": ["四个箱子怎么上车","建议提前 30 分钟到站","London King's Cross Railway Station London",[["出发","到 London King’s Cross，先在大屏核对发车时间和停靠站 Edinburgh Waverley。站台公布后按车厢字母找上车位置，提前打开四张票。"],["放行李","每人负责一个箱子。大箱先找车厢行李架，随身包放近处，记下箱子所在的车厢和方向。若车票分开，先约好到站后会合点。"],["看海","若订到朝行进方向的右侧座位，过 Newcastle 后多留意窗外，尤其是接近 Berwick-upon-Tweed 一段。快到爱丁堡时先清点四件行李。"]],["爱丁堡到站","https://www.google.com/maps/search/?api=1&query=Edinburgh+Waverley+Station"]],
   "down": ["到伦敦后先出闸，再找拍照点","建议提前 30 分钟到站","Edinburgh Waverley Railway Station",[["出酒店","退房前核对四张票、四个箱子。打车时说明目的地是 Waverley 火车站，拖箱优先走带电梯或坡道的入口。"],["车上","按车厢字母找座位。若选到朝行进方向左侧，离开爱丁堡后的沿海段可留心看海。进伦敦前把箱子集中清点。"],["下车","出 King’s Cross 闸机后找 Harry Potter Shop。到站和拍照之间只留了 5 分钟，优先照顾行李，排队时间灵活处理。"]],["伦敦到站","https://www.google.com/maps/search/?api=1&query=London+Kings+Cross+Station"]],
   "flight": ["从希思罗到伦敦市区","落地后","",[["先取行李","17:30 是预计落地时间。入境、取齐四件行李、过海关后，再按航站楼指示去 Trains。"],["乘车","若沿用帕丁顿方案，找 Elizabeth line 标识，确认列车停靠 Paddington。上车前确认四人各自的车票或乘车凭证。"],["最后一段","到 Paddington 后跟 Taxis 标志，向司机出示酒店全名和邮编，先确认车能装下四人和四个箱子。若航班晚点，也可以从机场直接打车。"]],["机场铁路指引","https://www.heathrow.com/transport-and-directions/by-rail-or-train"],["帕丁顿站","https://www.google.com/maps/search/?api=1&query=London+Paddington+Station"]],
@@ -383,7 +557,7 @@ const visitGuides = {
   "eve": ["除夕把晚餐留得宽松些","餐厅待定","",[["下午","城堡结束后回酒店暖和一下，18:00 是希望订到的时间。选店时先看四人从酒店过去的路程和雨天落客位置。"],["确认桌位","写明两位成人和两位青少年，问清是否能在该时段同桌用餐。若有固定套餐，先确认孩子能否单点。"],["到店前","把餐厅地址、订金和最晚取消时间放在同一处。若当天临时关门或行程推迟，优先找酒店附近仍能接待四人的餐厅。"]]],
   "nye": ["先安顿行李，再吃初一晚饭","餐厅待定","",[["下午","用列车实际到站时间倒推。先看 9¾ 拍照的队伍，再决定是否排队。四个箱子送到酒店后再去餐厅。"],["选位置","优先选返程段酒店步行可达的餐厅。若需要跨城，给周六傍晚交通和等车留余量，订位前问清保留桌位多久。"],["若晚点","列车上确认会迟到时就联系餐厅。“Our train is delayed. Could you hold our table for four until …?” 填上新的预计到店时间。"]]],
   "scran": ["从老城到 Stockbridge 吃晚饭","建议提前 10 分钟到","",[["转场","从圣吉尔斯大教堂出来后先看天气。若已在老城走了一天，建议回酒店休息后打车，到 1 Comely Bank Road 下车。地图和电话在下方。"],["点餐","让服务员推荐当天适合分享的苏格兰菜。“Which dish would you recommend for a first taste of Scottish cooking?” 先看当日菜单，再决定是否分前菜。"],["离店","若需要叫车，结账时请店员帮忙确认上车位置。离开前检查围巾、手套和靠背上的外套。"]]],
-  "theatredinner": ["从开场时间往回算","随剧场调整","",[["先定剧场","《被诅咒的孩子》在 Shaftesbury Avenue 的 Palace Theatre，《歌剧魅影》在 Haymarket 的 His Majesty’s Theatre。按最终票面选步行约 10 分钟内的餐厅。"],["入座就说","“We have theatre tickets and need to leave by …” 报出必须离店的时间，问能否按时上完菜。优先选演前套餐或一道主菜。"],["时间变紧","若从牛津回城较晚，先确认剧场要求的到场时间，减少正餐环节。演出改期时一起处理原订位。"]]],
+  "theatredinner": ["从开场时间往回算","随剧场调整","",[["先定剧场","《被诅咒的孩子》在 Shaftesbury Avenue 的 Palace Theatre，《歌剧魅影》在 Haymarket 的 His Majesty’s Theatre。按最终票面选步行约 10 分钟内的餐厅。"],["入座就说","“We have theatre tickets and need to leave by …” 报出必须离店的时间，问能否按时上完菜。优先选演前套餐或一道主菜。"],["时间变紧","若选 19:00 场，建议 16:30 用餐，17:45 前结账，留出步行和安检时间。演出改期时同步调整晚餐。"]]],
   "transfer-lgw": ["维多利亚站到机场酒店","四人四箱","London Victoria Railway Station London",[["取行李","结束市区步行后先回酒店，凭寄存单取齐四件行李。打车时说 Victoria railway station，确认司机送到火车站。"],["看大屏","车站内找 National Rail，核对车票可乘的列车、站台和停靠站 Gatwick Airport。全家先集合再过闸，选靠近行李架的座位。"],["到机场","火车站在南航站楼。按酒店地址决定是否换乘去北航站楼的免费接驳，沿途优先走电梯。"]],["机场铁路指引","https://www.gatwickairport.com/transport-options/train.html?locale=en"]],
   "gat": ["从酒店到登机口","返程早班机","",[["出房门前","核对航班号、出发航站楼和航空公司通知。按值机与托运截止时间倒推起床、退房和航站楼间换乘。"],["进航站楼","先在大屏找航班号和柜台区。四人一起核对证件、登机牌、行李托运条，确认行李目的地。"],["安检后","约定一家人等候的位置，持续查看登机口和登机时间。到上海后再按托运条清点四件行李。"]],["盖特维克机场","https://www.gatwickairport.com/To_and_From_the_Airport"]],
   "travel-insurance": ["出发前准备一份离线资料","行前核对","",[["日期","把去程离沪和返程抵沪日期放在一起核对。行程跨夜，检查保单上四个人的姓名以及保障起止日期和时区。"],["随身留存","把电子保单、援助电话和联系步骤存在两位成人手机里，先确认离线能打开。个人证件和保单号码留在私人设备。"],["遇到延误","保留承运人通知、原行程和新增开销凭证。需要协助时按保单说明联系服务方。"]]]
