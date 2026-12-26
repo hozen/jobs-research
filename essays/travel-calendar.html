@@ -173,6 +173,8 @@ dialog article>.line .routeTime{flex:1 1 210px}
 .guide-links a{border-radius:9px;display:inline-flex;align-items:center;padding:8px 12px;min-height:42px;font-weight:600;background:#e9f4ef;color:#125e51;font-size:14px}
 .guide-links a:first-child{background:var(--teal);color:white}
 .guide-links a:after{content:"↗";margin-left:5px;font-weight:400}
+.studioVideos{margin:0 0 16px;gap:0 16px}
+.studioVideos strong{flex-basis:100%;color:var(--ink)}
 .guide ol{margin:0;padding:0;list-style:none}
 .guide li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;margin:0 0 15px}
 .guide-order{background:#f6efdf;color:#785121;border-radius:9px;text-align:center;font-weight:650;font-size:14px;line-height:30px;align-self:start;font-variant-numeric:tabular-nums}
@@ -604,6 +606,12 @@ function VisitGuide({id}) {
     x.jsx("h3",{id:"guide-title",children:title}),
     links.length>0&&x.jsx("div",{className:"guide-links",children:links.map(([label,href])=>
       x.jsx("a",{href,target:"_blank",rel:"noopener noreferrer",children:label},label))}),
+    id==="studio"&&x.jsxs("div",{className:"dining studioVideos",children:[
+      x.jsx("strong",{children:"YouTube 视频"}),
+      x.jsx("a",{href:"https://www.youtube.com/watch?v=H1gnSXw12qc",target:"_blank",rel:"noopener noreferrer",children:"影城实拍 · 18 分钟无旁白"}),
+      x.jsx("a",{href:"https://www.youtube.com/watch?v=8XJNLncNR-s&t=46s",target:"_blank",rel:"noopener noreferrer",children:"交通路线 · 00:46 接驳车"}),
+      x.jsx("a",{href:"https://www.youtube.com/watch?v=g_9PWcnrrp0",target:"_blank",rel:"noopener noreferrer",children:"霍格沃茨城堡模型 · 官方幕后"})
+    ]}),
     x.jsx("ol",{children:steps.map(([heading,copy],index)=>
       x.jsxs("li",{children:[
         x.jsx("span",{className:"guide-order","aria-hidden":true,children:String(index+1).padStart(2,"0")}),
