@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="上海浦东住宅社区地图：别墅总价与容积率、高档公寓租赁现金流证据、社区对比。">
+<title>浦东住宅资产地图</title>
+<link rel="stylesheet" href="residential-data/map.css">
+</head>
+<body>
+<main>
+<header>
+<nav aria-label="网站导航"><a href="../index.html">乔布斯研究</a> / <a href="index.html">站主随笔</a> / 浦东住宅资产研究</nav>
+<div class="hero"><div><p class="sub">PUDONG · RESIDENTIAL RESEARCH</p><h1>浦东住宅资产地图</h1><p class="intro">从住宅密度、真实租赁需求与资产价格出发，发现值得长期研究的社区。</p></div><p class="date" id="date">加载资料…</p></div>
+<div class="tabs" role="tablist" aria-label="研究模式">
+<button id="tab-villa" role="tab" data-view="villa" aria-selected="false">别墅社区</button>
+<button id="tab-apartment" role="tab" data-view="apartment" aria-selected="true">高档公寓</button>
+<button id="tab-compare" role="tab" data-view="compare" aria-selected="false">社区对比</button>
+</div>
+</header>
+<div id="loading" class="notice" role="status">正在读取社区数据…</div>
+<section id="browse" hidden>
+<div id="summary" class="summary" aria-label="研究状态"></div>
+<p id="hint" class="notice"></p>
+<div id="qualitybar" class="quality-bar" hidden><button id="quality" class="plain" aria-pressed="false">☆ 比仁恒好（潜在）</button><span class="muted">综合标杆、土地资源标杆与大花园潜力；研究判断，不代表已证明整体更好。</span></div>
+<section class="map-layout">
+<div class="panel map-card">
+<div class="section-head"><h2>浦东社区分布</h2><span id="mapcount" class="muted"></span></div>
+<div id="map" class="map" aria-label="地图，可拖动、缩放，点击社区查看详情">
+<div id="tiles" class="tiles"></div><div id="pins" class="pins"></div>
+<div class="controls"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="resetMap" aria-label="恢复全图">全图</button></div>
+<div id="mapstatus" class="map-status" aria-live="polite"></div>
+<div class="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+</div>
+<div id="legend" class="legend"></div>
+</div>
+<aside id="detail" class="panel detail" aria-live="polite"></aside>
+</section>
+<section class="panel list-card">
+<div class="section-head"><h2 id="listTitle">社区清单</h2><span id="listcount" class="muted"></span></div>
+<div class="filters">
+<input id="search" type="search" placeholder="搜索社区、板块、门牌" aria-label="搜索社区">
+<select id="area" aria-label="板块"></select>
+<select id="status" aria-label="价格档或现金流证据"></select>
+<select id="far" aria-label="容积率上限"><option value="">全部容积率</option><option value="1">≤ 1.0</option><option value="1.5">≤ 1.5</option><option value="2">≤ 2.0</option><option value="2.3">≤ 2.3</option></select>
+<select id="sort" aria-label="排序方式"></select>
+<label class="check"><input id="located" type="checkbox">仅已定位</label><button id="clear" class="plain">清除筛选</button>
+</div>
+<div class="table-wrap"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+</section>
+</section>
+<section id="compare" hidden class="panel compare"><h2>社区指标对比</h2><p class="muted">选择两个社区或分期。比较的是同一指标，别墅挂牌价格不等于公寓的租赁现金流。</p>
+<div class="compare-picks"><label>社区 A<select id="compareA"></select></label><label>社区 B<select id="compareB"></select></label></div>
+<div id="compareResult"></div></section>
+<section id="method" class="panel method" hidden>
+<h2>数据与研究口径</h2>
+<div class="method-grid"><div><h3>别墅社区</h3><p>社区、分期、子苑、混合及历史范围均独立保留。价格档以可引用别墅广告样本的最低总价归类，并非成交价、实时在售或小区均价。</p></div><div><h3>高档公寓</h3><p>先验证同质户型连续至少三年签约有效租金稳步增长，再核实实际空置率不高于5%、二次出租间隔中位数不超过30天。容积率优先不超过1.5。研究池不是购买推荐。</p></div><div><h3>证据与定位</h3><p>区分公开签约样本、挂牌观察和待补证线索。缺失不填零；撤牌不等于成交。跨平台重复房源不能视为独立成交。地图采用有来源的社区/分期参照点，同项目定位不代表精确楼栋。</p></div></div>
+<h3>研究更新</h3><ul id="updates"></ul>
+<p class="muted">列表中的容积率多为公开房产平台口径；混合项目和分期冲突须另核规划。所有原始资料均在社区详情中链接。<a href="pudong-villa-map-legacy.html">原别墅地图（历史快照）</a></p>
+</section>
+<noscript><p>需要在浏览器开启 JavaScript 使用查询与地图。可访问 <a href="pudong-villa-map-legacy.html">原别墅地图</a>，或查看 <a href="residential-data/apartments.json">公寓数据</a>。</p></noscript>
+</main>
+<script src="residential-data/map.js" defer></script>
+</body>
+</html>
