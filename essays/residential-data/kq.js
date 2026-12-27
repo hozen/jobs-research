@@ -83,17 +83,22 @@ function createKangqiaoMap() {
   // Never alter point coordinates or apply the offset to other imagery.
   function labelY(p) {
     if($('base').value!=='44710'||!$('align').checked)return p.y;
-    const metres=({A:8,B:8,C:7,D:6})[p.id[3]]||0;
+    const metres=({'北片西部':8,'北片中部':8,'北片东部':7,'四期东区':6})[p.zone.slice(0,4)]||0;
     return p.y-metres*world/(40075016.69*Math.cos(p.lat*rad));
   }
   function drawPins(left,top,w,h) {
     const enabled=$('numbers').checked, s=scale();
     $('alignLabel').hidden=!enabled||$('base').value!=='44710';
     const visible=[];
+    let filtered=0;
     for(const p of points) {
       const x=Math.round(p.x*s-left),y=Math.round(labelY(p)*s-top);
-      if(enabled && (!space || space.match(p)) && x>=0 && x<w && y>=0 && y<h) visible.push({p,x,y});
-      else if(p.b.isConnected) p.b.remove();
+      const inside=enabled && x>=0 && x<w && y>=0 && y<h;
+      if(inside && (!space || space.match(p))) visible.push({p,x,y});
+      else {
+        if(inside)filtered++;
+        if(p.b.isConnected)p.b.remove();
+      }
     }
     const used=[];
     visible.sort((a,b)=>Number(b.p===selected)-Number(a.p===selected) || Number(!!b.p.priority)-Number(!!a.p.priority));
@@ -113,6 +118,7 @@ function createKangqiaoMap() {
     let message=!data ? (failed?'楼号未加载，请刷新页面':'读取楼号中…')
       : !enabled ? '楼号已隐藏'
       : selected ? selected.num+'号 · '+selected.zone+' · '+selected.id+' · '+selected.note
+      : !visible.length && filtered ? '筛选隐藏了视野内全部 '+filtered+' 处标注，点“重置筛选”查看'
       : !visible.length ? '此视野暂无楼号标注'
       : '视野内 '+visible.length+' 处标注'+(used.length<visible.length?' · 放大或点圆点查看楼号':' · 点楼号定位');
     if(space?.active())message='测量中 · 点图加顶点，拖动平移，双指缩放';
@@ -249,7 +255,7 @@ function createKangqiaoMap() {
     }
   },true);
   new ResizeObserver(redraw).observe(box);
-  fetch('residential-data/kq-numbers.json').then(r=>{
+  fetch('residential-data/kq-numbers.json?v=1955').then(r=>{
     if(!r.ok)throw Error(r.status);
     return r.json();
   }).then(d=>{
@@ -334,7 +340,7 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     let count=0;
     for(const r of archive){
       // Never assign by number alone. Separate east/west, branch lanes and duplicate names.
-      const sector=({'沪南路2727弄':'北片西部 · 2727弄附近','沪南路2729弄':'北片中部 · 2729弄附近','沪南路2731弄':'北片东部 · 2731弄附近','秀沿路1177弄3支弄':'四期附近 · 3支弄一带'})[r.lane];
+      const sector=({'沪南路2727弄':'北片西部 · 2727弄附近','沪南路2729弄':'北片中部 · 2729弄附近','沪南路2731弄':'北片东部 · 2731弄附近','秀沿路1177弄3支弄':'四期东区 · 3支弄附近','秀沿路1168弄7支弄':'五期东区 · 7支弄附近'})[r.lane];
       const found=all.filter(p=>p.num===r.num && sector && p.zone===sector);
       const row=el('div','archiveRow');
       row.append(dot(classify(r.area,180,250)),el('strong','',addr(r)+' · '+r.area+'㎡'));
