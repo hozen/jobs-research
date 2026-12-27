@@ -1,7 +1,7 @@
 #mapPanel{min-width:0}
 .layerBar,.readout,#matches:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:9px 12px}
 .layerBar label{display:flex;align-items:center;cursor:pointer;font-weight:600}
-#numbers{width:18px;height:18px;accent-color:var(--green);margin-right:6px}
+#numbers,#align{width:18px;height:18px;accent-color:var(--green);margin-right:6px}
 #lookup{margin-left:auto;display:flex;gap:5px;flex:1;max-width:260px;min-width:160px}
 #query,#base{min-width:0;font:inherit;border:1px solid #bdcec5;background:#fff;color:var(--ink);border-radius:7px;padding:6px;font-size:16px}
 #query{flex:1;width:90px}
@@ -28,3 +28,6 @@
 #status{flex:1}
 #focusMap{padding:5px 9px}
 @media(max-width:600px){#lookup{min-width:100%}#base{flex:1}.layerBar{gap:7px}#sat{height:55svh;min-height:340px}.maptitle .small{font-size:12px}#pins button{font-size:12px}.tabs button{padding:6px 10px}}
+
+#alignLabel[hidden]{display:none}
+@media(max-width:600px){#base{flex-basis:100%}.layerBar label{min-height:30px}}

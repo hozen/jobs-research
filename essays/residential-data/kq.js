@@ -65,11 +65,19 @@ function createKangqiaoMap() {
     for(const [key,t] of cache) if(t.dataset.failed){t.remove();cache.delete(key)}
     redraw();
   };
+  // Visual label placement on release 44710 only, based on sampled rows.
+  // Never alter point coordinates or apply the offset to other imagery.
+  function labelY(p) {
+    if($('base').value!=='44710'||!$('align').checked)return p.y;
+    const metres=({A:8,B:8,C:7,D:6})[p.id[3]]||0;
+    return p.y-metres*world/(40075016.69*Math.cos(p.lat*rad));
+  }
   function drawPins(left,top,w,h) {
     const enabled=$('numbers').checked, s=scale();
+    $('alignLabel').hidden=!enabled||$('base').value!=='44710';
     const visible=[];
     for(const p of points) {
-      const x=Math.round(p.x*s-left),y=Math.round(p.y*s-top);
+      const x=Math.round(p.x*s-left),y=Math.round(labelY(p)*s-top);
       if(enabled && x>=0 && x<w && y>=0 && y<h) visible.push({p,x,y});
       else if(p.b.isConnected) p.b.remove();
     }
@@ -110,7 +118,7 @@ function createKangqiaoMap() {
     $('scale').textContent=m+' 米';
     $('wayback').href='https://livingatlas.arcgis.com/wayback/#mapCenter='+[lon.toFixed(6),lat.toFixed(6),Math.min(20,Math.round(z))].join('%2C')+'&mode=explore&active=44710';
     $('googleSat').href='https://www.google.com/maps/@?api=1&map_action=map&center='+lat+','+lon+'&zoom='+Math.round(z)+'&basemap=satellite';
-    $('openSat').href=location.pathname+'?view='+[lon.toFixed(7),lat.toFixed(7),z.toFixed(2),$('base').value,Number($('numbers').checked)].join(',')+'#mapPanel';
+    $('openSat').href=location.pathname+'?view='+[lon.toFixed(7),lat.toFixed(7),z.toFixed(2),$('base').value,Number($('numbers').checked),Number($('align').checked)].join(',')+'#mapPanel';
   }
   function redraw() {
     cx=clamp(cx,west,east);cy=clamp(cy,north,south);
@@ -161,6 +169,7 @@ function createKangqiaoMap() {
   };
   $('query').oninput=()=>{matches.hidden=true;redraw()};
   $('numbers').onchange=()=>{if(!$('numbers').checked)clear();redraw()};
+  $('align').onchange=redraw;
   $('base').onchange=redraw;
   function zoom(level,x=0,y=0) {
     const prev=scale();
@@ -238,10 +247,11 @@ function createKangqiaoMap() {
     },
     focus(){clear();fly(...camera,20)},
     restore(str) {
-      const [x,y,level,version,labels]=str.split(',');
+      const [x,y,level,version,labels,alignment]=str.split(',');
       if(!(x>=121.55&&x<=121.6&&y>=31.115&&y<=31.16&&level>=14&&level<=21))return;
       $('base').value=version==='current'?'current':'44710';
       $('numbers').checked=labels!=='0';
+      $('align').checked=alignment!=='0';
       $('workspace').classList.add('fullwidth');
       $('fullView').textContent='恢复双栏';
       $('fullView').setAttribute('aria-pressed','true');
