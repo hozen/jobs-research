@@ -56,3 +56,32 @@
 }
 #saveMeasure[hidden]{display:none}
 #matches .archiveRow{width:100%}
+
+/* Address-specific photo viewer. The original image always opens at full size. */
+#photos,.albumEntry.btn{background:#155441;color:white;border-color:#155441;font-weight:600}
+#kqAlbum{width:min(900px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:0;padding:0 18px 16px;border-radius:16px;color:var(--ink);background:#fff;box-shadow:0 12px 60px #02161066;font-size:14px;line-height:1.5}
+#kqAlbum::backdrop{background:#051813b8}
+.albumBar,.albumTabs,.albumLinks{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.albumBar{padding:14px 0 10px;flex-wrap:nowrap;position:sticky;top:0;background:#fff;z-index:1}
+.albumBar select{min-width:0;flex:1;padding:8px;border:1px solid #bed2c9;background:#f3f8f6;border-radius:8px;font-size:16px;color:#154938;font-weight:650;text-overflow:ellipsis}
+.albumBar button{min-height:40px}
+.albumTitle{font-weight:600;margin-bottom:9px}
+.albumTabs:not(:empty){margin-bottom:10px}
+.albumTabs button.btn{padding:6px 10px;min-height:34px}
+.albumTabs button[aria-pressed=true]{background:#164b3c;color:white;border-color:#164b3c}
+.albumStage{border-radius:9px;overflow:hidden;background:#f1f5f3;display:grid;place-items:center;min-height:125px}
+.albumStage a{cursor:zoom-in}
+.albumStage img{display:block;max-width:100%;max-height:53vh;max-height:53dvh;width:auto;height:auto;object-fit:contain}
+.albumCaption{display:flex;gap:4px 12px;flex-wrap:wrap;margin:10px 0 4px}
+.albumCaption strong{color:#155441}
+.albumNote{color:#58645f;font-size:13px;margin:5px 0 10px}
+.albumLinks{border-top:1px solid #dbe5df;padding-top:10px;gap:8px 17px;font-size:13px}
+.albumLinks a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ #kqAlbum{padding:0 11px 12px;font-size:13px}
+ .albumBar select{font-size:14px}
+ .albumBar button.btn{padding:6px 9px}
+ .albumTabs{gap:4px}
+ .albumTabs button.btn{font-size:12px;padding:4px 7px}
+ .albumStage img{max-height:43dvh}
+}

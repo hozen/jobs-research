@@ -347,7 +347,77 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   const addr=r=>r.lane+r.num+'号';
   const dot=i=>{const d=el('i');d.style.setProperty('--pin',palette[i]);return d};
   const details=r=>[addr(r),r.area+'㎡',r.floors?'总计 '+r.floors+' 层':'层数待核',r.year?r.year+' 年竣工':'',r.land?'独用土地 '+r.land+'㎡':''].filter(Boolean).join(' · ');
+  // Galleries belong to full addresses, including those without a map candidate.
+  const album=$('kqAlbum');
+  const albums=archive.filter(r=>r.gallery).sort((a,b)=>b.gallery.images.length-a.gallery.images.length);
+  const entry=r=>{
+    const b=button(r.gallery.summary+' · '+r.gallery.images.length+' 张',()=>openAlbum(r));
+    b.className='btn albumEntry';
+    return b;
+  };
+  function openAlbum(r){
+    const g=r.gallery, items=g.images;
+    const bar=el('div','albumBar');
+    const house=el('select');
+    house.setAttribute('aria-label','切换拍卖门牌');
+    for(const h of albums)house.append(new Option(addr(h)+' · '+h.gallery.summary,h.gallery.id));
+    house.value=g.id;
+    house.onchange=()=>openAlbum(albums.find(h=>h.gallery.id===house.value));
+    const close=button('关闭',()=>album.close());
+    bar.append(house,close);
+    const stage=el('div','albumStage'),tabs=el('div','albumTabs'),caption=el('div','albumCaption');
+    const foot=el('div','albumLinks');
+    const original=link('看原图 ↗',items[0][0]);
+    original.referrerPolicy='no-referrer';
+    foot.append(original,link(g.source+' ↗',g.url));
+    if(r.report)foot.append(link('评估报告 PDF ↗',r.report));
+    let current=0;
+    const buttons=items.map(([,label],i)=>button(label,()=>show(i)));
+    function show(i){
+      current=(i+items.length)%items.length;
+      const [url,label,desc]=items[current];
+      const img=el('img');
+      img.alt=addr(r)+' · '+label;
+      img.referrerPolicy='no-referrer';
+      img.onerror=()=>{
+        if(stage.contains(img))stage.replaceChildren(el('span','','图片未加载，请点下方原图或来源查看。'));
+      };
+      const full=link('',url);
+      full.referrerPolicy='no-referrer';
+      full.append(img);
+      stage.replaceChildren(full);
+      img.src=url;
+      original.href=url;
+      caption.replaceChildren(el('strong','',(current+1)+' / '+items.length+'　'+label),el('span','',desc));
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===current)));
+    }
+    if(items.length>1)tabs.append(...buttons);
+    album.onkeydown=e=>{
+      if(e.target===house)return;
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
+    };
+    let start;
+    stage.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+    stage.ontouchend=e=>{
+      if(!start)return;
+      const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+      if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1));
+      start=null;
+    };
+    const title=el('div','albumTitle',details(r));
+    album.replaceChildren(bar,title,tabs,stage,caption,el('p','albumNote',g.note),foot);
+    show(0);
+    if(!album.open)album.showModal();
+    else house.focus({preventScroll:true});
+    album.scrollTop=0;
+  }
+  $('photos').onclick=()=>openAlbum(albums[0]);
+  $('photos').textContent='拍卖图集 · '+albums.length+' 套';
+  const initial=albums.find(r=>r.gallery.id===params.get('gallery'));
+  if(initial)requestAnimationFrame(()=>openAlbum(initial));
   const sources=(node,r)=>{
+    if(r.gallery)node.append(entry(r));
+    if(r.report)node.append(link('评估报告 PDF ↗',r.report));
     node.append(link(r.source+' ↗',r.url));
     if(r.extra)node.append(link((r.extraLabel||'报道')+' ↗',r.extra));
   };
