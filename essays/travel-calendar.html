@@ -441,7 +441,7 @@ var La={items:[
 {title:"国家美术馆",group:"其他",city:"伦敦",visit:"2027-01-31",action:"2026-12-27",time:"10:30",kind:"已预约",hp:!1,description:"1 月 31 日上午 10:30 入场。雷诺阿特展是否包含在预约内待核实。",status:"已预订",note:"",update:"已确认美术馆入场预约，雷诺阿特展未单独确认。",cancel:"",release:"",url:"https://www.nationalgallery.org.uk/visiting",id:"renoir",rev:1,updated:"2026-12-20T12:53:01.886Z",checkout:""},
 {title:"大英博物馆",group:"其他",city:"伦敦",visit:"2027-02-01",action:"2027-01-10",time:"13:30",kind:"已预约",hp:!1,description:"13:30 入场。建议 16:00 结束参观，取好物品，16:20 前从大罗素街正门出发去餐厅。",status:"已预订",note:"",update:"13:30 入场，建议 16:20 前离馆，步行约 2 公里到 The Wolseley，17:15 四人用餐。",cancel:"",release:"",url:"https://www.britishmuseum.org/visit",id:"bm",rev:2,updated:"2026-12-20T12:53:05.511Z",checkout:""},
 {estimate:true,id:"cam",title:"剑桥国王学院礼拜堂",group:"其他",city:"剑桥",visit:"2027-02-09",time:"11:30",action:"2027-01-08",kind:"核对是否需另购",description:"2 月 9 日有 12 个入场时段。暂选 11:30，预留 60 分钟。若导览已含礼拜堂或参观证覆盖家人，避免重复购票。早鸟优惠至 2 月 7 日，票不可退。",url:"https://www.tickettailor.com/events/kings/2569316",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
-{id:"railox",title:"伦敦往返牛津 · 火车",group:"交通",city:"伦敦",visit:"2027-02-08",time:"",action:"2027-01-15",kind:"建议预订",description:"按工作日时刻表查帕丁顿 08:23 → 牛津 09:19，返程 16:32 → 17:26。到站后步行前往导览集合点。先确认导览和图书馆场次，再核实往返车次及余票。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
+{id:"railox",title:"伦敦往返牛津 · 火车",group:"交通",city:"伦敦",visit:"2027-02-08",time:"08:50",estimate:true,action:"2027-01-15",kind:"建议预订",description:"08:50 从酒店步行出发，09:05 到帕丁顿站。GWR 09:23 从帕丁顿出发，10:19 抵达牛津。17:00 左右从市中心步行回牛津站，17:31 发车，18:30 抵达帕丁顿，预计 18:45 回到酒店。两程均为 GWR 直达，购票前复核当日班次。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:1,updated:"",checkout:""},
 {id:"railcam",title:"伦敦往返剑桥 · 火车",group:"交通",city:"伦敦",visit:"2027-02-09",time:"",action:"2027-01-16",kind:"建议预订",description:"按工作日时刻表查国王十字站 07:54 → 剑桥 08:43，返程 13:42 → 14:32。目标 15:00 前回伦敦，下午休息。车次待核实。",url:"https://www.nationalrail.co.uk/",hp:!1,status:"待订",release:"",note:"",update:"",cancel:"",rev:0,updated:"",checkout:""},
 {"group":"其他","hp":true,"checkout":"","release":"","cancel":"","update":"","note":"","url":"https://harrypottershop.co.uk/pages/kings-cross","updated":"2026-12-26","rev":2,"id":"trolley","title":"国王十字站 · 9¾ 站台打卡","city":"伦敦","visit":"2027-02-06","time":"16:30","action":"2027-02-06","kind":"到站后拍照","status":"免预约","description":"出闸后到 Harry Potter Shop 门外找穿墙行李车。留 30 分钟排队和拍照，17:00 离开去取箱。若预计排不到，改天再拍。","endTime":"17:00","linkLabel":"车站商店"},
 {"group":"其他","hp":false,"checkout":"","release":"","cancel":"","update":"","note":"","url":"","updated":"2026-12-26","rev":2,"id":"bag-return","title":"取回寄存箱 · 返回酒店","city":"伦敦","visit":"2027-02-06","time":"17:00","endTime":"18:10","estimate":true,"action":"2027-02-06","kind":"取回行李","status":"已安排","description":"拍照后取回大箱。若寄存在车站附近，先取箱再乘车；若寄存在酒店，直接到前台取。清点 2 大 2 中，争取 18:10 前办好入住。"},
@@ -465,7 +465,7 @@ var La={items:[
   ["去程","尤斯顿至沃特福德交汇站，首选 13:09–13:29，备选 13:24–13:42。到站后先确认接驳时间，车程约 15 分钟，按最早 14:40 抵达影城选择班次。"],
   ["入场","最早 14:40 到场，15:00 凭电子票入场。先看大礼堂和禁林，中途在 Backlot Café 用餐，再看对角巷和霍格沃茨城堡模型。"],
   ["返程","19:15 排返程接驳车。沃特福德交汇站至尤斯顿，首选 20:32–20:52，备选 20:45–21:08。预计 21:20 左右到酒店。以上为工作日常规班次，出发前再核对。"]
-]};var Qu=[],fe={},Ul=["门票","交通","住宿","餐厅","其他"];var qe=[],oe=a=>a.group==="住宿"&&a.checkout||"";function ex(a,e){return a.filter(t=>t.visit===e||t.visit<e&&oe(t)>=e&&!["不参加","已取消"].includes(t.status))}var Ci=(a,e)=>a.group!=="住宿"?"":a.visit===e?"入住":oe(a)===e?"退房":"续住";function Mm(a,e){let t=Ci(a,e);return t==="退房"?"00:00":t==="续住"?"25":a.time||{"st-pauls":"10:30","oxford-guide":"10:00","cambridge-guide":"10:00","kings-visit":"11:00","castle-eh":"10:00","st-giles":"14:00",railox:"08:00",railcam:"08:00",bod:"11:00",christ:"14:00",walk:"10:00","transfer-lgw":"15:00","stay-4":"18:00",show:"21:00",theatredinner:"20:00",gat:"06:00"}[a.id]||"24"}function Ii(a,e){return ex(a,e).sort((t,l)=>Mm(t,e).localeCompare(Mm(l,e)))}
+]};var Qu=[],fe={},Ul=["门票","交通","住宿","餐厅","其他"];var qe=[],oe=a=>a.group==="住宿"&&a.checkout||"";function ex(a,e){return a.filter(t=>t.visit===e||t.visit<e&&oe(t)>=e&&!["不参加","已取消"].includes(t.status))}var Ci=(a,e)=>a.group!=="住宿"?"":a.visit===e?"入住":oe(a)===e?"退房":"续住";function Mm(a,e){let t=Ci(a,e);return t==="退房"?"00:00":t==="续住"?"25":a.time||{"st-pauls":"10:30","oxford-guide":"10:00","cambridge-guide":"10:00","kings-visit":"11:00","castle-eh":"10:00","st-giles":"14:00",railox:"08:50",railcam:"08:00",bod:"11:00",christ:"14:00",walk:"10:00","transfer-lgw":"15:00","stay-4":"18:00",show:"21:00",theatredinner:"20:00",gat:"06:00"}[a.id]||"24"}function Ii(a,e){return ex(a,e).sort((t,l)=>Mm(t,e).localeCompare(Mm(l,e)))}
 Object.assign(fe,La);
 Qu.push(...La.items);
 for(let day=Date.parse(La.days[0]);day<=Date.parse(La.days[1]);day+=864e5)
@@ -510,7 +510,7 @@ const visitMinutes = {
   flight:[90,75,20], gat:[0,30,180]
 };
 const railLegs = {
-  railox:[["07:30","09:45"],["16:00","18:00"]],
+  railox:[["08:50","10:40"],["17:00","18:45"]],
   railcam:[["07:00","09:15"],["13:10","15:00"]]
 };
 function minutesAt(time){
@@ -688,7 +688,7 @@ const visitGuides = {
   "cambridge-guide": ["用同一道问题比较牛津和剑桥","约 90 分钟","King's College Front Gate King's Parade Cambridge",[["集合","若选当前链接的私人团，通常在 King’s Parade 上国王学院正门前集合。先核对导游邮件，确认四人进礼拜堂的费用是否已经包含。"],["问一次督导课","“What did you have to prepare for your last supervision, and what surprised you?” 请对方从一个具体题目讲起，再与昨天牛津的 tutorial 比较。"],["再问一个选择","如果入学后才发现更爱心理学或艺术史，有什么机会接触其他学科？把导游的个人经历记下来，正式课程要求再查学校官网。"]]],
   "cam": ["从拱顶、彩窗看到鲁本斯","建议 45–60 分钟","King's College Chapel King's Parade Cambridge CB2 1ST",[["找入口","导航到 King’s Parade 一侧，按当天票面和访客标识入场。若跟私人团，先由导游确认检票方式，避免重复购票。"],["三次停步","先沿一根柱子向上看，找石肋怎样展开成扇面。再挑一扇彩窗，试着按人物动作读出故事。最后找鲁本斯的《三王来朝》，比较油画和玻璃怎样表现光。"],["出来以后","若票面允许进入草坪周边步道，沿开放路线回望礼拜堂外墙。礼拜或排练调整动线时，按工作人员指引走。"]],["学院参观说明","https://www.kings.cam.ac.uk/your-visit-kings"]],
   "kings-visit": ["先确认访校证覆盖谁","行前联系","King's College Cambridge King's Parade CB2 1ST",[["向学校说明","至少提前五个工作日，按校方要求写明申请意向、年级和期望到访时间。把想了解的专业写具体，便于对方安排。"],["问清范围","“Does the visit pass cover the Chapel and all four of us, and where should we check in?” 请校方写明同行人数、入口和可参观范围。地图仅标学院位置。"],["收到回复后","把校方回复与私人团所含项目逐一核对。若家人不在访校证范围内，再看普通访客票。校内自助参观与学生带队讲解分开确认。"]]],
-  "railox": ["先定图书馆，再选去程","牛津当日往返","Oxford Railway Station Park End Street Oxford",[["出发前","按实际车票确认从 Paddington 还是 Marylebone 出发，到站选 Oxford。看清是否写着 Oxford Parkway，两个车站位置不同。"],["到了牛津","若先参加私人团，直接往 Broad Street 11 号。若先看图书馆，去 Old Bodleian Library。把步行、找入口和提前集合都算进车站到第一站的时间。"],["回程","参观基督堂后，预留约 30 分钟走到牛津站并候车。建议查 16:32 的返程车，给最后一站留出余量。"]]],
+  "railox": ["08:50 出发，约 18:45 回到酒店","GWR 直达往返","Oxford Railway Station Park End Street Oxford",[["去程","08:50 从酒店步行出发，09:05 到伦敦帕丁顿站。09:23 开车，10:19 抵达 Oxford 主站，注意与 Oxford Parkway 区分。"],["进城","出站后步行约 20 分钟，预计 10:40 到市中心。"],["返程","17:00 从市中心往牛津站走，乘 17:31 的直达车，18:30 到帕丁顿，约 18:45 走回酒店。按 GWR 冬季工作日时刻表暂排，购票前复核。"]],["GWR 时刻表","https://www.gwr.com/-/media/gwr-sc-website/files/timetables/december-26-may-27/T1-train-times-13-December-2026-to-15-May-2027.pdf"]],
   "railcam": ["从车站到学院门口","剑桥当日往返","Cambridge Railway Station Station Road Cambridge UK",[["认准到站","买票核对 London 出发站和终点 Cambridge，避免错选 Cambridge North。往返分别看车站名和列车停靠站。"],["进城","到站后若快到集合时间，四人可直接打车去 King’s Parade 附近允许落客的位置，再步行到集合点。想省脚力就把步行留给学院区。"],["回车站","午饭后尽早回站，目标 13:42 出发，14:32 到国王十字站。在地图上直接选 Cambridge Railway Station，别只输入 Cambridge。"]]],
   "up": ["从伦敦城市机场出发","建议 12:05 前到机场","London City Airport LCY Hartmann Road London E16 2PX",[["出发前","1 月 31 日 14:05 起可免费选座。2 月 2 日退房前确认寄存凭证和行李件数。"],["到机场","导航选择 London City Airport（LCY）。若先绕行寄存点，给寄存和交通留出余量。"],["到爱丁堡","15:25 是预计落地时间。取齐三件托运行李后再去酒店。"]],["爱丁堡机场","https://www.google.com/maps/search/?api=1&query=Edinburgh+Airport+EDI"]],
   "down": ["L 车厢 · 四人桌","建议 11:30 前到站","Edinburgh Waverley Railway Station",[["上车","从 Waverley 站出发，查看屏幕上的站台号和车厢位置。打开 LNER 邮件附件中的四人合并电子票，按票面条码依次进站。"],["放行李","小包放座位下，中箱能安全抬起并放稳时放头顶。大箱或较重的箱子使用车厢端部行李架，也可询问 L 车厢行李柜的位置。"],["途中和到站","贵重物品随身带，停站时留意行李架。16:17 抵达 King’s Cross，清点三件行李后出闸，16:30 在大厅的 9¾ 站台拍照。"]],["行李规定","https://www.lner.co.uk/our-trains/luggage/"],["伦敦到站","https://www.google.com/maps/search/?api=1&query=London+Kings+Cross+Station"]],
@@ -869,7 +869,7 @@ function VisitGuide({id}) {
 }
 // 这次旅行全程在英国冬令时内，英国当地时间与 UTC 相同。
 const calendarRailTimes = {
-  railox:[["帕丁顿 → 牛津","08:23","09:19"],["牛津 → 帕丁顿","16:32","17:26"]],
+  railox:[["帕丁顿 → 牛津","09:23","10:19"],["牛津 → 帕丁顿","17:31","18:30"]],
   railcam:[["国王十字 → 剑桥","07:54","08:43"],["剑桥 → 国王十字","13:42","14:32"]]
 };
 function calendarText(text){
