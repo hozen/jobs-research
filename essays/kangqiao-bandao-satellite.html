@@ -36,6 +36,11 @@
 #pins button[data-mark="star"]::after{content:'★';color:#fff1a1;background:#163534;border-radius:50%;position:absolute;right:-9px;top:-9px;font-size:12px;padding:1px}
 #pins button[data-mark="skip"]:not(.selected){opacity:.53;text-decoration:line-through}
 @media(max-width:600px){#spaceTools{padding:6px 9px}#legend{order:3;width:100%}#spaceTools #legend button{padding:5px 6px;font-size:12px}#spaceTools select,.pinInfo select{font-size:14px}#totals{order:3;width:100%}#measureBar:not([hidden]){margin:4px -9px -6px}#measured{min-width:100%}}
+#sidePanel{padding-top:4px}#sidePanel summary{cursor:pointer;color:var(--green)}
+#sidePicks{display:flex;gap:4px;flex-wrap:wrap}
+#sidePicks button{font-size:12px}#sidePicks i,.sideInfo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pin);margin-right:5px;border:1px solid #192e3240}
+.sideInfo{width:100%;background:#f0f5f1;color:#153832;padding:7px 10px;border-radius:6px;line-height:1.55}
+.sideInfo strong{margin-right:9px}.sideInfo small{display:block;color:#4a625a;font-size:12px}
 #archiveRows{max-height:40vh;overflow:auto}#legend button:last-child{white-space:nowrap}
 </style></head><body><main>
 <nav><a href="pudong-villa-map.html">← 浦东别墅社区地图</a>　/　康桥半岛专题</nav>
@@ -52,13 +57,14 @@
 </div>
 <section id="spaceTools" aria-label="楼号筛选与测量">
   <div class="filterLine" id="auctionTools">
+    <button class="btn" id="sideQuick" aria-pressed="false">侧院筛查</button>
     <button class="btn" id="judicial" aria-pressed="false"><b class="badge court">法</b> 历史法拍</button>
     <button class="btn" id="assets" aria-pressed="false"><b class="badge asset">资</b> 资产拍卖</button>
     <button class="btn" id="photos" aria-haspopup="dialog">拍卖图集</button>
     <span class="small">含历史汇总线索 · 不代表正在拍卖或已成交</span>
   </div>
   <div class="filterLine">
-    <select id="colorBy" aria-label="按什么给楼号着色"><option value="area">建筑面积 · ㎡</option><option value="floors">总层数</option><option value="width">面宽估算 · 米</option><option value="garden">花园估算 · ㎡</option><option value="gap">横向点距 · 米</option></select>
+    <select id="colorBy" aria-label="按什么给楼号着色"><option value="area">建筑面积 · ㎡</option><option value="floors">总层数</option><option value="width">面宽估算 · 米</option><option value="garden">花园估算 · ㎡</option><option value="side">侧院筛查</option><option value="gap">横向点距 · 米</option></select>
     <div id="legend" role="group" aria-label="点击颜色筛选"></div>
     <button id="ruler" class="btn" aria-pressed="false">测宽 / 量院子</button>
   </div>
@@ -69,6 +75,13 @@
     <button class="textBtn" id="seeAll">查看匹配点</button><button class="textBtn" id="resetFilter">重置筛选</button>
   </div>
   <div id="filterHelp" class="small"></div>
+  <div id="sidePanel" hidden>
+    <div class="filterLine"><div id="sidePicks"></div><button id="sideSave" class="textBtn">导出 CSV</button></div>
+    <details class="small"><summary>筛查依据与限制</summary>
+      按高德楼号估算位置和 Esri Wayback 44710（2022-06-08 发布）逐点初筛。结合周围楼号推测排布方向，沿两侧各取三个方向比对亮面、树冠和空隙。侧向邻号只在约 31 米内匹配，最近标注另按所有方向查找。缺号不能视为空地。<br>
+      同排 18 米内有标注且该侧屋面或硬地较密、最近点不足 11.5 米等情形先提示风险。重点复看和侧院线索均已放大核对，复看结论优先。图层切换不会重算。影像可能受树影、车道和定位偏差影响，不能确认层数、容积率、院墙及使用权。
+    </details>
+  </div>
   <details id="evidence"><summary id="archiveTitle">门牌与拍卖档案</summary><div class="small">按完整门牌核对。地图位置仅为同片区同号候选，缺点位时可查看附近范围。总层数可能含地下层。</div><div id="archiveRows"></div></details>
   <div id="measureBar" hidden><span id="measured" role="status"></span><button class="btn" id="undoMeasure">撤一点</button><button class="btn" id="clearMeasure">重画</button><button class="btn" id="saveMeasure" hidden></button><button class="btn" id="exitMeasure">退出</button></div>
 </section>
@@ -98,7 +111,7 @@
  {"lane":"秀沿路1177弄3支弄","num":613,"area":252.13,"note":"公拍网显示缓拍。拍品描述为四面临空，南侧有小花园，北侧设车库。小区庭院范围不能代作这一户的面积。","source":"公拍网司法委托目录","url":"https://www.gpai.net/sf/Catelog.do?Web_Auction_ID=1549","kind":"court","date":"2016-12","floors":2,"year":2003,"extra":"https://www2.gpai.net/sf/Item.do?Web_Item_ID=8402","extraLabel":"公拍网拍品页","report":"https://imgcdn.gpai.net/upload/appraisefile/2016-11/2016-11-21131810-293.pdf","gallery":{"id":"1177-3-613","source":"公拍网 · 2016 年拍品原图","url":"https://www2.gpai.net/sf/Item.do?Web_Item_ID=8402","summary":"外立面与围栏","note":"照片能看到围栏与墙面之间的空地和临路一侧。拍品描述提及南侧小花园，照片没有覆盖完整院界。评估报告的附图尚未核实。","images":[["https://imgcdn.gpai.net/upload/webitemmore/2016-11/2016-11-2113304-552.jpg","外立面与围栏","从路口斜看外墙、树木和围栏内的空地。"],["https://imgcdn.gpai.net/upload/webitemmore/2016-11/2016-11-21132944-835.jpg","车库与入口","车库门和相邻的入户区域。"],["https://imgcdn.gpai.net/upload/webitemmore/2016-11/2016-11-21132951-389.jpg","另一侧视角","可见相邻建筑，不能凭照片量出间距。"],["https://imgcdn.gpai.net/upload/webitemmore/2016-11/2016-11-21132957-605.jpg","入口近景","玻璃门及门内局部。"]]}},
  {"lane":"秀沿路1168弄7支弄","num":1116,"area":268.04,"note":"历史清单列为全幢，未取得法院原公告。","source":"司法拍卖汇总","url":"https://www.sohu.com/a/253069390_100135332","kind":"report","date":"2018-10","floors":null}
 ]
-</script><script src="residential-data/kq.js?v=albums-1"></script><script>
+</script><script src="residential-data/kq-side.js?v=survey1"></script><script src="residential-data/kq.js?v=survey1"></script><script>
 'use strict';const $=id=>document.getElementById(id),records=JSON.parse($('records').textContent),views=JSON.parse($('views').textContent);const atlas=createKangqiaoMap();const allTabs=['总览','一期','二期','三期','四期','五期','关联区域','名称待核'];let current=null,currentView='all',viewScale=1;function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}function link(label,url,cls){const n=el('a',cls,label);n.href=url;n.target='_blank';n.rel='noopener';return n}function amap(addr){return 'https://uri.amap.com/search?keyword='+encodeURIComponent('上海浦东 康桥半岛 '+addr)+'&city=上海&callnative=0'}function scaleExtent(e,k){const [a,b,c,d]=e,x=(a+c)/2,y=(b+d)/2;return [x-(c-a)*k/2,y-(d-b)*k/2,x+(c-a)*k/2,y+(d-b)*k/2].map(n=>+n.toFixed(7))}function setView(key,r,force,keepScale=false){
   const v=views[key];
   if(!keepScale)viewScale=1;

@@ -305,10 +305,12 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     floors:['全部','2 层','3 层','其他','未知','有层数'],
     width:['全部','<8','8–12','>12','未知','已测宽'],
     garden:['全部','<50','50–100','>100','未知','已量院'],
+    side:['全部','侧院线索','重点复看','贴邻风险','待核','两档合看'],
     gap:['全部','<12','12–18','>18','不足','有点距']
   };
-  const names={area:'建筑面积',floors:'总层数',width:'面宽估算',garden:'花园估算',gap:'横向点距'};
+  const names={side:'侧院筛查',area:'建筑面积',floors:'总层数',width:'面宽估算',garden:'花园估算',gap:'横向点距'};
   const help={
+    side:'两侧都看，任一侧过近就先排除。点下方楼号看依据。绿、蓝仅供复看，路边和河岸绿化不计作私家花园。',
     area:'建面来自门牌档案，灰色为未知。点楼号看出处，筛选会同时更新下方档案。',
     floors:'总层数按公告优先，报道单独注明。地上层数需看分层图，灰色为未知。',
     width:'选中楼号后点「测宽 / 量院子」，沿正面点两个端点，保存到该楼号。屋檐和外墙可能有偏差。',
@@ -333,6 +335,7 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   const badge=r=>el('b','badge '+r.kind,r.kind==='asset'?'资':r.kind==='report'?'法?':'法');
   const tone=(p,k=mode)=>{
     const r=p.record;
+    if(k==='side')return survey[p.id]?.[0]||4;
     if(k==='area')return classify(r?.area,180,250);
     if(k==='floors')return r?.floors==null?4:r.floors===2?1:r.floors===3?2:3;
     if(k==='width')return classify(p.width,8,12);
@@ -340,9 +343,10 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     return classify(p.gap,12,18);
   };
   function match(p){
+    if(filters.side && !p.id)return false;
     if(auction && (!p.record || (auction==='asset')!==(p.record.kind==='asset')))return false;
     if(aspect()!=='all' && (aspect()==='keep'?group(p.mark)==='skip':aspect()!==group(p.mark)))return false;
-    return keys.every(k=>!filters[k]||(filters[k]===5?tone(p,k)!==4:tone(p,k)===filters[k]));
+    return keys.every(k=>!filters[k]||(filters[k]===5?(k==='side'?tone(p,k)<=2:tone(p,k)!==4):tone(p,k)===filters[k]));
   }
   const addr=r=>r.lane+r.num+'号';
   const dot=i=>{const d=el('i');d.style.setProperty('--pin',palette[i]);return d};
@@ -469,7 +473,77 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     return row;
   }
   function unplaced(n){return archive.filter(r=>r.num===n&&!located.has(r)).map(archiveRow)}
+  // Keep the survey independent of local notes, auction evidence and measured areas.
+  const survey=typeof KQ_SIDE==='object'?KQ_SIDE:{};
+  const surveyKeys=Object.keys(survey),byId=new Map();
+  const cue={疑:'难分辨',空:'疑有间隔',绿:'绿带或树冠',密:'屋面或硬地密集',路:'临路'};
+  const explanations={
+    weak:'屋顶定位不稳定，可能有遮挡或点位偏移，暂缓判断。',
+    block:'影像更像成组建筑，不能据此划出单户侧院。',
+    both:'两侧都有较近的同排标注和连续亮面，宽侧院可能性低。',
+    left:'偏西侧同排标注较近，影像也较密。即使另一侧开阔，仍先排除。',
+    right:'偏东侧同排标注较近，影像也较密。即使另一侧开阔，仍先排除。',
+    close:'最近标注不足 11.5 米，有贴邻风险。方向或分户不明，需防止把同栋多号当作邻屋。',
+    oblique:'近处有其他标注且一侧亮面密集，斜排或漏标可能影响判断。',
+    hidden:'侧面有连续亮面，缺少近距离同排标号，可能是车道或漏标屋顶。',
+    unclear:'看不清两侧是否同时留出可用空间，暂不列入候选。'
+  };
+  function surveyRow(p){
+    const [c,s,l,r,n,h]=survey[p.id]||[4,'疑疑',-1,-1,-1,'暂缺影像分析'];
+    const ref=i=>byId.get(surveyKeys[i]);
+    const label=i=>{
+      const q=ref(i);
+      if(!q)return '未匹配';
+      const metres=Math.round(Math.hypot((q.lon-p.lon)*95350,(q.lat-p.lat)*110870));
+      return q.num+'号 · 约'+metres+'米'+(q.zone===p.zone?'':'（跨片区）');
+    };
+    return {name:bands.side[c],left:cue[s[0]]+' / '+label(l),right:cue[s[1]]+' / '+label(r),
+      near:label(n),reason:explanations[h]||h,source:explanations[h]||!survey[p.id]?'自动初筛':'影像复看',
+      ids:[l,r,n].map(i=>ref(i)?.id||'')};
+  }
+  function surveyDetails(p){
+    const v=surveyRow(p), block=el('div','sideInfo');
+    const title=el('strong','',v.name+' · '+v.source);
+    title.prepend(dot(tone(p,'side')));
+    block.append(title,el('span','',v.reason),
+      el('small','','偏西 '+v.left+'　｜　偏东 '+v.right+'　｜　最近标注 '+v.near+'。均为点距，非墙距。'));
+    return block;
+  }
+  const sideUrl=p=>location.origin+location.pathname+'?color=side&pin='+encodeURIComponent(p.id)+'#mapPanel';
+  function exportSurvey(){
+    const table=[['片区参考','楼号','点位ID','侧院筛查','分析方式','偏西影像及同排点距','偏东影像及同排点距','最近楼号点距','偏西ID','偏东ID','最近ID','依据','经度估算','纬度估算','档案候选建面㎡','档案候选总层数','地图定位','限制']];
+    for(const p of all.filter(match)){
+      const v=surveyRow(p);
+      table.push([p.zone,p.num,p.id,v.name,v.source,v.left,v.right,v.near,...v.ids,v.reason,p.lon,p.lat,p.record?.area,p.record?.floors,sideUrl(p),'Wayback 44710 · 点距非墙距，私家院界及门牌待核']);
+    }
+    const csv=table.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const a=el('a');
+    a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+    a.download='康桥半岛-侧院筛查-'+(table.length-1)+'点.csv';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  function surveyList(hits){
+    $('sidePanel').hidden=mode!=='side';
+    $('sideQuick').setAttribute('aria-pressed',String(mode==='side'));
+    if(mode!=='side')return;
+    const found=hits.filter(p=>tone(p,'side')<=2).sort((a,b)=>tone(b,'side')-tone(a,'side'));
+    $('sideSave').disabled=!hits.length||!surveyKeys.length;
+    $('sideSave').textContent='导出当前 '+hits.length+' 点 CSV';
+    $('sidePicks').replaceChildren(...found.map(p=>{
+      const b=button((p.zone.startsWith('北片')?p.zone.slice(0,4):p.zone.split(' · ')[0])+' '+p.num,()=>choose(p));
+      b.prepend(dot(tone(p,'side')));return b;
+    }));
+    if(!surveyKeys.length)$('filterHelp').textContent='侧院数据加载失败，请刷新页面。';
+  }
+  $('sideSave').onclick=exportSurvey;
+  $('sideQuick').onclick=()=>{
+    mode=mode==='side'?'area':'side';$('colorBy').value=mode;
+    if(mode!=='side')filters.side=0;
+    paint();redraw();
+  };
+
   function init(points){
+    for(const p of points)byId.set(p.id,p);
     all=points;
     loaded=true;
     for(const r of archive){
@@ -491,14 +565,16 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
       describe(p);
     }
     paint();
-    if(filtered()&&!params.has('view'))fitHits();
+    const requested=byId.get(params.get('pin'));
+    if(requested)choose(requested);
+    else if(filtered()&&!params.has('view'))fitHits();
     if((filtered()&&!all.some(match))||params.has('archive'))$('evidence').open=true;
   }
   const measures=p=>['面宽'+(p.width?'约 '+p.width+' 米':'待测'),'花园'+(p.garden?'约 '+p.garden+'㎡':'待测'),p.gap==null?'横向点距不足':'横向点距约 '+p.gap+' 米'].join(' · ');
   function describe(p){
     p.b.dataset.mark=group(p.mark);
     const r=p.record;
-    const text=[p.num+'号',p.zone,p.id,r?kind(r)+' · '+details(r)+' · 候选点':'建面及层数未知',measures(p),marks[p.mark]].filter(Boolean).join(' · ');
+    const text=[p.num+'号',p.zone,p.id,r?kind(r)+' · '+details(r)+' · 候选点':'建面及层数未知',measures(p),survey[p.id]?bands.side[tone(p,'side')]:'',marks[p.mark]].filter(Boolean).join(' · ');
     p.b.title=text+' · '+p.views+' 个视图录入';
     p.b.setAttribute('aria-label',text);
   }
@@ -514,6 +590,7 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   function info(p){
     currentPin=p;
     const row=el('div','pinInfo'),r=p.record;
+    if(survey[p.id])row.append(surveyDetails(p));
     if(r){
       row.append(badge(r),el('strong','',kind(r)+' · '+r.date+' · '+details(r)),el('span','','位置待核。'+r.note));
       sources(row,r);
@@ -541,6 +618,7 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   }
   function paint(){
     const options=bands[mode].map((name,i)=>{
+      if(mode==='side' && i && i<5 && loaded)name+=' '+all.filter(p=>tone(p,'side')===i).length;
       const b=button(name,()=>{filters[mode]=i===filters[mode]?0:i;apply()});
       if(i && i<5)b.prepend(dot(i));
       b.setAttribute('aria-pressed',String(i===filters[mode]));
@@ -559,6 +637,8 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     const hits=all.filter(match);
     const known=all.filter(p=>tone(p)!==4).length;
     $('totals').textContent=loaded?'地图 '+hits.length+' / '+all.length+' 点 · '+names[mode]+'有值 '+known+' 处':'读取中…';
+    if(loaded && mode==='side')$('totals').textContent='地图 '+hits.length+' / '+all.length+' 点 · 全图初筛';
+    surveyList(hits);
     $('seeAll').disabled=!hits.length;
     $('seeAll').textContent=!hits.length?'无匹配点':hits.length===1?'定位结果':'查看匹配点';
     const rows=archive.filter(r=>match(located.get(r)||{record:r}));
