@@ -1,0 +1,30 @@
+#mapPanel{min-width:0}
+.layerBar,.readout,#matches:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:9px 12px}
+.layerBar label{display:flex;align-items:center;cursor:pointer;font-weight:600}
+#numbers{width:18px;height:18px;accent-color:var(--green);margin-right:6px}
+#lookup{margin-left:auto;display:flex;gap:5px;flex:1;max-width:260px;min-width:160px}
+#query,#base{min-width:0;font:inherit;border:1px solid #bdcec5;background:#fff;color:var(--ink);border-radius:7px;padding:6px;font-size:16px}
+#query{flex:1;width:90px}
+#matches:not([hidden]){background:#eff5ee;gap:6px;font-size:13px}
+#matches button{padding:6px 9px}
+#matches [aria-pressed=true]{background:var(--green);color:#fff}
+.frame,#sat{position:relative;overflow:hidden}
+#sat{touch-action:none;user-select:none;-webkit-user-select:none;background:#334842;cursor:grab;outline-offset:-3px;height:clamp(410px,65vh,720px)}
+#sat:active{cursor:grabbing}
+#tiles,#pins{position:absolute;inset:0;pointer-events:none}
+#tiles img{position:absolute;max-width:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;line-height:1.15;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 4px;color:white;background:#092521d9;border:1px solid #ffffffbf;border-radius:5px;white-space:nowrap}
+#pins .dot{height:6px;width:6px;padding:0;border-radius:50%;background:#ffdf83;border:1px solid #392903}
+#pins button:is(:focus,:hover,.selected){background:#ffdc73;border-color:#362700;color:#302200;z-index:1}
+.step,#credit,#scale,#retry{position:absolute}
+.step{right:10px;top:10px;display:grid;gap:1px;background:#bbc5c1;border-radius:7px;overflow:hidden}
+.step button{width:40px;height:40px;font-size:23px;background:white;border:0}
+.step button:disabled{color:#aaa}
+#credit,#scale{bottom:0;background:#061410bd;color:white;font-size:10px;padding:1px 5px;pointer-events:none}
+#credit{right:0}
+#scale{bottom:23px;left:10px;border:solid white;border-width:0 1px 2px;text-align:center;font-size:12px}
+#retry{top:8px;left:8px;max-width:70%;background:#fff7df;border:0;border-radius:5px;padding:6px;font-size:13px}
+.readout{background:#eef4ef;color:#29443c;font-size:13px}
+#status{flex:1}
+#focusMap{padding:5px 9px}
+@media(max-width:600px){#lookup{min-width:100%}#base{flex:1}.layerBar{gap:7px}#sat{height:55svh;min-height:340px}.maptitle .small{font-size:12px}#pins button{font-size:12px}.tabs button{padding:6px 10px}}
