@@ -351,6 +351,41 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   const addr=r=>r.lane+r.num+'号';
   const dot=i=>{const d=el('i');d.style.setProperty('--pin',palette[i]);return d};
   const details=r=>[addr(r),r.area+'㎡',r.floors?'总计 '+r.floors+' 层':'层数待核',r.year?r.year+' 年竣工':'',r.land?'独用土地 '+r.land+'㎡':''].filter(Boolean).join(' · ');
+  // Never attach unnumbered examples to map points or use them to compute measurements.
+  const outdoor=JSON.parse($('outdoorSources').textContent);
+  const examples=$('outdoorDialog');
+  function showOutdoor(index=0){
+    const [name,source,url,description,photos]=outdoor[index];
+    const title=el('div','albumBar');
+    title.append(el('strong','','花园与外立面对照'),button('关闭',()=>examples.close()));
+    const nav=el('div','albumTabs');
+    outdoor.forEach(([label],i)=>{
+      const b=button(label,()=>showOutdoor(i));
+      b.setAttribute('aria-pressed',String(index===i));
+      nav.append(b);
+    });
+    const grid=el('div','outdoorGrid');
+    photos.forEach(([src,label])=>{
+      const item=link('',src);
+      item.referrerPolicy='no-referrer';
+      const img=el('img');
+      img.alt=name+' · '+label;
+      img.referrerPolicy='no-referrer';
+      img.onerror=()=>{img.remove();item.href=url;item.prepend(el('span','','图片加载失败，查看来源 ↗'))};
+      img.src=src;
+      item.append(img,el('span','',label+' ↗'));
+      grid.append(item);
+    });
+    const foot=el('div','albumLinks');
+    foot.append(link(source+' · 来源 ↗',url),el('span','','历史照片仅供对照，未确认门牌和院界。'));
+    examples.replaceChildren(title,nav,el('p','outdoorText',description),grid,foot);
+    if(!examples.open)examples.showModal();
+    else nav.children[index].focus({preventScroll:true});
+    examples.scrollTop=0;
+  }
+  $('outdoor').onclick=()=>showOutdoor();
+  const viewKey=['garden','north','p3','p4','p5','aerial','entry'].indexOf(params.get('outdoor'));
+  if(viewKey>=0&&!params.has('gallery'))requestAnimationFrame(()=>showOutdoor(viewKey));
   // Galleries belong to full addresses, including those without a map candidate.
   const album=$('kqAlbum');
   const albums=archive.filter(r=>r.gallery).sort((a,b)=>b.gallery.images.length-a.gallery.images.length);
@@ -374,7 +409,13 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     const original=link('看原图 ↗',items[0][0]);
     original.referrerPolicy='no-referrer';
     foot.append(original,link(g.source+' ↗',g.url));
-    if(r.report)foot.append(link('评估报告 PDF ↗',r.report));
+    if(r.report)foot.append(link('估价结果 · 1 页 PDF ↗',r.report));
+    const p=located.get(r);
+    if(p)foot.append(button('看邻栋与侧院',()=>{
+      album.close();$('evidence').open=false;
+      reset();mode='side';$('colorBy').value=mode;paint();choose(p);
+      $('matches').scrollIntoView({block:'start'});
+    }));
     let current=0;
     const buttons=items.map(([,label],i)=>button(label,()=>show(i)));
     function show(i){
@@ -418,10 +459,10 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   $('photos').onclick=()=>openAlbum(albums[0]);
   $('photos').textContent='拍卖图集 · '+albums.length+' 套';
   const initial=albums.find(r=>r.gallery.id===params.get('gallery'));
-  if(initial)requestAnimationFrame(()=>openAlbum(initial));
+
   const sources=(node,r)=>{
     if(r.gallery)node.append(entry(r));
-    if(r.report)node.append(link('评估报告 PDF ↗',r.report));
+    if(r.report)node.append(link('估价结果 · 1 页 PDF ↗',r.report));
     node.append(link(r.source+' ↗',r.url));
     if(r.extra)node.append(link((r.extraLabel||'报道')+' ↗',r.extra));
   };
@@ -566,6 +607,7 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     }
     paint();
     const requested=byId.get(params.get('pin'));
+    if(initial)openAlbum(initial);
     if(requested)choose(requested);
     else if(filtered()&&!params.has('view'))fitHits();
     if((filtered()&&!all.some(match))||params.has('archive'))$('evidence').open=true;
@@ -595,6 +637,10 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
       row.append(badge(r),el('strong','',kind(r)+' · '+r.date+' · '+details(r)),el('span','','位置待核。'+r.note));
       sources(row,r);
     }else row.append(el('strong','','建面、层数未知 · 未匹配拍卖档案'));
+    if(!r?.gallery){
+      const idx=p.zone.startsWith('五期')?4:p.zone.startsWith('四期')?3:p.zone.startsWith('北片东部')?2:1;
+      row.append(button(outdoor[idx][0]+'相册对照 · 非本户',()=>showOutdoor(idx)));
+    }
     row.append(el('span','',measures(p)));
     for(const k of ['width','garden'])if(p[k])row.append(button('清除'+names[k],()=>{delete p[k];persist(p)}));
     const label=el('label','','我的标记 ');

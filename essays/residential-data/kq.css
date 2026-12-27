@@ -85,3 +85,17 @@
  .albumTabs button.btn{font-size:12px;padding:4px 7px}
  .albumStage img{max-height:43dvh}
 }
+
+#outdoorDialog{width:min(804px,96vw);padding:0 16px 14px;border:0;border-radius:14px;max-height:94vh;max-height:94dvh;max-width:96vw;color:var(--ink);font-size:14px;line-height:1.55;overscroll-behavior:contain}
+#outdoorDialog::backdrop{background:#051813b8}
+#outdoorDialog .albumBar{justify-content:space-between;font-size:17px}
+.outdoorText{margin:10px 0}
+.outdoorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.outdoorGrid a{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:9px;overflow:hidden;background:#f1f5f3;color:#193931;font-weight:600;cursor:zoom-in}
+.outdoorGrid a:only-child{grid-column:1/-1}
+.outdoorGrid img{width:100%;height:clamp(128px,26vh,280px);object-fit:contain;background:#e5ebe7}
+.outdoorGrid a:only-child img{height:48vh}
+.outdoorGrid span{padding:6px 4px;text-align:center}
+#outdoorDialog .albumLinks{color:#51655f}
+#kqAlbum .albumLinks .btn{padding:5px 10px}
+@media(max-width:600px){#outdoorDialog{padding:0 10px 12px;font-size:13px}.outdoorGrid{gap:7px}.outdoorGrid img{height:36vw}.outdoorGrid span{font-size:12px}.outdoorGrid a:only-child img{height:40vh}}
