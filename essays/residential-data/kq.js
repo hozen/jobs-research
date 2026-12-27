@@ -103,14 +103,14 @@ function createKangqiaoMap() {
     const used=[];
     visible.sort((a,b)=>Number(b.p===selected)-Number(a.p===selected) || Number(!!b.p.priority)-Number(!!a.p.priority));
     for(const {p,x,y} of visible) {
-      const label=p===selected || (z>=17.5 && !used.some(v=>Math.abs(v.x-x)<42 && Math.abs(v.y-y)<23));
-      if(label) used.push({x,y});
+      const label=p===selected || !!p.record || (z>=17.5 && !used.some(v=>Math.abs(v.x-x)<(p.record||v.large?85:42) && Math.abs(v.y-y)<(p.record||v.large?40:23)));
+      if(label) used.push({x,y,large:!!p.record});
       const b=p.b;
       b.className=(label?'':'dot')+(p===selected?' selected':'');
       b.style.left=x+'px';
       b.style.top=y+'px';
-      b.style.zIndex=p===selected?'3':label?'2':'1';
-      const txt=label?String(p.num):'';
+      b.style.zIndex=p===selected?'5':p.record?'4':label?'2':'1';
+      const txt=label?String(p.num)+(p.record && z>=17?'\n'+p.record.area+'㎡'+(p.record.floors?' · '+p.record.floors+'层':''):''):'';
       if(b.textContent!==txt) b.textContent=txt;
       b.tabIndex=label?0:-1;
       if(!b.isConnected) pins.append(b);
@@ -147,7 +147,7 @@ function createKangqiaoMap() {
     if(!frame) frame=requestAnimationFrame(render);
   }
   function clear() {
-    space?.stop();
+    space?.deselect();
     if(selected || $('map-title').textContent.startsWith('全图筛选')){
       $('map-title').textContent='康桥半岛 · 自选范围';
       $('map-subtitle').textContent='点击分期可重新取景。';
@@ -171,12 +171,12 @@ function createKangqiaoMap() {
     const list=points.filter(q=>q.num===p.num);
     matches.replaceChildren(el('strong','',p.num+'号 · '+list.length+' 处'));
     for(const q of list) {
-      const b=button(q.zone+' / '+q.id.slice(3),()=>locate(q));
+      const b=button(q.zone+' / '+q.id.slice(3)+(q.record?' · '+space.kind(q.record):''),()=>locate(q));
       b.setAttribute('aria-pressed',String(p===q));
       matches.append(b);
     }
     matches.append(button('清除',()=>{clear();redraw()}));
-    if(space)matches.append(space.info(p));
+    if(space)matches.append(...space.unplaced(p.num),space.info(p));
     matches.hidden=false;
     fly(p.lon,p.lat,20);
   }
@@ -187,14 +187,16 @@ function createKangqiaoMap() {
     $('query').value=q;
     if(!q){redraw();return}
     const list=points.filter(p=>p.num===Number(q));
-    if(list.length===1){locate(list[0]);return}
-    matches.replaceChildren(el('strong','',list.length?q+'号 · 请选择位置':data?'未收录该楼号':failed?'楼号未加载，请刷新页面':'楼号加载中'));
-    for(const p of list) matches.append(button(p.zone+' / '+p.id.slice(3),()=>locate(p)));
+    const missing=space?.unplaced(Number(q))||[];
+    if(list.length===1&&!missing.length){locate(list[0]);return}
+    matches.replaceChildren(el('strong','',(list.length||missing.length)?q+'号 · 请选择位置':data?'未收录该楼号':failed?'楼号未加载，请刷新页面':'楼号加载中'));
+    for(const row of missing)matches.append(row);
+    for(const p of list) matches.append(button(p.zone+' / '+p.id.slice(3)+(p.record?' · '+space.kind(p.record):''),()=>locate(p)));
     matches.append(button('清除',()=>{clear();redraw()}));
     matches.hidden=false;
     redraw();
   };
-  $('query').oninput=()=>{matches.hidden=true;redraw()};
+  $('query').oninput=()=>{space?.deselect();selected=null;matches.hidden=true;redraw()};
   $('numbers').onchange=()=>{if(!$('numbers').checked)clear();redraw()};
   $('align').onchange=redraw;
   $('base').onchange=redraw;
@@ -300,29 +302,66 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   const archive=JSON.parse($('areaArchive').textContent);
   const bands={
     area:['全部','<180','180–250','>250','未知','有面积'],
-    gap:['全部','<12','12–18','>18','不足']
+    floors:['全部','2 层','3 层','其他','未知','有层数'],
+    width:['全部','<8','8–12','>12','未知','已测宽'],
+    garden:['全部','<50','50–100','>100','未知','已量院'],
+    gap:['全部','<12','12–18','>18','不足','有点距']
+  };
+  const names={area:'建筑面积',floors:'总层数',width:'面宽估算',garden:'花园估算',gap:'横向点距'};
+  const help={
+    area:'建面来自门牌档案，灰色为未知。点楼号看出处，筛选会同时更新下方档案。',
+    floors:'总层数按公告优先，报道单独注明。地上层数需看分层图，灰色为未知。',
+    width:'选中楼号后点「测宽 / 量院子」，沿正面点两个端点，保存到该楼号。屋檐和外墙可能有偏差。',
+    garden:'选中楼号后点「测宽 / 量院子」，沿一块可用院落点至少三个角，避开房屋、车道和公共绿地。边界及使用权待核。',
+    gap:'取同片区、南北差 ≤5 米的最近横向点距。除不足 12 米外，左右 26 米内都要有点。仅供找宽间距，不能代替面宽或花园面积。'
   };
   const palette=['','#67c9ff','#56f2aa','#ff9761','#c3cdd6'];
   const params=new URLSearchParams(location.search);
-  let mode=params.get('color')==='gap'?'gap':'area';
-  let band=[1,2,3,4,...(mode==='area'?[5]:[])].includes(+params.get('band'))?+params.get('band'):0;
-  let all=[],loaded=false;
+  const keys=Object.keys(bands);
+  let mode=keys.includes(params.get('color'))?params.get('color'):'area';
+  const filters={};
+  const controls={};
+  let auction=['judicial','asset'].includes(params.get('auction'))?params.get('auction'):'';
+  let all=[],loaded=false,currentPin=null;
   const marks={star:'想复看',narrow:'窄面三层',strip:'窄边院',other:'其他排除'};
   const key=p=>'kq.review.v1:'+p.id+':'+p.num+':'+p.lon+':'+p.lat;
+  const measureKey=p=>'kq.measures.v1:'+key(p);
   const group=v=>!v?'':v==='star'?'star':'skip';
   const aspect=()=> $('reviews').value;
   const classify=(v,lo,hi)=>v==null?4:v<lo?1:v<=hi?2:3;
-  const tone=p=>mode==='area'?classify(p.record?.area,180,250):classify(p.gap,12,18);
-  const areaText=p=>p.record?p.record.area+'㎡ · 位置待核':'建面未知';
-  const gapText=p=>p.gap==null?'横向点距样本不足':'横向点距约 '+p.gap+' 米';
-  const match=p=>(!band||(band===5?tone(p)!==4:tone(p)===band)) && (aspect()==='all'||(aspect()==='keep'?group(p.mark)!=='skip':aspect()===group(p.mark)));
+  const kind=r=>({court:'历史法拍',report:'法拍汇总线索',asset:'企业资产拍卖'})[r.kind];
+  const badge=r=>el('b','badge '+r.kind,r.kind==='asset'?'资':r.kind==='report'?'法?':'法');
+  const tone=(p,k=mode)=>{
+    const r=p.record;
+    if(k==='area')return classify(r?.area,180,250);
+    if(k==='floors')return r?.floors==null?4:r.floors===2?1:r.floors===3?2:3;
+    if(k==='width')return classify(p.width,8,12);
+    if(k==='garden')return classify(p.garden,50,100);
+    return classify(p.gap,12,18);
+  };
+  function match(p){
+    if(auction && (!p.record || (auction==='asset')!==(p.record.kind==='asset')))return false;
+    if(aspect()!=='all' && (aspect()==='keep'?group(p.mark)==='skip':aspect()!==group(p.mark)))return false;
+    return keys.every(k=>!filters[k]||(filters[k]===5?tone(p,k)!==4:tone(p,k)===filters[k]));
+  }
   const addr=r=>r.lane+r.num+'号';
   const dot=i=>{const d=el('i');d.style.setProperty('--pin',palette[i]);return d};
+  const details=r=>[addr(r),r.area+'㎡',r.floors?'总计 '+r.floors+' 层':'层数待核',r.year?r.year+' 年竣工':'',r.land?'独用土地 '+r.land+'㎡':''].filter(Boolean).join(' · ');
   const sources=(node,r)=>{
     node.append(link(r.source+' ↗',r.url));
-    if(r.extra)node.append(link('报道 ↗',r.extra));
+    if(r.extra)node.append(link((r.extraLabel||'报道')+' ↗',r.extra));
   };
-  // Use only the same sector. With sparse labels, missing neighbours cannot imply space.
+  function query(){
+    let s='&color='+mode+'&band='+filters[mode];
+    for(const k of keys)if(k!==mode && filters[k])s+='&f_'+k+'='+filters[k];
+    return s+(auction?'&auction='+auction:'');
+  }
+  function reset(){
+    for(const k of keys)filters[k]=0;
+    auction='';$('reviews').value='all';
+  }
+  function filtered(){return !!auction||keys.some(k=>filters[k])||aspect()!=='all'}
+  // Nearest label in the same row is a spacing cue only.
   function lateral(p){
     let left=Infinity,right=Infinity;
     for(const q of all){
@@ -334,53 +373,89 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
     const near=Math.round(Math.min(left,right));
     return near<12||Math.max(left,right)<=26?near:null;
   }
+  const sector={
+    '沪南路2727弄':'北片西部 · 2727弄附近','沪南路2729弄':'北片中部 · 2729弄附近',
+    '沪南路2731弄':'北片东部 · 2731弄附近','秀沿路1155弄':'四期西区',
+    '秀沿路1177弄3支弄':'四期东区 · 3支弄附近','秀沿路1168弄7支弄':'五期东区 · 7支弄附近'
+  };
+  const located=new Map();
+  function archiveRow(r){
+    const row=el('div','archiveRow'),p=located.get(r);
+    row.append(badge(r),el('strong','',details(r)),el('small','',kind(r)+' · '+r.date));
+    if(p)row.append(button('查看候选点',()=>{ $('evidence').open=false;choose(p) }));
+    else{
+      row.append(el('small','','门牌待定位'));
+      const anchors=all.filter(q=>q.zone===sector[r.lane] && Math.abs(q.num-r.num)<=6);
+      if(anchors.length)row.append(button('看邻号范围',()=>{
+        reset();paint();$('evidence').open=false;$('numbers').checked=true;
+        showBounds(anchors);
+        $('map-title').textContent=addr(r)+' · 仅看邻号';
+        $('map-subtitle').textContent='原图未收录此号。按同片区相邻号码取景，未给周边房屋加拍卖标记。';
+      }));
+      row.append(link('查门牌 ↗',amap(addr(r))));
+    }
+    sources(row,r);
+    const note=el('small','',r.note);note.style.width='100%';row.append(note);
+    return row;
+  }
+  function unplaced(n){return archive.filter(r=>r.num===n&&!located.has(r)).map(archiveRow)}
   function init(points){
     all=points;
     loaded=true;
-    let count=0;
     for(const r of archive){
-      // Never assign by number alone. Separate east/west, branch lanes and duplicate names.
-      const sector=({'沪南路2727弄':'北片西部 · 2727弄附近','沪南路2729弄':'北片中部 · 2729弄附近','沪南路2731弄':'北片东部 · 2731弄附近','秀沿路1177弄3支弄':'四期东区 · 3支弄附近','秀沿路1168弄7支弄':'五期东区 · 7支弄附近'})[r.lane];
-      const found=all.filter(p=>p.num===r.num && sector && p.zone===sector);
-      const row=el('div','archiveRow');
-      row.append(dot(classify(r.area,180,250)),el('strong','',addr(r)+' · '+r.area+'㎡'));
-      if(found.length===1){
-        const p=found[0];
-        p.record=r;count++;
-        row.append(button('查看候选点',()=>{ $('evidence').open=false; choose(p) }));
-      }else row.append(el('small','','待定位'));
-      sources(row,r);
-      const note=el('small','',r.note);note.style.width='100%';row.append(note);
-      $('archiveRows').append(row);
+      const found=all.filter(p=>p.num===r.num && sector[r.lane] && p.zone===sector[r.lane]);
+      if(found.length!==1)continue;
+      const p=found[0];
+      p.record=r;
+      located.set(r,p);
+      p.b.dataset.sale=r.kind;
+      p.b.dataset.sign=r.kind==='asset'?'资':r.kind==='report'?'法?':'法';
     }
-    $('archiveTitle').textContent='全部门牌档案 '+archive.length+' 条 · '+count+' 处候选点 · '+(archive.length-count)+' 条待定位';
     for(const p of all){
       p.gap=lateral(p);
-      try{const v=localStorage.getItem(key(p));if(Object.hasOwn(marks,v))p.mark=v}catch{}
+      try{
+        const v=localStorage.getItem(key(p));if(Object.hasOwn(marks,v))p.mark=v;
+        const saved=JSON.parse(localStorage.getItem(measureKey(p)));
+        for(const k of ['width','garden'])if(Number.isFinite(saved?.[k])&&saved[k]>0)p[k]=saved[k];
+      }catch{}
       describe(p);
     }
     paint();
-    if(band && !params.has('view'))fitHits();
+    if(filtered()&&!params.has('view'))fitHits();
+    if((filtered()&&!all.some(match))||params.has('archive'))$('evidence').open=true;
   }
+  const measures=p=>['面宽'+(p.width?'约 '+p.width+' 米':'待测'),'花园'+(p.garden?'约 '+p.garden+'㎡':'待测'),p.gap==null?'横向点距不足':'横向点距约 '+p.gap+' 米'].join(' · ');
   function describe(p){
     p.b.dataset.mark=group(p.mark);
-    const text=[p.num+'号',p.zone,p.id,areaText(p),gapText(p),marks[p.mark]].filter(Boolean).join(' · ');
+    const r=p.record;
+    const text=[p.num+'号',p.zone,p.id,r?kind(r)+' · '+details(r)+' · 候选点':'建面及层数未知',measures(p),marks[p.mark]].filter(Boolean).join(' · ');
     p.b.title=text+' · '+p.views+' 个视图录入';
     p.b.setAttribute('aria-label',text);
   }
+  function persist(p){
+    try{
+      localStorage.setItem(measureKey(p),JSON.stringify({width:p.width,garden:p.garden}));
+      p.temporary=false;
+    }catch{p.temporary=true}
+    describe(p);
+    if(!match(p))reset();
+    paint();choose(p);
+  }
   function info(p){
-    const row=el('div','pinInfo');
-    row.append(el('strong','',areaText(p)),el('span','',gapText(p)));
-    if(p.record){
-      row.append(el('span','',addr(p.record)+' · '+p.record.note));
-      sources(row,p.record);
-    }
+    currentPin=p;
+    const row=el('div','pinInfo'),r=p.record;
+    if(r){
+      row.append(badge(r),el('strong','',kind(r)+' · '+r.date+' · '+details(r)),el('span','','位置待核。'+r.note));
+      sources(row,r);
+    }else row.append(el('strong','','建面、层数未知 · 未匹配拍卖档案'));
+    row.append(el('span','',measures(p)));
+    for(const k of ['width','garden'])if(p[k])row.append(button('清除'+names[k],()=>{delete p[k];persist(p)}));
     const label=el('label','','我的标记 ');
     const select=el('select');
     select.append(new Option('未标记',''));
     for(const [v,t] of Object.entries(marks))select.append(new Option(v==='star'?t:'排除 · '+t,v));
     select.value=p.mark||'';
-    const hint=el('small','','仅本浏览器保存');
+    const hint=el('small','',p.temporary?'无法保存，仅本次有效':'标记和测量仅存本浏览器');
     select.onchange=()=>{
       p.mark=select.value;
       try{
@@ -396,31 +471,45 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   }
   function paint(){
     const options=bands[mode].map((name,i)=>{
-      const b=button(name,()=>{band=i===band?0:i;apply()});
+      const b=button(name,()=>{filters[mode]=i===filters[mode]?0:i;apply()});
       if(i && i<5)b.prepend(dot(i));
-      b.setAttribute('aria-pressed',String(i===band));
+      b.setAttribute('aria-pressed',String(i===filters[mode]));
       return b;
     });
     $('legend').replaceChildren(...options);
-    $('filterHelp').textContent=mode==='area'
-      ? '彩色为同片区、同号的面积线索，灰色为未知。点色块筛选，点击楼号核对来源。'
-      : '同区南北差 ≤5 米，取最近东西向标注距离，四舍五入至米。除不足 12 米外，左右 26 米内都要有点。漏标会放大间距，不能据此认定面宽或花园大小。';
+    $('filterHelp').textContent=help[mode];
+    $('judicial').setAttribute('aria-pressed',String(auction==='judicial'));
+    $('assets').setAttribute('aria-pressed',String(auction==='asset'));
+    const summary=[];
+    for(const k of keys){
+      controls[k].value=filters[k];
+      if(filters[k])summary.push(names[k]+' '+bands[k][filters[k]]);
+    }
+    $('refine').querySelector('summary').textContent=summary.length?summary.join(' / '):'组合筛选';
     const hits=all.filter(match);
     const known=all.filter(p=>tone(p)!==4).length;
-    $('totals').textContent=loaded?'全图 '+hits.length+' / '+all.length+' 点 · '+(mode==='area'?'有面积线索 ':'可比点距 ')+known+' 处':'读取中…';
+    $('totals').textContent=loaded?'地图 '+hits.length+' / '+all.length+' 点 · '+names[mode]+'有值 '+known+' 处':'读取中…';
     $('seeAll').disabled=!hits.length;
-    $('seeAll').textContent=!hits.length?'无匹配':hits.length===1?'定位结果':'查看匹配点';
+    $('seeAll').textContent=!hits.length?'无匹配点':hits.length===1?'定位结果':'查看匹配点';
+    const rows=archive.filter(r=>match(located.get(r)||{record:r}));
+    const count=rows.filter(r=>located.has(r)).length;
+    $('archiveTitle').textContent='门牌与拍卖档案 '+rows.length+' / '+archive.length+' 条 · '+count+' 处候选点 · '+(rows.length-count)+' 条待定位';
+    $('archiveRows').replaceChildren(...rows.map(archiveRow));
+    if(!rows.length)$('archiveRows').append(el('p','small','暂无匹配档案，重置筛选查看全部记录。'));
     for(const p of all){
       const i=tone(p);
       p.b.dataset.tone=i===4?'unknown':String(i);
       p.b.style.setProperty('--pin',palette[i]);
-      p.priority=i!==4;
+      p.priority=!!p.record||i!==4;
     }
   }
   function apply(){
     clear();$('numbers').checked=true;
     paint();redraw();
-    if(loaded && (band||aspect()!=='all'))fitHits();
+    if(loaded && filtered()){
+      fitHits();
+      if(!all.some(match)&&$('archiveRows').querySelector('.archiveRow'))$('evidence').open=true;
+    }
   }
   function fitHits(){
     const hits=all.filter(match);
@@ -432,13 +521,25 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
   function reveal(p){
     stop();
     if(match(p))return;
-    band=0;$('reviews').value='all';paint();
+    reset();paint();
+  }
+  for(const k of keys){
+    const raw=Number(params.get(k===mode?'band':'f_'+k));
+    filters[k]=Number.isInteger(raw)&&raw>=0&&raw<bands[k].length?raw:0;
+    const label=el('label','',names[k]+' ');
+    const select=controls[k]=el('select');
+    bands[k].forEach((v,i)=>select.append(new Option(v,i)));
+    select.onchange=()=>{filters[k]=Number(select.value);apply()};
+    label.append(select);$('criteria').append(label);
+  }
+  for(const [id,v] of [['judicial','judicial'],['assets','asset']]){
+    $(id).onclick=()=>{auction=auction===v?'':v;$('evidence').open=false;apply()};
   }
   $('seeAll').onclick=fitHits;
-  $('resetFilter').onclick=()=>{band=0;$('reviews').value='all';apply()};
+  $('resetFilter').onclick=()=>{reset();$('evidence').open=false;apply()};
   $('reviews').onchange=apply;
   $('colorBy').value=mode;
-  $('colorBy').onchange=()=>{mode=$('colorBy').value;band=0;apply()};
+  $('colorBy').onchange=()=>{mode=$('colorBy').value;paint();redraw()};
   paint();
 
   // Store measured vertices in map coordinates so the outline follows zoom and pan.
@@ -488,8 +589,24 @@ function createSpaceTools({box,button,choose,showBounds,clear,redraw}) {
       msg=(n===2?'宽约 ':'末边约 ')+last.toFixed(1)+' 米'+(n>2?' · 圈内约 '+Math.round(area)+'㎡':' · 继续点角可量面积')+'。影像估算，边界及使用权待核。';
     }
     for(const [cx,cy] of points)shape('circle',{cx,cy,r:4,fill:'#fff',stroke:'#153732','stroke-width':2});
-    $('measured').textContent=msg;
+    const save=$('saveMeasure');
+    save.hidden=true;
+    if(currentPin && n>=2){
+      const p=currentPin,k=n===2?'width':'garden';
+      const factor=40075016.69/(world*Math.cosh(Math.PI*(1-2*vertices[0][1]/world)));
+      const offsets=vertices.map(([x,y])=>[x-vertices[0][0],y-vertices[0][1]]);
+      const value=n===2?+((Math.hypot(...offsets[1])*factor).toFixed(1)):Math.round(Math.abs(offsets.reduce((sum,[x,y],i)=>{
+        const b=offsets[(i+1)%n];return sum+x*b[1]-y*b[0];
+      },0))*factor**2/2);
+      if(value>0){
+        save.hidden=false;
+        save.textContent=(p[k]?'更新':'保存')+p.num+'号'+names[k];
+        save.onclick=()=>{p[k]=value;persist(p)};
+      }
+    }else if(!currentPin)msg+=' 如需保存，请退出测量并先选楼号。';
+    $('measured').textContent=(currentPin?currentPin.zone+' '+currentPin.num+'号 · ':'')+msg;
+
   }
-  return {init,info,match,reveal,stop,draw,add,active:()=>measuring,
-    query:()=>'&color='+mode+'&band='+band};
+  return {init,info,match,reveal,deselect(){stop();currentPin=null},draw,add,active:()=>measuring,
+    kind,unplaced,query};
 }
