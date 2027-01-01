@@ -1,0 +1,72 @@
+{
+  "community": "东源丽晶别墅",
+  "version": "2027-01-01",
+  "status": "初建；未完成屋顶与门牌配准",
+  "addresses": [
+    "巨峰路1585弄",
+    "巨峰路1589弄"
+  ],
+  "verified_roof_matches": 0,
+  "counts": [
+    {
+      "source": "房天下",
+      "buildings": 259,
+      "households": 268,
+      "url": "https://www.fang.com/xiaoqu/sh-1210018285/"
+    },
+    {
+      "source": "太平洋房屋",
+      "buildings": 356,
+      "households": 356,
+      "url": "https://www.taiwu.com/xiaoqu/E00115223.html"
+    },
+    {
+      "source": "安居客",
+      "buildings": 508,
+      "households": null,
+      "url": "https://m.anjuke.com/sh/community/1026143/"
+    }
+  ],
+  "records": [
+    {
+      "id": "DY-L001",
+      "label": "166号楼（弄号待分辨）",
+      "type": "地图门牌",
+      "area": null,
+      "note": "高德公开楼栋名称；具体弄号、层数与面积待核。",
+      "match": "未与卫星屋顶配准",
+      "source": "高德地图",
+      "url": "https://www.amap.com/place/B0J6S6ZLGF"
+    },
+    {
+      "id": "DY-L002",
+      "label": "巨峰路1589弄 172号",
+      "type": "历史法拍（2017）",
+      "area": 291.94,
+      "note": "原公告列花园住宅及独用面积713.38㎡，非现状实测庭院；历史拍卖不能当作现挂牌。",
+      "match": "门牌有原公告，屋顶未配准",
+      "source": "公拍网2017公告",
+      "url": "https://www.gpai.net/tb/Detail.do?ID=964"
+    },
+    {
+      "id": "DY-L003",
+      "label": "巨峰路1589弄 236号",
+      "type": "地图门牌",
+      "area": null,
+      "note": "百度地图有对应地址查询记录，详细属性待核。",
+      "match": "未与卫星屋顶配准",
+      "source": "百度地图",
+      "url": "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E5%B7%A8%E5%B3%B0%E8%B7%AF1589%E5%BC%84236%E5%8F%B7/"
+    },
+    {
+      "id": "DY-L004",
+      "label": "巨峰路1589弄 256号",
+      "type": "地图门牌",
+      "area": null,
+      "note": "百度地图地址查询结果出现该楼栋名称；待独立核验。",
+      "match": "未与卫星屋顶配准",
+      "source": "百度地图",
+      "url": "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E5%B7%A8%E5%B3%B0%E8%B7%AF1589%E5%BC%84236%E5%8F%B7/"
+    }
+  ]
+}
