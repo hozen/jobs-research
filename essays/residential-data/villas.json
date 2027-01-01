@@ -1117,7 +1117,8 @@
     "sources": [
       "https://house.leju.com/sh/1811/xinxi/",
       "https://m.fang.com/xiaoqu/strategy/sh/1210675458.html",
-      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31"
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -1154,6 +1155,12 @@
       "source": "https://ditu.amap.com/place/B00156D6L7",
       "label": "康桥半岛4期东区",
       "address": "上海市浦东新区秀沿路1177弄"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -2817,7 +2824,8 @@
       "https://www.fang.com/xiaoqu/sh-1210763588/",
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
       "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
-      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2731%E5%BC%84/"
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2731%E5%BC%84/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -2860,6 +2868,12 @@
         "y": 3629681
       },
       "verified_date": "2026-12-26"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -2996,7 +3010,8 @@
     "sources": [
       "https://www.fang.com/xiaoqu/sh-1210756800/",
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://sh.dushiquan.net/xiaoqu/35874/"
+      "https://sh.dushiquan.net/xiaoqu/35874/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -3025,6 +3040,12 @@
       "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
       "label": "康桥半岛-五期",
       "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -3041,7 +3062,8 @@
       "https://m.fang.com/xiaoqu/strategy/sh/1210763586.html",
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
       "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
-      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2729%E5%BC%84/"
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2729%E5%BC%84/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -3068,6 +3090,12 @@
         "y": 3629618
       },
       "verified_date": "2026-12-26"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -3724,7 +3752,8 @@
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
       "https://www.pudong.gov.cn/zwgk/ysqzzdgk-kqz/2022/310/264332/cb44d4b0ff844da5875d93e59e409182.pdf#page=3",
       "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
-      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2727%E5%BC%84/"
+      "https://map.baidu.com/mobile/webapp/search/search/qt%3Ds%26wd%3D%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA%E6%B2%AA%E5%8D%97%E8%B7%AF2727%E5%BC%84/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -3759,6 +3788,12 @@
         "y": 3629693
       },
       "verified_date": "2026-12-26"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -4148,7 +4183,8 @@
     "verified_date": "2026-12-23",
     "sources": [
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://sh.dushiquan.net/xiaoqu/37753/"
+      "https://sh.dushiquan.net/xiaoqu/37753/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -4169,6 +4205,12 @@
       "source": "https://ditu.amap.com/place/B00156D6L7",
       "label": "康桥半岛4期东区",
       "address": "上海市浦东新区秀沿路1177弄"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -4183,7 +4225,8 @@
     "verified_date": "2026-12-23",
     "sources": [
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html"
+      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -4212,6 +4255,12 @@
       "source": "https://ditu.amap.com/place/B00156D6L7",
       "label": "康桥半岛4期东区",
       "address": "上海市浦东新区秀沿路1177弄"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -4225,7 +4274,8 @@
     "role": "子苑/弄号",
     "verified_date": "2026-12-23",
     "sources": [
-      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31"
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [],
     "band": "unknown",
@@ -4237,6 +4287,12 @@
       "source": "https://sh.city8.com/house/8dcnkt792ybxb55085",
       "label": "康桥半岛-五期",
       "address": "秀沿路1168弄；城市吧百度地图标记换算"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -4349,7 +4405,8 @@
     "verified_date": "2026-12-23",
     "sources": [
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://mfang.58.com/sh/xinfang/xq100580865/huxingtu/"
+      "https://mfang.58.com/sh/xinfang/xq100580865/huxingtu/",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [
       {
@@ -4370,6 +4427,12 @@
       "source": "https://www.amap.com/place/B001557D9N",
       "label": "康桥半岛城中花园",
       "address": "上海市浦东新区康桥镇秀沿路1028弄2支弄922号"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
@@ -4427,7 +4490,8 @@
     "verified_date": "2026-12-23",
     "sources": [
       "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/36ba1176-85d6-4b42-b009-9c1fe264447f.pdf#page=31",
-      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html"
+      "https://www.shanghai.gov.cn/pdxqywjy/20250513/4f1a0398a0504eb7a77656d3f5c62c1b.html",
+      "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     ],
     "prices": [],
     "band": "unknown",
@@ -4439,6 +4503,12 @@
       "source": "https://ditu.amap.com/place/B00155LRI8",
       "label": "康桥半岛国际公寓",
       "address": "秀沿路1166弄"
+    },
+    "public_service_evidence": {
+      "checked_date": "2027-01-01",
+      "type": "政府采购需求范围",
+      "note": "2027年康桥镇病媒生物防制服务磋商文件再次列入相应分区或主弄；仅为公共卫生服务采购范围和地址旁证，非物业合同、产权分期、实际服务已开展或容积率证明。",
+      "source": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/c581a513-01ab-4009-845e-d466cd6376df.pdf#page=32"
     }
   },
   {
