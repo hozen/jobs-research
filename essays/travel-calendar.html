@@ -451,7 +451,7 @@ var La={items:[
 {"id":"gat","destination":"上海浦东 T1","arrivalDate":"2027-02-13","title":"东航 MU202 · 伦敦至上海","group":"交通","city":"伦敦盖特维克北航站楼","visit":"2027-02-12","time":"10:30","action":"2027-02-12","kind":"航班已确认","description":"返程航班已确认。按冬季时刻表估算，2 月 12 日从盖特维克北航站楼出发，2 月 13 日抵达上海浦东 T1。建议 07:30 前到值机区，起降时间以电子客票为准。","url":"https://www.ceair.com/","hp":false,"status":"已预订","release":"","note":"","update":"","cancel":"","rev":1,"updated":"2026-12-27","checkout":"","endTime":"06:05","departureOffset":"Z","arrivalOffset":"+08:00","estimate":true},
 {id:"transfer-lgw",rev:0,updated:"",checkout:"",title:"下午转场 · 伦敦市区至盖特维克机场",group:"交通",visit:"2027-02-11",time:"",city:"伦敦",status:"待核实",kind:"核对交通",action:"2027-01-28",hp:!1,release:"",note:"",update:"",cancel:"",description:"取回行李后前往伦敦 Victoria 站，乘火车到 Gatwick Airport 站。出站后按指示前往机场住宿地点。",url:"https://www.gatwickexpress.com/"},
 {"id":"airtag","title":"购买 AirTag · 行李定位","group":"其他","city":"上海","visit":"2027-01-30","action":"2027-01-16","prepReminder":true,"kind":"出发前两周","status":"待购买","description":"1 月 16 日购买 AirTag。去爱丁堡的 1 大 2 中三个箱子各放一个，若伦敦寄存的大箱也要定位，共备 4 个。出发前完成配对，按箱子命名，在「查找」里逐个测试。","time":"","checkout":"","release":"","url":"","hp":false,"note":"","update":"","cancel":"","rev":0,"updated":""},
-{title:"四人旅行保险",group:"其他",city:"上海",visit:"2027-01-30",checkout:"",time:"",action:"2026-12-21",kind:"待购买 · 提前 40 天跟进",description:"建议 12 月 31 日前买好，提前 30 天。保障需覆盖 2027 年 1 月 30 日离沪至 2 月 13 日抵沪，共 15 个自然日。核对四人名单、起止时区和生效时间，确认医疗救援、行程取消及延误条款。投保后保存电子保单和救援电话。目标日期可调整，投保时限以条款为准。",hp:!1,url:"",status:"待订",release:"",cancel:"",note:"",update:"",id:"travel-insurance",rev:0,updated:""},
+{title:"四人旅行保险",group:"其他",city:"上海",visit:"2027-01-30",coverageEnd:"2027-02-13",checkout:"",time:"",action:"2027-01-30",kind:"已购买并支付",description:"四人已完成投保，保费已支付。保障期为 2027 年 1 月 30 日至 2 月 13 日，共 15 天。",hp:!1,url:"",status:"已预订",release:"",cancel:"",note:"",update:"",id:"travel-insurance",rev:1,updated:"2027-01-01"},
 {"id":"oxford-guide","title":"牛津 · 三小时讲解","group":"门票","city":"牛津","visit":"2027-02-08","time":"11:00","endTime":"14:00","status":"已预订","action":"2027-02-08","kind":"向导已约","description":"11:00–14:00 由当地向导带领，集合地点以向导通知为准。博德利图书馆和基督堂学院是否含入场票待确认。","url":"","hp":false,"note":"当地向导已约，集合地点以向导通知为准。","update":"","cancel":"","release":"","rev":1,"updated":"2026-12-28","checkout":""},
 {estimate:true,group:"门票",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"询问时间和报价",title:"剑桥 · 英文私人访校导览",city:"剑桥",visit:"2027-02-09",time:"10:00",action:"2026-12-22",description:"暂排 10:00–11:30，优先约毕业生，询问专业选择、督导课和学生生活。若含国王学院礼拜堂，全程约 2.5 小时，先问清门票和参观范围。",url:"https://cambridgealumnitours.co.uk/tours/private-walking/",id:"cambridge-guide",rev:0,updated:""},
 {group:"其他",hp:!1,checkout:"",note:"",cancel:"",release:"",update:"",status:"待核实",kind:"建议联系学校",title:"国王学院 · 准申请人参观咨询",city:"剑桥",visit:"2027-02-09",time:"",action:"2027-01-04",description:"如有申请意向，至少提前 5 个工作日联系学校，提供姓名、意向专业、年级及希望到访的时间。询问免费参观证是否适用、家人能否同行。校方申请人导览仅在开放日提供。未获确认先保留自助票方案。",url:"https://www.kings.cam.ac.uk/study/undergraduate-study/open-days-applicants",id:"kings-visit",rev:0,updated:""},
@@ -473,6 +473,7 @@ for(let day=Date.parse(La.days[0]);day<=Date.parse(La.days[1]);day+=864e5)
   qe.push(new Date(day).toISOString().slice(0,10));
 
 function timeLabel(item){
+  if(item.coverageEnd)return item.city+" · 保障至 "+Yu(item.coverageEnd);
   if(item.allDay)return item.city+" · 全天";
   if(item.prepReminder)return item.city+" · 行前准备";
   if(item.destination){
@@ -485,6 +486,7 @@ function timeLabel(item){
   return item.city+" · "+(item.time?(item.estimate?"暂排 ":"")+item.time+(item.endTime?"–"+item.endTime:""):"时间待定");
 }
 function dayTime(item){
+  if(item.coverageEnd)return "保障期";
   if(item.allDay)return "全天";
   if(item.prepReminder)return "行前";
   if(item.destination)return item.time||"待定";
@@ -934,7 +936,7 @@ function calendarEvents(item){
       if(!finish)notes.push("结束时间为估算。");
       if(!item.departureOffset)notes.push("英国当地时间 "+start+"–"+end.toISOString().slice(11,16));
     }else{
-      const last=new Date((arrivalDate||visit)+"T00:00:00Z");
+      const last=new Date((item.coverageEnd||arrivalDate||visit)+"T00:00:00Z");
       last.setUTCDate(last.getUTCDate()+1);
       const endDate=checkout||last.toISOString().slice(0,10);
       times=["DTSTART;VALUE=DATE:"+visit.replaceAll("-",""),"DTEND;VALUE=DATE:"+endDate.replaceAll("-","")];
