@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02.v2-provisional",
+  "version": "2027-01-02.v3-thermal-audit-provisional",
   "model_as_of": "2026-12-31",
   "checked_on": "2027-01-02",
   "rate": 0.1,
@@ -37,6 +37,13 @@
         "bear_value": 1.9856967273596686,
         "bull_value": 17.868020940171462,
         "pretax_value_cny": 10.526584037543296,
+        "sensitivity_multiple": {
+          "0": 8.021437561094345,
+          "5": 10.526584037543296,
+          "8": 12.029671923412666,
+          "10": 13.031730513992247
+        },
+        "reverse_steady_fcfe": 45.87587515513457,
         "yellow": 10.52,
         "green": 8.42
       },
@@ -47,7 +54,7 @@
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"above\", [], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "000983",
@@ -80,6 +87,15 @@
         "bear_value": -1.8398200537342984,
         "bull_value": 6.865220707898549,
         "pretax_value_cny": 2.6026680118694596,
+        "sensitivity_multiple": {
+          "0": 1.3890805645959188,
+          "5": 2.6026680118694596,
+          "8": 3.3308204802335846,
+          "10": 3.8162554591430005
+        },
+        "rollover_value": 4.3885784748086945,
+        "terminal_rollover_only_value": 3.145964015125661,
+        "reverse_steady_fcfe": 44.79913708315137,
         "yellow": 2.6,
         "green": 1.95
       },
@@ -90,7 +106,7 @@
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"above\", [], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601666",
@@ -123,6 +139,13 @@
         "bear_value": -5.617592805901645,
         "bull_value": 10.897059187973069,
         "pretax_value_cny": 3.229760451580255,
+        "sensitivity_multiple": {
+          "0": 2.605240519556142,
+          "5": 3.229760451580255,
+          "8": 3.604472410794723,
+          "10": 3.854280383604368
+        },
+        "reverse_steady_fcfe": 23.157213870906187,
         "yellow": 3.22,
         "green": 2.09
       },
@@ -146,7 +169,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "600395",
@@ -179,6 +202,15 @@
         "bear_value": -4.16109812500458,
         "bull_value": 6.475798343989826,
         "pretax_value_cny": 1.0765694002513735,
+        "sensitivity_multiple": {
+          "0": 0.43897375822727763,
+          "5": 1.0765694002513735,
+          "8": 1.459126785465831,
+          "10": 1.714165042275469
+        },
+        "rollover_value": 1.7617032753227546,
+        "terminal_rollover_only_value": 1.3459760095573292,
+        "reverse_steady_fcfe": 12.604861971139094,
         "yellow": 1.07,
         "green": 0.64
       },
@@ -197,7 +229,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601088",
@@ -220,23 +252,32 @@
         "fx_date": "2026-12-31"
       },
       "valuation": {
-        "pv10": 2609.907785611917,
-        "terminal_pv": 1031.5210708687114,
-        "equity": 3641.4288564806284,
-        "value": 17.011213498832053,
-        "terminal_share": 0.2832737124694664,
-        "bear_equity": 1167.7581099779745,
-        "bull_equity": 5916.076476505722,
+        "pv10": 2738.1220588926108,
+        "terminal_pv": 1070.8464863905235,
+        "equity": 3808.9685452831345,
+        "value": 17.9082196487654,
+        "terminal_share": 0.281138180496821,
+        "bear_equity": 1266.239969322773,
+        "bull_equity": 6211.522054540118,
         "currency": "HKD",
-        "bear_value": 4.3614645107283385,
-        "bull_value": 28.5470107631881,
-        "pretax_value_cny": 16.653052829077424,
+        "bear_value": 4.888735595690707,
+        "bull_value": 30.12882401807521,
+        "pretax_value_cny": 17.41924857216599,
         "fx": 0.85417,
         "tax_pv": 464.1335659644043,
-        "yellow": 17.01,
-        "green": 12.75
+        "sensitivity_multiple": {
+          "0": 12.174916150397866,
+          "5": 17.9082196487654,
+          "8": 21.34820174778591,
+          "10": 23.641523147132922
+        },
+        "rollover_value": 20.148218322327693,
+        "terminal_rollover_only_value": 18.114639216663416,
+        "reverse_steady_fcfe": 1053.81959677751,
+        "yellow": 17.9,
+        "green": 13.43
       },
-      "pv_ratio": 2.5312715052901074,
+      "pv_ratio": 2.404482458029745,
       "status": "review",
       "price_band": "above",
       "reasons": [
@@ -260,15 +301,15 @@
         "stock_hk_daily 已在 1.20.46 更名为 stock_hk_hist_sina，请改用 ak.stock_hk_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_hk_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
       ],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"quote_unavailable\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225672989&orgId=9900003701&announcementTime=2026-11-17\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225691462&orgId=9900003701&announcementTime=2026-11-27\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"quote_unavailable\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225672989&orgId=9900003701&announcementTime=2026-11-17\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225691462&orgId=9900003701&announcementTime=2026-11-27\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601898",
       "name": "中煤能源",
       "moat": "B+",
-      "integrity": "B+",
+      "integrity": "B",
       "x": 83,
-      "y": 72,
+      "y": 64,
       "mos": 0.25,
       "quote": {
         "date": "2026-12-31",
@@ -283,23 +324,32 @@
         "fx_date": "2026-12-31"
       },
       "valuation": {
-        "pv10": 615.2916453504679,
-        "terminal_pv": 208.38614793666173,
-        "equity": 823.6777932871296,
-        "value": 6.595255857527332,
-        "terminal_share": 0.25299473851909404,
-        "bear_equity": -11.525852180731729,
-        "bull_equity": 1650.0888361635136,
+        "pv10": 648.0000688980891,
+        "terminal_pv": 218.21750181711477,
+        "equity": 866.2175707152039,
+        "value": 6.970877972695803,
+        "terminal_share": 0.2519199669858239,
+        "bear_equity": 162.07307888223892,
+        "bull_equity": 1567.8337326822395,
         "currency": "HKD",
-        "bear_value": -0.4997100281873857,
-        "bull_value": 13.622701671994118,
-        "pretax_value_cny": 6.212374267583636,
+        "bear_value": 1.033151721903119,
+        "bull_value": 12.896397073779482,
+        "pretax_value_cny": 6.533219409697089,
         "fx": 0.85417,
         "tax_pv": 76.75500857680544,
-        "yellow": 6.59,
-        "green": 4.94
+        "sensitivity_multiple": {
+          "0": 5.044038563676481,
+          "5": 6.970877972695803,
+          "8": 8.126981618107397,
+          "10": 8.897717381715124
+        },
+        "rollover_value": 6.970877972695803,
+        "terminal_rollover_only_value": 6.970877972695803,
+        "reverse_steady_fcfe": 164.95727617508854,
+        "yellow": 6.97,
+        "green": 5.22
       },
-      "pv_ratio": 1.6799954754377144,
+      "pv_ratio": 1.5894697975490601,
       "status": "review",
       "price_band": "above",
       "reasons": [
@@ -311,7 +361,7 @@
         "stock_hk_daily 已在 1.20.46 更名为 stock_hk_hist_sina，请改用 ak.stock_hk_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_hk_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
       ],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"quote_unavailable\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"quote_unavailable\", \"research_hold\"], [], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601225",
@@ -333,21 +383,30 @@
         "verified": true
       },
       "valuation": {
-        "pv10": 1028.39718919324,
-        "terminal_pv": 298.79604930788685,
-        "equity": 1327.1932385011269,
-        "value": 13.68946094379708,
-        "terminal_share": 0.22513379411526677,
-        "bear_equity": 688.9825347294121,
-        "bull_equity": 2168.9702806461746,
+        "pv10": 1132.8360607346942,
+        "terminal_pv": 358.5552591694642,
+        "equity": 1491.3913199041585,
+        "value": 15.383097678227525,
+        "terminal_share": 0.240416619289769,
+        "bear_equity": 753.4132389661607,
+        "bull_equity": 2265.1861823777517,
         "currency": "CNY",
-        "bear_value": 7.1065759126293155,
-        "bull_value": 22.37205034188937,
-        "pretax_value_cny": 13.68946094379708,
-        "yellow": 13.68,
-        "green": 10.26
+        "bear_value": 7.771152542198666,
+        "bull_value": 23.3644784154487,
+        "pretax_value_cny": 15.383097678227525,
+        "sensitivity_multiple": {
+          "0": 11.684745340223767,
+          "5": 15.383097678227525,
+          "8": 17.602109081029777,
+          "10": 19.08145001623128
+        },
+        "rollover_value": 15.383097678227525,
+        "terminal_rollover_only_value": 15.383097678227525,
+        "reverse_steady_fcfe": 361.02758047569176,
+        "yellow": 15.38,
+        "green": 11.53
       },
-      "pv_ratio": 2.195849794481548,
+      "pv_ratio": 1.9540927730404674,
       "status": "review",
       "price_band": "above",
       "reasons": [
@@ -356,7 +415,7 @@
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"research_hold\"], [], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601699",
@@ -389,6 +448,15 @@
         "bear_value": 0.21578655492162252,
         "bull_value": 16.973250097620987,
         "pretax_value_cny": 10.021006510196012,
+        "sensitivity_multiple": {
+          "0": 6.7989189951418085,
+          "5": 10.021006510196012,
+          "8": 11.954259019228534,
+          "10": 13.243094025250215
+        },
+        "rollover_value": 10.67199318466274,
+        "terminal_rollover_only_value": 10.021006510196012,
+        "reverse_steady_fcfe": 47.13749805103762,
         "yellow": 10.02,
         "green": 7.01
       },
@@ -443,7 +511,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636383&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636384&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636385&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225734352&orgId=9900000721&announcementTime=2026-12-19\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225754672&orgId=9900000721&announcementTime=2026-12-30\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763048&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763071&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763086&orgId=9900000721&announcementTime=2027-01-01\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636383&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636384&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636385&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225734352&orgId=9900000721&announcementTime=2026-12-19\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225754672&orgId=9900000721&announcementTime=2026-12-30\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763048&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763071&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763086&orgId=9900000721&announcementTime=2027-01-01\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "600123",
@@ -476,6 +544,15 @@
         "bear_value": -4.246497506740935,
         "bull_value": 8.155119430139477,
         "pretax_value_cny": 1.4073534357395217,
+        "sensitivity_multiple": {
+          "0": 0.3605632754563822,
+          "5": 1.4073534357395217,
+          "8": 2.0354275319094053,
+          "10": 2.454143596022661
+        },
+        "rollover_value": 3.4302608911177734,
+        "terminal_rollover_only_value": 1.930748515881091,
+        "reverse_steady_fcfe": 10.421091460467284,
         "yellow": 1.4,
         "green": 0.84
       },
@@ -500,7 +577,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225651626&orgId=gssh0600123&announcementTime=2026-11-03\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225671865&orgId=gssh0600123&announcementTime=2026-11-14\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225651626&orgId=gssh0600123&announcementTime=2026-11-03\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225671865&orgId=gssh0600123&announcementTime=2026-11-14\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "600546",
@@ -533,6 +610,15 @@
         "bear_value": 1.0490621436372938,
         "bull_value": 12.556245301734643,
         "pretax_value_cny": 6.177383839524638,
+        "sensitivity_multiple": {
+          "0": 5.029966067329066,
+          "5": 6.177383839524638,
+          "8": 6.865834502841982,
+          "10": 7.324801611720211
+        },
+        "rollover_value": 6.456145313636802,
+        "terminal_rollover_only_value": 6.177383839524638,
+        "reverse_steady_fcfe": 27.62865232492902,
         "yellow": 6.17,
         "green": 4.32
       },
@@ -557,15 +643,15 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225648665&orgId=gssh0600546&announcementTime=2026-10-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225732732&orgId=gssh0600546&announcementTime=2026-12-18\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225648665&orgId=gssh0600546&announcementTime=2026-10-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225732732&orgId=gssh0600546&announcementTime=2026-12-18\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     },
     {
       "code": "601918",
       "name": "新集能源",
       "moat": "B+",
-      "integrity": "B−",
+      "integrity": "B",
       "x": 72,
-      "y": 47,
+      "y": 58,
       "mos": 0.35,
       "quote": {
         "date": "2026-12-31",
@@ -579,21 +665,30 @@
         "verified": true
       },
       "valuation": {
-        "pv10": 100.82683769861146,
-        "terminal_pv": 26.988030260067198,
-        "equity": 127.81486795867866,
-        "value": 4.93390486726285,
-        "terminal_share": 0.21114938106255504,
-        "bear_equity": 3.6696815090242327,
-        "bull_equity": 284.5507482522164,
+        "pv10": 111.78841035544487,
+        "terminal_pv": 31.42177808850681,
+        "equity": 143.21018844395167,
+        "value": 5.528194466653719,
+        "terminal_share": 0.21941021396535892,
+        "bear_equity": 29.136194314791897,
+        "bull_equity": 274.17086551244665,
         "currency": "CNY",
-        "bear_value": 0.1416569116554781,
-        "bull_value": 10.984217596960466,
-        "pretax_value_cny": 4.93390486726285,
-        "yellow": 4.93,
-        "green": 3.2
+        "bear_value": 1.1247143093692562,
+        "bull_value": 10.58353374234095,
+        "pretax_value_cny": 5.528194466653719,
+        "sensitivity_multiple": {
+          "0": 4.315252135883114,
+          "5": 5.528194466653719,
+          "8": 6.2559598651160835,
+          "10": 6.741136797424326
+        },
+        "rollover_value": 8.099470520814373,
+        "terminal_rollover_only_value": 6.197917225974913,
+        "reverse_steady_fcfe": 32.25226779948849,
+        "yellow": 5.52,
+        "green": 3.59
       },
-      "pv_ratio": 2.0369261812653012,
+      "pv_ratio": 1.8179534132928907,
       "status": "review",
       "price_band": "above",
       "reasons": [
@@ -614,7 +709,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225693206&orgId=9900003914&announcementTime=2026-11-28\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225742649&orgId=9900003914&announcementTime=2026-12-25\"], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225693206&orgId=9900003914&announcementTime=2026-11-28\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225742649&orgId=9900003914&announcementTime=2026-12-25\"], \"2027-01-02.v3-thermal-audit-provisional\"]"
     }
   ],
   "events": [
