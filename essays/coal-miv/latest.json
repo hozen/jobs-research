@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31.v1-provisional",
+  "version": "2027-01-02.v2-provisional",
   "model_as_of": "2026-12-31",
   "checked_on": "2027-01-02",
   "rate": 0.1,
@@ -43,7 +43,7 @@
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"above\", [], [], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "000983",
@@ -82,7 +82,7 @@
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"above\", [], [], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "601666",
@@ -134,7 +134,7 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "600395",
@@ -181,7 +181,330 @@
       ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "moat": "A",
+      "integrity": "B+",
+      "x": 96,
+      "y": 68,
+      "mos": 0.25,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 43.06,
+        "currency": "HKD",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false,
+        "fx": 0.85417,
+        "fx_date": "2026-12-31"
+      },
+      "valuation": {
+        "pv10": 2609.907785611917,
+        "terminal_pv": 1031.5210708687114,
+        "equity": 3641.4288564806284,
+        "value": 17.011213498832053,
+        "terminal_share": 0.2832737124694664,
+        "bear_equity": 1167.7581099779745,
+        "bull_equity": 5916.076476505722,
+        "currency": "HKD",
+        "bear_value": 4.3614645107283385,
+        "bull_value": 28.5470107631881,
+        "pretax_value_cny": 16.653052829077424,
+        "fx": 0.85417,
+        "tax_pv": 464.1335659644043,
+        "yellow": 17.01,
+        "green": 12.75
+      },
+      "pv_ratio": 2.5312715052901074,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "601898",
+      "name": "中煤能源",
+      "moat": "B+",
+      "integrity": "B+",
+      "x": 83,
+      "y": 72,
+      "mos": 0.25,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 11.08,
+        "currency": "HKD",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false,
+        "fx": 0.85417,
+        "fx_date": "2026-12-31"
+      },
+      "valuation": {
+        "pv10": 615.2916453504679,
+        "terminal_pv": 208.38614793666173,
+        "equity": 823.6777932871296,
+        "value": 6.595255857527332,
+        "terminal_share": 0.25299473851909404,
+        "bear_equity": -11.525852180731729,
+        "bull_equity": 1650.0888361635136,
+        "currency": "HKD",
+        "bear_value": -0.4997100281873857,
+        "bull_value": 13.622701671994118,
+        "pretax_value_cny": 6.212374267583636,
+        "fx": 0.85417,
+        "tax_pv": 76.75500857680544,
+        "yellow": 6.59,
+        "green": 4.94
+      },
+      "pv_ratio": 1.6799954754377144,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "moat": "A",
+      "integrity": "B",
+      "x": 94,
+      "y": 61,
+      "mos": 0.25,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 30.06,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 1028.39718919324,
+        "terminal_pv": 298.79604930788685,
+        "equity": 1327.1932385011269,
+        "value": 13.68946094379708,
+        "terminal_share": 0.22513379411526677,
+        "bear_equity": 688.9825347294121,
+        "bull_equity": 2168.9702806461746,
+        "currency": "CNY",
+        "bear_value": 7.1065759126293155,
+        "bull_value": 22.37205034188937,
+        "pretax_value_cny": 13.68946094379708,
+        "yellow": 13.68,
+        "green": 10.26
+      },
+      "pv_ratio": 2.195849794481548,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "moat": "B+",
+      "integrity": "B",
+      "x": 70,
+      "y": 54,
+      "mos": 0.3,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 12.72,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 203.3834883212196,
+        "terminal_pv": 96.38582235738285,
+        "equity": 299.76931067860244,
+        "value": 10.021006510196012,
+        "terminal_share": 0.3215333222042962,
+        "bear_equity": 6.455058856288469,
+        "bull_equity": 507.7393649592432,
+        "currency": "CNY",
+        "bear_value": 0.21578655492162252,
+        "bull_value": 16.973250097620987,
+        "pretax_value_cny": 10.021006510196012,
+        "yellow": 10.02,
+        "green": 7.01
+      },
+      "pv_ratio": 1.2693335731353792,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "600123",
+      "name": "兰花科创",
+      "moat": "B",
+      "integrity": "C",
+      "x": 55,
+      "y": 32,
+      "mos": 0.4,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 5.71,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 5.311962475051893,
+        "terminal_pv": 15.421731577181257,
+        "equity": 20.73369405223315,
+        "value": 1.4073534357395217,
+        "terminal_share": 0.7438004794673932,
+        "bear_equity": -62.56110076007463,
+        "bull_equity": 120.14448320516192,
+        "currency": "CNY",
+        "bear_value": -4.246497506740935,
+        "bull_value": 8.155119430139477,
+        "pretax_value_cny": 1.4073534357395217,
+        "yellow": 1.4,
+        "green": 0.84
+      },
+      "pv_ratio": 4.057260852175038,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "600546",
+      "name": "山煤国际",
+      "moat": "B+",
+      "integrity": "B−",
+      "x": 74,
+      "y": 48,
+      "mos": 0.3,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 11.25,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 99.7168711416816,
+        "terminal_pv": 22.74705407634235,
+        "equity": 122.46392521802395,
+        "value": 6.177383839524638,
+        "terminal_share": 0.18574493701590494,
+        "bear_equity": 20.79719687895315,
+        "bull_equity": 248.92205593769995,
+        "currency": "CNY",
+        "bear_value": 1.0490621436372938,
+        "bull_value": 12.556245301734643,
+        "pretax_value_cny": 6.177383839524638,
+        "yellow": 6.17,
+        "green": 4.32
+      },
+      "pv_ratio": 1.821159295302218,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+    },
+    {
+      "code": "601918",
+      "name": "新集能源",
+      "moat": "B+",
+      "integrity": "B−",
+      "x": 72,
+      "y": 47,
+      "mos": 0.35,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 10.05,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research close; live verification pending"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 100.82683769861146,
+        "terminal_pv": 26.988030260067198,
+        "equity": 127.81486795867866,
+        "value": 4.93390486726285,
+        "terminal_share": 0.21114938106255504,
+        "bear_equity": 3.6696815090242327,
+        "bull_equity": 284.5507482522164,
+        "currency": "CNY",
+        "bear_value": 0.1416569116554781,
+        "bull_value": 10.984217596960466,
+        "pretax_value_cny": 4.93390486726285,
+        "yellow": 4.93,
+        "green": 3.2
+      },
+      "pv_ratio": 2.0369261812653012,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified",
+        "research_hold"
+      ],
+      "pending": [],
+      "errors": [],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
     }
   ],
   "events": [
