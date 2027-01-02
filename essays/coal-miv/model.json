@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31.v1-provisional",
   "as_of": "2026-12-31",
-  "reviewed_through": "2026-12-31",
+  "reviewed_through": "2026-12-30",
   "max_model_age_days": 120,
   "rate": 0.1,
   "terminal_multiple": 5,

@@ -1,4 +1,5 @@
 import datetime as dt, unittest
+from unittest.mock import patch
 import miv_monitor as m
 
 class MIVTest(unittest.TestCase):
@@ -36,6 +37,20 @@ class MIVTest(unittest.TestCase):
         again=m.run(self.model,failed,today+dt.timedelta(days=2),ak=object())
         self.assertEqual(again["events"],[])
         self.assertEqual(len(again["outbox"]),4)
+    def test_calendar_and_anomaly(self):
+        today=dt.date(2027,1,4)
+        seed=m.run(self.model,{},dt.date(2026,12,31),seed=True)
+        def stale(ak,c,day):
+            return {"date":"2026-12-31","close":c["seed_close"],"verified":True}
+        with patch.object(m,"expected_session",return_value=today),patch.object(m,"quote",side_effect=stale),patch.object(m,"disclosures",return_value=[]):
+            result=m.run(self.model,seed,today,ak=object())
+        self.assertTrue(all("quote_not_latest_session" in c["reasons"] for c in result["companies"]))
+        def low(ak,c,day):
+            return {"date":day.isoformat(),"close":c["seed_close"]*.5,"verified":True}
+        with patch.object(m,"expected_session",return_value=today),patch.object(m,"quote",side_effect=low),patch.object(m,"disclosures",return_value=[]):
+            result=m.run(self.model,seed,today,ak=object())
+            again=m.run(self.model,result,today,ak=object())
+        self.assertTrue(all("abnormal_price_change" in c["reasons"] for c in again["companies"]))
     def test_rounding_boundary(self):
         self.assertEqual(m.floor_cent(2.099344),2.09)
         self.assertEqual(m.floor_cent(.645942),.64)

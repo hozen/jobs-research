@@ -39,6 +39,13 @@ def normalize_price(frame, dcol, pcol, today, code=None):
         if day<=today and p>0 and math.isfinite(p): rows.append((day,p))
     if not rows: raise ValueError("invalid quotes")
     return max(rows,key=lambda x:x[0])
+def expected_session(ak,today):
+    frame=ak.tool_trade_date_hist_sina()
+    days=[date(x) for x in frame["trade_date"]]
+    if not days or max(days)<today-dt.timedelta(days=7): raise ValueError("trade calendar coverage unavailable")
+    eligible=[x for x in days if x<=today]
+    if not eligible: raise ValueError("trade calendar empty")
+    return max(eligible)
 def quote(ak,c,today):
     start=(today-dt.timedelta(days=20)).strftime("%Y%m%d"); end=today.strftime("%Y%m%d")
     get_em=getattr(ak,"stock_zh_a_hist_em",None) or ak.stock_zh_a_hist
@@ -64,6 +71,7 @@ def bridge(c):
     if "leakage" in c: return [a-b-d for a,b,d in zip(c["ocf"],c["capex"],c["leakage"])]
     return [a-b-d-e-f for a,b,d,e,f in zip(c["ocf"],c["capex"],c["interest"],c["minority"],c["principal"])]
 def validate(model):
+    if model["horizon_start"] != date(model["as_of"]).year+1 and model["horizon_start"] != date(model["as_of"]).year: raise ValueError("roll DCF horizon and valuation date consistently")
     assert len({c["code"] for c in model["companies"]})==len(model["companies"])
     for c in model["companies"]:
         if not (0<=c["mos"]<1 and c["shares"]>0): raise ValueError("bad configuration")
@@ -73,6 +81,11 @@ def run(model, previous, today, ak=None, seed=False):
     validate(model)
     old={c["code"]:c for c in previous.get("companies",[])}
     output={"version":model["version"],"model_as_of":model["as_of"],"checked_on":today.isoformat(),"rate":model["rate"],"terminal_multiple":model["terminal_multiple"],"mode":"baseline" if seed else "daily","companies":[],"events":[]}
+    expected=None
+    calendar_error=None
+    if not seed:
+        try: expected=expected_session(ak,today)
+        except Exception as exc: calendar_error=str(exc)[:240]
     for c in model["companies"]:
         oldc=old.get(c["code"],{}); v=valuation(c,model); reasons=[]; pending=[]; errors=[]
         reviewed=date(c.get("reviewed_through",model["reviewed_through"]))
@@ -88,14 +101,20 @@ def run(model, previous, today, ak=None, seed=False):
                 pending=sorted({x["url"]:x for x in [*oldc.get("pending",[]),*pending] if date(x["date"])>reviewed}.values(),key=lambda x:(x["date"],x["url"]))
             except Exception as exc:
                 reasons.append("disclosures_unavailable"); errors.append(str(exc)[:240]); pending=[x for x in oldc.get("pending",[]) if date(x["date"])>reviewed]
+        if not seed and calendar_error is not None: reasons.append("calendar_unavailable"); errors.append(calendar_error)
+        if expected is not None and date(q["date"])!=expected: reasons.append("quote_not_latest_session")
         if pending: reasons.append("material_disclosure_review")
         if (today-date(q["date"])).days>7 or date(q["date"])>today: reasons.append("stale_price")
         if (today-asof).days>model["max_model_age_days"] or asof>today: reasons.append("stale_model")
         if c.get("manual_red_flag"): reasons.append("manual_red_flag")
-        if not seed and oldc.get("quote",{}).get("close") and abs(q["close"]/oldc["quote"]["close"]-1)>.20: reasons.append("abnormal_price_change")
+        anomaly=oldc.get("anomaly")
+        if anomaly and date(anomaly["date"])<=reviewed: anomaly=None
+        if not seed and q["verified"] and oldc.get("quote",{}).get("close") and abs(q["close"]/oldc["quote"]["close"]-1)>.20:
+            anomaly={"date":q["date"],"prior_close":oldc["quote"]["close"],"new_close":q["close"]}
+        if anomaly: reasons.append("abnormal_price_change")
         status=classify(q["close"],v,reasons)
         band=price_band(q["close"],v); fingerprint=json.dumps([status,sorted(reasons),[x["url"] for x in pending],model["version"]],ensure_ascii=False)
-        item={"code":c["code"],"name":c["name"],"moat":c["moat"],"integrity":c["integrity"],"x":c["x"],"y":c["y"],"mos":c["mos"],"quote":q,"valuation":v,"pv_ratio":q["close"]/v["value"] if v["value"]>0 else None,"status":status,"price_band":band,"reasons":reasons,"pending":pending,"errors":errors,"fingerprint":fingerprint}
+        item={"code":c["code"],"name":c["name"],"moat":c["moat"],"integrity":c["integrity"],"x":c["x"],"y":c["y"],"mos":c["mos"],"quote":q,"valuation":v,"pv_ratio":q["close"]/v["value"] if v["value"]>0 else None,"status":status,"price_band":band,"reasons":reasons,"pending":pending,"errors":errors,"anomaly":anomaly,"fingerprint":fingerprint}
         if not seed and oldc and oldc.get("fingerprint")!=fingerprint:
             if status in ("discount","at_value","review"):
                 output["events"].append({"code":c["code"],"name":c["name"],"status":status,"date":q["date"],"close":q["close"],"reasons":reasons,"pending":pending})
