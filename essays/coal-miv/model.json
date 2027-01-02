@@ -242,9 +242,9 @@
       "code": "601666",
       "exchange": "sh",
       "name": "平煤股份",
-      "moat": "C",
+      "moat": "C+",
       "integrity": "C",
-      "x": 30,
+      "x": 42,
       "y": 30,
       "mos": 0.35,
       "shares": 24.693738,
@@ -321,13 +321,45 @@
         38,
         32
       ],
-      "assumptions": "存量债滚续，12亿元/年含利息、永续及少数股东估计；若需去杠杆价值降低。",
-      "risk": "老矿接续、深层开采、维持性资本支出、票据及永续债。",
+      "assumptions": "存量债滚续，12亿元/年含利息、永续及少数股东估计；若需去杠杆价值降低。 2027-01-02焦煤复核：优质低硫主焦煤的煤质溢价属已证实资源优势，经营护城河C→C+（仍为弱档、非反转兑现）；2025年焦煤吨售价约1262元、吨销售成本969元、吨毛利293元；淮北对应1201/690/511元，盘江1088/795/293元，煤种及成本分摊口径有差异。可采储量16.70亿吨，并非全部优质主焦煤。基准FCFE与35%安全边际不变。若2029—2036年每年增量归母FCFE较原基准净增加5/10/15亿元且可持续进入末年5倍终值，中性每股情景约4.51/5.80/7.08元；为条件敏感性，非已兑现或新价值线。",
+      "risk": "老矿接续、深层开采、维持性资本支出、票据及永续债。；重点核实主焦煤单列销量/洗选收率、同煤种现金成本、维持性支出、连续低价期FCFE、产量达成率及集团资产注入的公允性。2026年末公告复核状态保留。",
       "sources": [
         "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12290286&stockid=601666",
         "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676323",
-        "https://static.cninfo.com.cn/finalpage/2026-04-30/1225268399.PDF"
-      ]
+        "https://static.cninfo.com.cn/finalpage/2026-04-30/1225268399.PDF",
+        "https://xueqiu.com/6014436876/295687293",
+        "https://xueqiu.com/6014436876/328345066",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12032685&stockid=600985",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12140691&stockid=600395"
+      ],
+      "research_review": {
+        "date": "2027-01-02",
+        "revision": "coking-moat-review",
+        "previous_moat": "C",
+        "previous_x": 30,
+        "moat": "C+",
+        "note": "C+ 是C与B之间研究子档，反映煤质溢价，仍非低成本护城河。原评级轴其他公司不变；不改变估值版本或自动监控阈值。",
+        "incremental_fcfe_sensitivity": {
+          "start_year": 2029,
+          "end_year": 2036,
+          "annual_100m_cny": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "value_cny": [
+            3.229760451580255,
+            4.512827916451246,
+            5.795895381322238,
+            7.078962846193229,
+            8.36203031106422
+          ],
+          "required_annual_to_justify_reference_price": 16.913528194155184,
+          "assumption": "净增量归母FCFE相较原基准，含新增Capex、税、利息及权益差异；延续至终值，非预测。"
+        }
+      }
     },
     {
       "code": "600395",
@@ -754,7 +786,7 @@
       "fcfe": [
         51.7,
         80.4,
-        105.0,
+        105,
         121.4,
         129.6,
         129.6,
