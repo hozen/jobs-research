@@ -31,6 +31,17 @@ def valuation(c, model, q=None):
         v.update(currency="HKD",fx=fx,tax_pv=tax,value=(total-tax)/c["shares"]/fx,
                  bear_value=(bear-tax_pv(c,"bear_profit",r))/c["shares"]/fx,
                  bull_value=(bull-tax_pv(c,"bull_profit",r))/c["shares"]/fx)
+    denom=c["shares"]*v.get("fx",1.0)
+    tax=v.get("tax_pv",0.0)
+    v["sensitivity_multiple"]={str(k):(sum(dcf(c["fcfe"],r,k))-tax)/denom for k in (0,5,8,10)}
+    # Illustrative only: not an automatic assumption that debt can be rolled.
+    if "principal" in c:
+        rolled=[f+p for f,p in zip(c["fcfe"],c["principal"])]
+        v["rollover_value"]=(sum(dcf(rolled,r,m))-tax)/denom
+        v["terminal_rollover_only_value"]=(a+m*max(c["fcfe"][-1]+c["principal"][-1],0)/(1+r)**10-tax)/denom
+    price=(q or {}).get("close",c["seed_close"])
+    annuity=sum((1+r)**(-i) for i in range(1,11))
+    v["reverse_steady_fcfe"]=(price*denom+tax)/(annuity+m/(1+r)**10)
     v.update(yellow=floor_cent(v["value"]),green=floor_cent(v["value"]*(1-c["mos"])))
     return v
 def price_band(price,v):
@@ -107,7 +118,7 @@ def bridge(c):
     if c["code"]=="000983":
         return [(a-b-d)*(1-c["minority_fraction"])-e+f-g-h for a,b,d,e,f,g,h in zip(c["ocf"],c["base_capex"],c["resource_payments"],c["project_capex"],c["project_fcfe"],c["interest"],c["principal"])]
     if "leakage" in c: return [a-b-d for a,b,d in zip(c["ocf"],c["capex"],c["leakage"])]
-    return [a-b-d-e-f for a,b,d,e,f in zip(c["ocf"],c["capex"],c["interest"],c["minority"],c["principal"])]
+    return [a+i-b-d-e-f-g for a,i,b,d,e,f,g in zip(c["ocf"],c.get("investment_cash",[0]*10),c["capex"],c["interest"],c["minority"],c["principal"],c.get("priority_cash",[0]*10))]
 def validate(model):
     if model["horizon_start"] != date(model["as_of"]).year+1 and model["horizon_start"] != date(model["as_of"]).year: raise ValueError("roll DCF horizon and valuation date consistently")
     assert len({c["code"] for c in model["companies"]})==len(model["companies"])
@@ -115,6 +126,9 @@ def validate(model):
         if not (0<=c["mos"]<1 and c["shares"]>0): raise ValueError("bad configuration")
         if len(bridge(c))!=10 or any(abs(a-b)>0.011 for a,b in zip(bridge(c),c["fcfe"])): raise ValueError("FCFE bridge mismatch "+c["code"])
         for key in ("fcfe","bull","bear"): dcf(c[key],model["rate"],model["terminal_multiple"])
+        if "investment_cash" in c and (len(c["investment_cash"])!=10 or not all(math.isfinite(x) for x in c["investment_cash"])): raise ValueError("invalid investment cash")
+        for key in ("ocf","capex","interest","minority","principal","priority_cash"):
+            if key in c and len(c[key])!=10: raise ValueError("invalid component length "+c["code"]+" "+key)
         if c.get("market")=="HK":
             if not (0.5<c["fx"]<1.2 and 0<=c["dividend_tax"]<=1 and 0<=c["dividend_payout"]<=1): raise ValueError("invalid HK settings")
             for key in ("profit","bear_profit","bull_profit"):
