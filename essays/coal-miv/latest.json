@@ -30,11 +30,15 @@
         "terminal_pv": 67.470075650168,
         "equity": 283.5081413513386,
         "value": 10.526584037543296,
-        "yellow": 10.52,
-        "green": 8.42,
         "terminal_share": 0.23798285061082403,
         "bear_equity": 53.47995004394226,
-        "bull_equity": 481.23203009711153
+        "bull_equity": 481.23203009711153,
+        "currency": "CNY",
+        "bear_value": 1.9856967273596686,
+        "bull_value": 17.868020940171462,
+        "pretax_value_cny": 10.526584037543296,
+        "yellow": 10.52,
+        "green": 8.42
       },
       "pv_ratio": 1.3062167129393847,
       "status": "above",
@@ -69,11 +73,15 @@
         "terminal_pv": 68.89658582105727,
         "equity": 147.75609326409534,
         "value": 2.6026680118694596,
-        "yellow": 2.6,
-        "green": 1.95,
         "terminal_share": 0.46628591957905474,
         "bear_equity": -104.44844375424422,
-        "bull_equity": 389.7455175107959
+        "bull_equity": 389.7455175107959,
+        "currency": "CNY",
+        "bear_value": -1.8398200537342984,
+        "bull_value": 6.865220707898549,
+        "pretax_value_cny": 2.6026680118694596,
+        "yellow": 2.6,
+        "green": 1.95
       },
       "pv_ratio": 2.447488489100275,
       "status": "above",
@@ -108,11 +116,15 @@
         "terminal_pv": 15.421731577181257,
         "equity": 79.75485839408451,
         "value": 3.229760451580255,
-        "yellow": 3.22,
-        "green": 2.09,
         "terminal_share": 0.1933641647381459,
         "bear_equity": -138.71936493962008,
-        "bull_equity": 269.0891245582997
+        "bull_equity": 269.0891245582997,
+        "currency": "CNY",
+        "bear_value": -5.617592805901645,
+        "bull_value": 10.897059187973069,
+        "pretax_value_cny": 3.229760451580255,
+        "yellow": 3.22,
+        "green": 2.09
       },
       "pv_ratio": 2.343827077421843,
       "status": "review",
@@ -160,11 +172,15 @@
         "terminal_pv": 13.686786774748365,
         "equity": 23.10990674698248,
         "value": 1.0765694002513735,
-        "yellow": 1.07,
-        "green": 0.64,
         "terminal_share": 0.5922475985990503,
         "bear_equity": -89.32316821511554,
-        "bull_equity": 139.01109933732536
+        "bull_equity": 139.01109933732536,
+        "currency": "CNY",
+        "bear_value": -4.16109812500458,
+        "bull_value": 6.475798343989826,
+        "pretax_value_cny": 1.0765694002513735,
+        "yellow": 1.07,
+        "green": 0.64
       },
       "pv_ratio": 4.402874537297117,
       "status": "review",
@@ -224,13 +240,27 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "quote_unavailable",
+        "material_disclosure_review",
         "research_hold"
       ],
-      "pending": [],
-      "errors": [],
+      "pending": [
+        {
+          "title": "中国神华关于收购国能新疆煤制气有限公司50%股权暨关联交易进展的公告",
+          "date": "2026-11-17",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225672989&orgId=9900003701&announcementTime=2026-11-17"
+        },
+        {
+          "title": "中国神华关于选举董事长、变更法定代表人及总经理离任的公告",
+          "date": "2026-11-27",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225691462&orgId=9900003701&announcementTime=2026-11-27"
+        }
+      ],
+      "errors": [
+        "stock_hk_daily 已在 1.20.46 更名为 stock_hk_hist_sina，请改用 ak.stock_hk_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_hk_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+      ],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"quote_unavailable\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225672989&orgId=9900003701&announcementTime=2026-11-17\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225691462&orgId=9900003701&announcementTime=2026-11-27\"], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "601898",
@@ -273,13 +303,15 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "quote_unavailable",
         "research_hold"
       ],
       "pending": [],
-      "errors": [],
+      "errors": [
+        "stock_hk_daily 已在 1.20.46 更名为 stock_hk_hist_sina，请改用 ak.stock_hk_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_hk_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+      ],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"quote_unavailable\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "601225",
@@ -295,9 +327,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research close; live verification pending"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 1028.39718919324,
@@ -318,13 +351,12 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
         "research_hold"
       ],
       "pending": [],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "601699",
@@ -340,9 +372,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research close; live verification pending"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 203.3834883212196,
@@ -363,13 +396,54 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "material_disclosure_review",
         "research_hold"
       ],
-      "pending": [],
+      "pending": [
+        {
+          "title": "潞安环能2026年三季度报告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636383&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能为控股子公司提供担保的公告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636384&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能关于控股子公司潞宁煤业向关联方借款的公告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636385&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能关于控股股东非公开发行可交换公司债券到期兑付暨摘牌并拟解除股票质押的公告",
+          "date": "2026-12-19",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225734352&orgId=9900000721&announcementTime=2026-12-19"
+        },
+        {
+          "title": "潞安环能关于控股股东非公开发行可交换公司债券完成股份解除质押的公告",
+          "date": "2026-12-30",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225754672&orgId=9900000721&announcementTime=2026-12-30"
+        },
+        {
+          "title": "潞安环能2026年三季度报告（更正后）",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763048&orgId=9900000721&announcementTime=2027-01-01"
+        },
+        {
+          "title": "潞安环能关于更正《2026 年第三季度报告》的公告",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763071&orgId=9900000721&announcementTime=2027-01-01"
+        },
+        {
+          "title": "潞安环能关于子公司收到行政处罚决定书的公告",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763086&orgId=9900000721&announcementTime=2027-01-01"
+        }
+      ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636383&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636384&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636385&orgId=9900000721&announcementTime=2026-10-29\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225734352&orgId=9900000721&announcementTime=2026-12-19\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225754672&orgId=9900000721&announcementTime=2026-12-30\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763048&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763071&orgId=9900000721&announcementTime=2027-01-01\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763086&orgId=9900000721&announcementTime=2027-01-01\"], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "600123",
@@ -385,9 +459,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research close; live verification pending"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 5.311962475051893,
@@ -408,13 +483,24 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "material_disclosure_review",
         "research_hold"
       ],
-      "pending": [],
+      "pending": [
+        {
+          "title": "兰花科创关于中证中小投资者服务中心有限责任公司公开征集投票权的公告",
+          "date": "2026-11-03",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225651626&orgId=gssh0600123&announcementTime=2026-11-03"
+        },
+        {
+          "title": "《北京市中伦（上海）律师事务所关于中证中小投资者服务中心有限责任公司公开征集山西兰花科技创业股份有限公司投票权的法律意见书》",
+          "date": "2026-11-14",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225671865&orgId=gssh0600123&announcementTime=2026-11-14"
+        }
+      ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225651626&orgId=gssh0600123&announcementTime=2026-11-03\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225671865&orgId=gssh0600123&announcementTime=2026-11-14\"], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "600546",
@@ -430,9 +516,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research close; live verification pending"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 99.7168711416816,
@@ -453,13 +540,24 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "material_disclosure_review",
         "research_hold"
       ],
-      "pending": [],
+      "pending": [
+        {
+          "title": "山煤国际2026年第三季度报告",
+          "date": "2026-10-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225648665&orgId=gssh0600546&announcementTime=2026-10-31"
+        },
+        {
+          "title": "山煤国际关于控股子公司收到行政处罚决定书的公告",
+          "date": "2026-12-18",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225732732&orgId=gssh0600546&announcementTime=2026-12-18"
+        }
+      ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225648665&orgId=gssh0600546&announcementTime=2026-10-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225732732&orgId=gssh0600546&announcementTime=2026-12-18\"], \"2027-01-02.v2-provisional\"]"
     },
     {
       "code": "601918",
@@ -475,9 +573,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research close; live verification pending"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 100.82683769861146,
@@ -498,56 +597,209 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified",
+        "material_disclosure_review",
         "research_hold"
       ],
-      "pending": [],
+      "pending": [
+        {
+          "title": "新集能源关于2026年第三季度分红的公告",
+          "date": "2026-11-28",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225693206&orgId=9900003914&announcementTime=2026-11-28"
+        },
+        {
+          "title": "新集能源2026年第三季度权益分派实施公告",
+          "date": "2026-12-25",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225742649&orgId=9900003914&announcementTime=2026-12-25"
+        }
+      ],
       "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"baseline_not_live_verified\", \"research_hold\"], [], \"2027-01-02.v2-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\", \"research_hold\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225693206&orgId=9900003914&announcementTime=2026-11-28\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225742649&orgId=9900003914&announcementTime=2026-12-25\"], \"2027-01-02.v2-provisional\"]"
     }
   ],
   "events": [
     {
-      "code": "601666",
-      "name": "平煤股份",
+      "code": "601088",
+      "name": "中国神华",
       "status": "review",
       "date": "2026-12-31",
-      "close": 7.57,
+      "close": 43.06,
+      "currency": "HKD",
       "reasons": [
-        "material_disclosure_review"
+        "quote_unavailable",
+        "material_disclosure_review",
+        "research_hold"
       ],
       "pending": [
         {
-          "title": "平顶山天安煤业股份有限公司投资者关系管理制度",
-          "date": "2026-12-31",
-          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31"
+          "title": "中国神华关于收购国能新疆煤制气有限公司50%股权暨关联交易进展的公告",
+          "date": "2026-11-17",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225672989&orgId=9900003701&announcementTime=2026-11-17"
         },
         {
-          "title": "平煤股份关于总工程师、副总经理辞职暨聘任总工程师、副总经理的公告",
-          "date": "2026-12-31",
-          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31"
+          "title": "中国神华关于选举董事长、变更法定代表人及总经理离任的公告",
+          "date": "2026-11-27",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601088&announcementId=1225691462&orgId=9900003701&announcementTime=2026-11-27"
         }
       ],
-      "id": "e376f4522682eab7"
+      "id": "bfa6f6db9e0cefd3"
     },
     {
-      "code": "600395",
-      "name": "盘江股份",
+      "code": "601898",
+      "name": "中煤能源",
       "status": "review",
       "date": "2026-12-31",
-      "close": 4.74,
+      "close": 11.08,
+      "currency": "HKD",
       "reasons": [
-        "material_disclosure_review"
+        "quote_unavailable",
+        "research_hold"
+      ],
+      "pending": [],
+      "id": "6dc561f469c861b6"
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 30.06,
+      "currency": "CNY",
+      "reasons": [
+        "research_hold"
+      ],
+      "pending": [],
+      "id": "e12e2615d72355c8"
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 12.72,
+      "currency": "CNY",
+      "reasons": [
+        "material_disclosure_review",
+        "research_hold"
       ],
       "pending": [
         {
-          "title": "贵州盘江精煤股份有限公司对外担保管理办法",
+          "title": "潞安环能2026年三季度报告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636383&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能为控股子公司提供担保的公告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636384&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能关于控股子公司潞宁煤业向关联方借款的公告",
+          "date": "2026-10-29",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225636385&orgId=9900000721&announcementTime=2026-10-29"
+        },
+        {
+          "title": "潞安环能关于控股股东非公开发行可交换公司债券到期兑付暨摘牌并拟解除股票质押的公告",
+          "date": "2026-12-19",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225734352&orgId=9900000721&announcementTime=2026-12-19"
+        },
+        {
+          "title": "潞安环能关于控股股东非公开发行可交换公司债券完成股份解除质押的公告",
+          "date": "2026-12-30",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225754672&orgId=9900000721&announcementTime=2026-12-30"
+        },
+        {
+          "title": "潞安环能2026年三季度报告（更正后）",
           "date": "2027-01-01",
-          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01"
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763048&orgId=9900000721&announcementTime=2027-01-01"
+        },
+        {
+          "title": "潞安环能关于更正《2026 年第三季度报告》的公告",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763071&orgId=9900000721&announcementTime=2027-01-01"
+        },
+        {
+          "title": "潞安环能关于子公司收到行政处罚决定书的公告",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601699&announcementId=1225763086&orgId=9900000721&announcementTime=2027-01-01"
         }
       ],
-      "id": "852a86c6df4327b8"
+      "id": "707f15adb3827b8a"
+    },
+    {
+      "code": "600123",
+      "name": "兰花科创",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 5.71,
+      "currency": "CNY",
+      "reasons": [
+        "material_disclosure_review",
+        "research_hold"
+      ],
+      "pending": [
+        {
+          "title": "兰花科创关于中证中小投资者服务中心有限责任公司公开征集投票权的公告",
+          "date": "2026-11-03",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225651626&orgId=gssh0600123&announcementTime=2026-11-03"
+        },
+        {
+          "title": "《北京市中伦（上海）律师事务所关于中证中小投资者服务中心有限责任公司公开征集山西兰花科技创业股份有限公司投票权的法律意见书》",
+          "date": "2026-11-14",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600123&announcementId=1225671865&orgId=gssh0600123&announcementTime=2026-11-14"
+        }
+      ],
+      "id": "7d656c2add0193cb"
+    },
+    {
+      "code": "600546",
+      "name": "山煤国际",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 11.25,
+      "currency": "CNY",
+      "reasons": [
+        "material_disclosure_review",
+        "research_hold"
+      ],
+      "pending": [
+        {
+          "title": "山煤国际2026年第三季度报告",
+          "date": "2026-10-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225648665&orgId=gssh0600546&announcementTime=2026-10-31"
+        },
+        {
+          "title": "山煤国际关于控股子公司收到行政处罚决定书的公告",
+          "date": "2026-12-18",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600546&announcementId=1225732732&orgId=gssh0600546&announcementTime=2026-12-18"
+        }
+      ],
+      "id": "21847185d1652cd3"
+    },
+    {
+      "code": "601918",
+      "name": "新集能源",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 10.05,
+      "currency": "CNY",
+      "reasons": [
+        "material_disclosure_review",
+        "research_hold"
+      ],
+      "pending": [
+        {
+          "title": "新集能源关于2026年第三季度分红的公告",
+          "date": "2026-11-28",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225693206&orgId=9900003914&announcementTime=2026-11-28"
+        },
+        {
+          "title": "新集能源2026年第三季度权益分派实施公告",
+          "date": "2026-12-25",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601918&announcementId=1225742649&orgId=9900003914&announcementTime=2026-12-25"
+        }
+      ],
+      "id": "751c03c29048b459"
     }
   ],
   "outbox": []
