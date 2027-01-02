@@ -20,9 +20,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research baseline"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 216.03806570117064,
@@ -36,19 +37,13 @@
         "bull_equity": 481.23203009711153
       },
       "pv_ratio": 1.3062167129393847,
-      "status": "review",
+      "status": "above",
       "price_band": "above",
-      "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable"
-      ],
+      "reasons": [],
       "pending": [],
-      "errors": [
-        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
-        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
-      ],
+      "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"quote_unavailable\"], [], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "000983",
@@ -64,9 +59,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research baseline"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 78.85950744303808,
@@ -80,19 +76,13 @@
         "bull_equity": 389.7455175107959
       },
       "pv_ratio": 2.447488489100275,
-      "status": "review",
+      "status": "above",
       "price_band": "above",
-      "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable"
-      ],
+      "reasons": [],
       "pending": [],
-      "errors": [
-        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
-        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
-      ],
+      "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"quote_unavailable\"], [], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"above\", [], [], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "601666",
@@ -108,9 +98,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research baseline"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 64.33312681690325,
@@ -127,8 +118,6 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable",
         "material_disclosure_review"
       ],
       "pending": [
@@ -143,12 +132,9 @@
           "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31"
         }
       ],
-      "errors": [
-        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
-        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
-      ],
+      "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"material_disclosure_review\", \"quote_unavailable\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "600395",
@@ -164,9 +150,10 @@
         "currency": "CNY",
         "adjustment": "none",
         "sources": [
-          "2026-12-31 research baseline"
+          "Tencent via AKShare",
+          "Sina via AKShare"
         ],
-        "verified": false
+        "verified": true
       },
       "valuation": {
         "pv10": 9.423119972234115,
@@ -183,8 +170,6 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable",
         "material_disclosure_review"
       ],
       "pending": [
@@ -194,41 +179,12 @@
           "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01"
         }
       ],
-      "errors": [
-        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
-        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
-      ],
+      "errors": [],
       "anomaly": null,
-      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"material_disclosure_review\", \"quote_unavailable\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2026-12-31.v1-provisional\"]"
+      "fingerprint": "[\"review\", [\"material_disclosure_review\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2026-12-31.v1-provisional\"]"
     }
   ],
   "events": [
-    {
-      "code": "600985",
-      "name": "淮北矿业",
-      "status": "review",
-      "date": "2026-12-31",
-      "close": 13.75,
-      "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable"
-      ],
-      "pending": [],
-      "id": "befffd43183083b3"
-    },
-    {
-      "code": "000983",
-      "name": "山西焦煤",
-      "status": "review",
-      "date": "2026-12-31",
-      "close": 6.37,
-      "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable"
-      ],
-      "pending": [],
-      "id": "8d224bd4c1078ef3"
-    },
     {
       "code": "601666",
       "name": "平煤股份",
@@ -236,8 +192,6 @@
       "date": "2026-12-31",
       "close": 7.57,
       "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable",
         "material_disclosure_review"
       ],
       "pending": [
@@ -252,7 +206,7 @@
           "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31"
         }
       ],
-      "id": "e2541e9684858b34"
+      "id": "e376f4522682eab7"
     },
     {
       "code": "600395",
@@ -261,8 +215,6 @@
       "date": "2026-12-31",
       "close": 4.74,
       "reasons": [
-        "quote_unavailable",
-        "calendar_unavailable",
         "material_disclosure_review"
       ],
       "pending": [
@@ -272,7 +224,7 @@
           "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01"
         }
       ],
-      "id": "aec1decac421fd97"
+      "id": "852a86c6df4327b8"
     }
   ],
   "outbox": []
