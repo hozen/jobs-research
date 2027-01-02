@@ -1,10 +1,10 @@
 {
   "version": "2026-12-31.v1-provisional",
   "model_as_of": "2026-12-31",
-  "checked_on": "2026-12-31",
+  "checked_on": "2027-01-02",
   "rate": 0.1,
   "terminal_multiple": 5,
-  "mode": "baseline",
+  "mode": "daily",
   "companies": [
     {
       "code": "600985",
@@ -39,11 +39,16 @@
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified"
+        "quote_unavailable",
+        "calendar_unavailable"
       ],
       "pending": [],
-      "errors": [],
-      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+      "errors": [
+        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
+      ],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"quote_unavailable\"], [], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "000983",
@@ -71,18 +76,23 @@
         "yellow": 2.6,
         "green": 1.95,
         "terminal_share": 0.46628591957905474,
-        "bear_equity": -104.44844375424424,
-        "bull_equity": 389.74551751079593
+        "bear_equity": -104.44844375424422,
+        "bull_equity": 389.7455175107959
       },
       "pv_ratio": 2.447488489100275,
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified"
+        "quote_unavailable",
+        "calendar_unavailable"
       ],
       "pending": [],
-      "errors": [],
-      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+      "errors": [
+        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
+      ],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"quote_unavailable\"], [], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "601666",
@@ -103,25 +113,42 @@
         "verified": false
       },
       "valuation": {
-        "pv10": 64.33312681690326,
+        "pv10": 64.33312681690325,
         "terminal_pv": 15.421731577181257,
-        "equity": 79.75485839408452,
-        "value": 3.2297604515802556,
+        "equity": 79.75485839408451,
+        "value": 3.229760451580255,
         "yellow": 3.22,
         "green": 2.09,
-        "terminal_share": 0.19336416473814588,
+        "terminal_share": 0.1933641647381459,
         "bear_equity": -138.71936493962008,
         "bull_equity": 269.0891245582997
       },
-      "pv_ratio": 2.3438270774218424,
+      "pv_ratio": 2.343827077421843,
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified"
+        "quote_unavailable",
+        "calendar_unavailable",
+        "material_disclosure_review"
       ],
-      "pending": [],
-      "errors": [],
-      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+      "pending": [
+        {
+          "title": "平顶山天安煤业股份有限公司投资者关系管理制度",
+          "date": "2026-12-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31"
+        },
+        {
+          "title": "平煤股份关于总工程师、副总经理辞职暨聘任总工程师、副总经理的公告",
+          "date": "2026-12-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31"
+        }
+      ],
+      "errors": [
+        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
+      ],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"material_disclosure_review\", \"quote_unavailable\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31\", \"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31\"], \"2026-12-31.v1-provisional\"]"
     },
     {
       "code": "600395",
@@ -142,27 +169,111 @@
         "verified": false
       },
       "valuation": {
-        "pv10": 9.423119972234112,
+        "pv10": 9.423119972234115,
         "terminal_pv": 13.686786774748365,
-        "equity": 23.109906746982475,
-        "value": 1.0765694002513733,
+        "equity": 23.10990674698248,
+        "value": 1.0765694002513735,
         "yellow": 1.07,
         "green": 0.64,
-        "terminal_share": 0.5922475985990505,
+        "terminal_share": 0.5922475985990503,
         "bear_equity": -89.32316821511554,
-        "bull_equity": 139.0110993373254
+        "bull_equity": 139.01109933732536
       },
-      "pv_ratio": 4.402874537297118,
+      "pv_ratio": 4.402874537297117,
       "status": "review",
       "price_band": "above",
       "reasons": [
-        "baseline_not_live_verified"
+        "quote_unavailable",
+        "calendar_unavailable",
+        "material_disclosure_review"
       ],
-      "pending": [],
-      "errors": [],
-      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+      "pending": [
+        {
+          "title": "贵州盘江精煤股份有限公司对外担保管理办法",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01"
+        }
+      ],
+      "errors": [
+        "东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+        "tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-re"
+      ],
+      "anomaly": null,
+      "fingerprint": "[\"review\", [\"calendar_unavailable\", \"material_disclosure_review\", \"quote_unavailable\"], [\"http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01\"], \"2026-12-31.v1-provisional\"]"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "code": "600985",
+      "name": "淮北矿业",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 13.75,
+      "reasons": [
+        "quote_unavailable",
+        "calendar_unavailable"
+      ],
+      "pending": [],
+      "id": "befffd43183083b3"
+    },
+    {
+      "code": "000983",
+      "name": "山西焦煤",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 6.37,
+      "reasons": [
+        "quote_unavailable",
+        "calendar_unavailable"
+      ],
+      "pending": [],
+      "id": "8d224bd4c1078ef3"
+    },
+    {
+      "code": "601666",
+      "name": "平煤股份",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 7.57,
+      "reasons": [
+        "quote_unavailable",
+        "calendar_unavailable",
+        "material_disclosure_review"
+      ],
+      "pending": [
+        {
+          "title": "平顶山天安煤业股份有限公司投资者关系管理制度",
+          "date": "2026-12-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758743&orgId=9900001301&announcementTime=2026-12-31"
+        },
+        {
+          "title": "平煤股份关于总工程师、副总经理辞职暨聘任总工程师、副总经理的公告",
+          "date": "2026-12-31",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=601666&announcementId=1225758768&orgId=9900001301&announcementTime=2026-12-31"
+        }
+      ],
+      "id": "e2541e9684858b34"
+    },
+    {
+      "code": "600395",
+      "name": "盘江股份",
+      "status": "review",
+      "date": "2026-12-31",
+      "close": 4.74,
+      "reasons": [
+        "quote_unavailable",
+        "calendar_unavailable",
+        "material_disclosure_review"
+      ],
+      "pending": [
+        {
+          "title": "贵州盘江精煤股份有限公司对外担保管理办法",
+          "date": "2027-01-01",
+          "url": "http://www.cninfo.com.cn/new/disclosure/detail?stockCode=600395&announcementId=1225764693&orgId=gssh0600395&announcementTime=2027-01-01"
+        }
+      ],
+      "id": "aec1decac421fd97"
+    }
+  ],
   "outbox": []
 }
