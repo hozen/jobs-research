@@ -40,19 +40,35 @@ def normalize_price(frame, dcol, pcol, today, code=None):
     if not rows: raise ValueError("invalid quotes")
     return max(rows,key=lambda x:x[0])
 def expected_session(ak,today):
-    frame=ak.tool_trade_date_hist_sina()
+    get_calendar=getattr(ak,"calendar_trade_date_hist_sina",None) or ak.tool_trade_date_hist_sina
+    frame=get_calendar()
     days=[date(x) for x in frame["trade_date"]]
     if not days or max(days)<today-dt.timedelta(days=7): raise ValueError("trade calendar coverage unavailable")
     eligible=[x for x in days if x<=today]
     if not eligible: raise ValueError("trade calendar empty")
     return max(eligible)
+EM_ALLOWED=True
 def quote(ak,c,today):
+    global EM_ALLOWED
     start=(today-dt.timedelta(days=20)).strftime("%Y%m%d"); end=today.strftime("%Y%m%d")
-    get_em=getattr(ak,"stock_zh_a_hist_em",None) or ak.stock_zh_a_hist
-    a=normalize_price(get_em(symbol=c["code"],period="daily",start_date=start,end_date=end,adjust=""),"日期","收盘",today,c["code"])
-    b=normalize_price(ak.stock_zh_a_hist_tx(symbol=c["exchange"]+c["code"],start_date=start,end_date=end,adjust=""),"date","close",today)
-    if a[0]!=b[0] or abs(a[1]-b[1])>0.005: raise ValueError("quote sources disagree: "+str(a)+" vs "+str(b))
-    return {"date":a[0].isoformat(),"close":a[1],"currency":"CNY","adjustment":"none","sources":["Eastmoney via AKShare","Tencent via AKShare"],"verified":True}
+    results=[]; failures=[]
+    for name, method in [("Tencent via AKShare","stock_zh_a_hist_tx"),("Sina via AKShare","stock_zh_a_hist_sina")]:
+        try:
+            frame=getattr(ak,method)(symbol=c["exchange"]+c["code"],start_date=start,end_date=end,adjust="")
+            results.append((name,normalize_price(frame,"date","close",today)))
+        except Exception as exc: failures.append(name+": "+str(exc)[:160])
+    if len(results)==1 and EM_ALLOWED:
+        try:
+            get_em=getattr(ak,"stock_zh_a_hist_em",None) or ak.stock_zh_a_hist
+            frame=get_em(symbol=c["code"],period="daily",start_date=start,end_date=end,adjust="")
+            results.append(("Eastmoney via AKShare",normalize_price(frame,"日期","收盘",today,c["code"])))
+        except Exception as exc:
+            EM_ALLOWED=False
+            failures.append("Eastmoney: "+str(exc)[:160])
+    if len(results)<2: raise ValueError("fewer than two quote sources: "+"; ".join(failures))
+    (na,a),(nb,b)=results
+    if a[0]!=b[0] or abs(a[1]-b[1])>0.005: raise ValueError("quote sources disagree: "+str(results))
+    return {"date":a[0].isoformat(),"close":a[1],"currency":"CNY","adjustment":"none","sources":[na,nb],"verified":True}
 def disclosures(ak,c,reviewed,today):
     frame=ak.stock_zh_a_disclosure_report_cninfo(symbol=c["code"],market="沪深京",start_date=reviewed.strftime("%Y%m%d"),end_date=today.strftime("%Y%m%d"),category="")
     required={"公告标题","公告时间","公告链接"}
