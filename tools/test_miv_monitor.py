@@ -72,6 +72,17 @@ class MIVTest(unittest.TestCase):
             self.assertLess(v["value"]*c["fx"],v["pretax_value_cny"])
             q={"fx":.9}
             self.assertAlmostEqual(m.valuation(c,self.model,q)["value"]*.9,v["value"]*c["fx"])
+    def test_investment_cash_bridge(self):
+        c=next(c for c in self.cs if c["code"]=="601088")
+        base={**c,"investment_cash":[0]*10}
+        uplift={**base,"investment_cash":[1]*10}
+        self.assertTrue(all(abs(b-a-1)<1e-8 for a,b in zip(m.bridge(base),m.bridge(uplift))))
+    def test_sensitivity_and_reverse_dcf(self):
+        for c in self.cs:
+            v=m.valuation(c,self.model)
+            self.assertAlmostEqual(v["sensitivity_multiple"]["5"],v["value"])
+            self.assertGreaterEqual(v["sensitivity_multiple"]["10"],v["sensitivity_multiple"]["8"])
+            self.assertGreater(v["reverse_steady_fcfe"],0)
     def test_rounding_boundary(self):
         self.assertEqual(m.floor_cent(2.099344),2.09)
         self.assertEqual(m.floor_cent(.645942),.64)
