@@ -8,7 +8,7 @@ def main():
     path=DIR/"latest.json"; data=load(path); left=[]
     for e in data.get("outbox",[]):
         tag="MIV-"+e["id"]; title=f"[{tag}] {e['name']} {e['status']} / {e['date']}"
-        body=f"公开研究监控事件（非交易指令）\n\n公司：{e['name']}（{e['code']}）\n日期：{e['date']}\n收盘/上次有效报价：{e['close']}\n状态：{e['status']}\n原因：{', '.join(e['reasons']) or '价格进入观察带'}\n\n估值需人工复核： https://hozen.github.io/jobs-research/essays/coal-miv/\n"
+        body=f"公开研究监控事件（非交易指令）\n\n公司：{e['name']}（{e['code']}）\n日期：{e['date']}\n收盘/上次有效报价：{e['close']} {e.get('currency','CNY（历史记录）')}\n状态：{e['status']}\n原因：{', '.join(e['reasons']) or '价格进入观察带'}\n\n估值需人工复核： https://hozen.github.io/jobs-research/essays/coal-miv/\n"
         for p in e.get("pending",[]): body+=f"\n- {p['date']} {p['title']} {p['url']}"
         try:
             items=json.loads(gh("issue","list","--state","all","--search",tag+" in:title","--limit","100","--json","title"))
