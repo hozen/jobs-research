@@ -1,0 +1,168 @@
+{
+  "version": "2026-12-31.v1-provisional",
+  "model_as_of": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "rate": 0.1,
+  "terminal_multiple": 5,
+  "mode": "baseline",
+  "companies": [
+    {
+      "code": "600985",
+      "name": "淮北矿业",
+      "moat": "B+",
+      "integrity": "A−",
+      "x": 75,
+      "y": 86,
+      "mos": 0.2,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 13.75,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research baseline"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 216.03806570117064,
+        "terminal_pv": 67.470075650168,
+        "equity": 283.5081413513386,
+        "value": 10.526584037543296,
+        "yellow": 10.52,
+        "green": 8.42,
+        "terminal_share": 0.23798285061082403,
+        "bear_equity": 53.47995004394226,
+        "bull_equity": 481.23203009711153
+      },
+      "pv_ratio": 1.3062167129393847,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified"
+      ],
+      "pending": [],
+      "errors": [],
+      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+    },
+    {
+      "code": "000983",
+      "name": "山西焦煤",
+      "moat": "A",
+      "integrity": "B",
+      "x": 92,
+      "y": 58,
+      "mos": 0.25,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 6.37,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research baseline"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 78.85950744303808,
+        "terminal_pv": 68.89658582105727,
+        "equity": 147.75609326409534,
+        "value": 2.6026680118694596,
+        "yellow": 2.6,
+        "green": 1.95,
+        "terminal_share": 0.46628591957905474,
+        "bear_equity": -104.44844375424424,
+        "bull_equity": 389.74551751079593
+      },
+      "pv_ratio": 2.447488489100275,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified"
+      ],
+      "pending": [],
+      "errors": [],
+      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+    },
+    {
+      "code": "601666",
+      "name": "平煤股份",
+      "moat": "C",
+      "integrity": "C",
+      "x": 30,
+      "y": 30,
+      "mos": 0.35,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 7.57,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research baseline"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 64.33312681690326,
+        "terminal_pv": 15.421731577181257,
+        "equity": 79.75485839408452,
+        "value": 3.2297604515802556,
+        "yellow": 3.22,
+        "green": 2.09,
+        "terminal_share": 0.19336416473814588,
+        "bear_equity": -138.71936493962008,
+        "bull_equity": 269.0891245582997
+      },
+      "pv_ratio": 2.3438270774218424,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified"
+      ],
+      "pending": [],
+      "errors": [],
+      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+    },
+    {
+      "code": "600395",
+      "name": "盘江股份",
+      "moat": "B+",
+      "integrity": "C",
+      "x": 74,
+      "y": 30,
+      "mos": 0.4,
+      "quote": {
+        "date": "2026-12-31",
+        "close": 4.74,
+        "currency": "CNY",
+        "adjustment": "none",
+        "sources": [
+          "2026-12-31 research baseline"
+        ],
+        "verified": false
+      },
+      "valuation": {
+        "pv10": 9.423119972234112,
+        "terminal_pv": 13.686786774748365,
+        "equity": 23.109906746982475,
+        "value": 1.0765694002513733,
+        "yellow": 1.07,
+        "green": 0.64,
+        "terminal_share": 0.5922475985990505,
+        "bear_equity": -89.32316821511554,
+        "bull_equity": 139.0110993373254
+      },
+      "pv_ratio": 4.402874537297118,
+      "status": "review",
+      "price_band": "above",
+      "reasons": [
+        "baseline_not_live_verified"
+      ],
+      "pending": [],
+      "errors": [],
+      "fingerprint": "[\"review\",[\"baseline_not_live_verified\"],[],\"2026-12-31.v1-provisional\"]"
+    }
+  ],
+  "events": [],
+  "outbox": []
+}
